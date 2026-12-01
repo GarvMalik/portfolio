@@ -268,6 +268,30 @@ const DESKTOP_ILLUSTRATIONS: Record<number, React.ReactNode> = {
       <circle cx="780" cy="610" r="8" fill="#10B981" opacity="0.9" />
     </svg>
   ),
+  6: ( // Valo — half sun on a horizon + light-phase band
+    <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1440 900" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style={{ opacity: 0.55 }}>
+      {[160, 240, 330].map((r, ri) => (
+        <path key={ri} d={`M ${1040 - r} 470 A ${r} ${r} 0 0 1 ${1040 + r} 470`} fill="none" stroke="#E2A33D" strokeWidth={ri === 0 ? 2 : 1} opacity={0.7 - ri * 0.2} />
+      ))}
+      <path d="M 940 470 A 100 100 0 0 1 1140 470 Z" fill="#E2A33D" opacity="0.85" />
+      <line x1="640" y1="472" x2="1440" y2="472" stroke="#EBE8E1" strokeWidth="3" opacity="0.8" />
+      <line x1="900" y1="500" x2="1180" y2="500" stroke="#EBE8E1" strokeWidth="2" opacity="0.4" />
+      {['#1d2131', '#414a7a', '#7c8bbf', '#e5b052', '#efe6d0', '#e5b052', '#7c8bbf', '#414a7a', '#1d2131'].map((col, ci) => (
+        <rect key={ci} x={640 + ci * 89} y="600" width="89" height="18" fill={col} opacity="0.85" />
+      ))}
+    </svg>
+  ),
+  7: ( // Kajo — aurora ribbon over a night sky
+    <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1440 900" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style={{ opacity: 0.6 }}>
+      <path d="M 560 620 C 760 360, 980 330, 1140 380 S 1380 300, 1440 180 L 1440 280 C 1380 390, 1260 470, 1140 460 S 800 450, 560 720 Z" fill="#72E3B4" opacity="0.28" />
+      <path d="M 560 720 C 800 450, 1000 470, 1140 460 S 1380 390, 1440 280" fill="none" stroke="#72E3B4" strokeWidth="3" opacity="0.9" />
+      <path d="M 640 600 C 820 420, 1000 420, 1140 430" fill="none" stroke="#92C9EF" strokeWidth="1.2" opacity="0.5" />
+      {[[700, 180], [880, 120], [1010, 230], [1180, 150], [1320, 90], [1260, 250], [780, 300]].map(([x, y], si) => (
+        <circle key={si} cx={x} cy={y} r={si % 3 === 0 ? 3 : 2} fill="#EAF0F8" opacity="0.7" />
+      ))}
+      <path d="M 1240 190 l 8 20 20 8 -20 8 -8 20 -8 -20 -20 -8 20 -8 z" fill="#EAF0F8" opacity="0.85" />
+    </svg>
+  ),
   4: ( // Talos — ECG
     <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1440 900" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style={{ opacity: 0.55 }}>
       {[0,1,2,3,4,5,6,7,8].map(col => <line key={`tv${col}`} x1={col * 180} y1="0" x2={col * 180} y2="900" stroke="#386641" strokeWidth="0.6" opacity="0.35" />)}
@@ -799,6 +823,22 @@ export default function Home() {
       pageNum: 'P. 009', showLabel: false, href: '/projects/eeg-adhd',
       bgGradient: 'radial-gradient(ellipse at 22% 60%, #0d0818 0%, #060410 40%, transparent 70%), radial-gradient(ellipse at 75% 28%, #10082a 0%, transparent 60%)',
     },
+    {
+      title: 'Valo',
+      desc: 'When will the light be right? Valo puts the sun, moon and forecast sky on one timeline for photographers, and labels every value by how certain it is instead of hiding it behind a score.',
+      tags: ['Product Design', 'Design System', 'Accessibility', 'React'],
+      accentColor: '#8CC3CF',   // Valo fjord blue (sun amber in the illustration)
+      pageNum: 'P. 010', showLabel: false, href: '/projects/valo',
+      bgGradient: 'radial-gradient(ellipse at 75% 35%, #2a1d08 0%, #120d05 40%, transparent 70%), radial-gradient(ellipse at 25% 70%, #0b1a1e 0%, transparent 60%)',
+    },
+    {
+      title: 'Kajo',
+      desc: 'Is it worth going outside to see the aurora tonight? Kajo gives Finland an honest answer: a five-step outlook instead of a made-up percentage, built for cold hands and dark-adapted eyes.',
+      tags: ['Product Design', 'Design System', 'Data Visualisation', 'Night Vision'],
+      accentColor: '#72E3B4',   // Kajo aurora green
+      pageNum: 'P. 011', showLabel: false, href: '/projects/kajo',
+      bgGradient: 'radial-gradient(ellipse at 30% 40%, #0b2a22 0%, #070b14 45%, transparent 70%), radial-gradient(ellipse at 75% 25%, #0e1627 0%, transparent 60%)',
+    },
   ]
 
   return (
@@ -1130,7 +1170,7 @@ export default function Home() {
       </section>
 
       <div className="w-full bg-[#ff4d00] py-3 overflow-hidden" aria-hidden="true">
-        <Marquee items={['5 Projects', 'Research-Led Design', 'Figma', 'Tampere, Finland', '2024–2026', 'UX/UI Design']} speed={60} reverse textColor="rgba(255,255,255,0.88)" />
+        <Marquee items={['8 Projects', 'Research-Led Design', 'Figma', 'Tampere, Finland', '2024–2026', 'UX/UI Design']} speed={60} reverse textColor="rgba(255,255,255,0.88)" />
       </div>
 
       {/* ── PROJECTS ── */}
@@ -1296,6 +1336,33 @@ export default function Home() {
                   <polyline points="20,200 60,200 90,200 116,178 138,222 158,188 178,204 210,200 270,200 300,200 320,200 340,180 360,220 380,200" stroke="#6d28d9" strokeWidth="1.8" fill="none" strokeLinejoin="round" strokeLinecap="round" opacity="0.5" />
                   <polyline points="20,510 60,510 90,510 114,490 136,530 158,496 178,514 210,510 270,510 300,510 320,510 340,492 360,528 380,510" stroke="#7c3aed" strokeWidth="1.5" fill="none" strokeLinejoin="round" strokeLinecap="round" opacity="0.45" />
                   <circle cx="148" cy="460" r="7" fill="#10B981" opacity="0.9" />
+                </svg>
+              )}
+
+              {i === 6 && (
+                // Valo — half sun on a horizon + light-phase band — no SVG filters
+                <svg className="absolute inset-0 w-full h-full pointer-events-none project-svg-illustration" viewBox="0 0 390 700" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style={{ opacity: theme === 'dark' ? 0.65 : 0.55 }}>
+                  {[90, 135, 180].map((r, ri) => (
+                    <path key={ri} d={`M ${195 - r} 300 A ${r} ${r} 0 0 1 ${195 + r} 300`} fill="none" stroke="#E2A33D" strokeWidth={ri === 0 ? 2 : 1} opacity={0.7 - ri * 0.2} />
+                  ))}
+                  <path d="M 140 300 A 55 55 0 0 1 250 300 Z" fill="#E2A33D" opacity="0.85" />
+                  <line x1="0" y1="302" x2="390" y2="302" stroke={theme === 'dark' ? '#EBE8E1' : '#1B1E1D'} strokeWidth="2.5" opacity="0.8" />
+                  <line x1="120" y1="322" x2="270" y2="322" stroke={theme === 'dark' ? '#EBE8E1' : '#1B1E1D'} strokeWidth="1.5" opacity="0.4" />
+                  {['#1d2131', '#414a7a', '#7c8bbf', '#e5b052', '#efe6d0', '#e5b052', '#7c8bbf', '#414a7a', '#1d2131'].map((col, ci) => (
+                    <rect key={ci} x={20 + ci * 38.9} y="380" width="38.9" height="12" fill={col} opacity="0.85" />
+                  ))}
+                </svg>
+              )}
+
+              {i === 7 && (
+                // Kajo — aurora ribbon over a night sky — no SVG filters
+                <svg className="absolute inset-0 w-full h-full pointer-events-none project-svg-illustration" viewBox="0 0 390 700" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style={{ opacity: theme === 'dark' ? 0.7 : 0.6 }}>
+                  <path d="M 0 430 C 90 260, 200 230, 270 260 S 370 200, 390 120 L 390 190 C 360 270, 320 320, 270 320 S 110 330, 0 500 Z" fill="#72E3B4" opacity="0.3" />
+                  <path d="M 0 500 C 110 330, 210 330, 270 320 S 360 270, 390 190" fill="none" stroke="#72E3B4" strokeWidth="2.5" opacity="0.9" />
+                  {[[40, 120], [120, 70], [200, 150], [300, 60], [350, 140], [90, 220]].map(([x, y], si) => (
+                    <circle key={si} cx={x} cy={y} r={si % 2 === 0 ? 2 : 1.5} fill={theme === 'dark' ? '#EAF0F8' : '#24597F'} opacity="0.7" />
+                  ))}
+                  <path d="M 300 100 l 5 13 13 5 -13 5 -5 13 -5 -13 -13 -5 13 -5 z" fill={theme === 'dark' ? '#EAF0F8' : '#24597F'} opacity="0.85" />
                 </svg>
               )}
 

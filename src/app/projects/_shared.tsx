@@ -16,6 +16,7 @@
 import { useEffect, useRef, useState, useCallback } from 'react'
 import { createPortal } from 'react-dom'
 import Link from 'next/link'
+import Image from 'next/image'
 
 const FOCUSABLE = 'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])'
 
@@ -171,6 +172,9 @@ export const SiteNav = ({ c, projectLinks, projectName }: {
       { label: 'PlayPal',        href: '/projects/playpal'          },
       { label: 'Noise & React',  href: '/projects/noise-experiment' },
       { label: 'Talos Care',     href: '/projects/talos'            },
+      { label: 'EEG Thesis',     href: '/projects/eeg-adhd'         },
+      { label: 'Valo',           href: '/projects/valo'             },
+      { label: 'Kajo',           href: '/projects/kajo'             },
     ]),
   ]
 
@@ -537,4 +541,71 @@ export const SkipLink = () => (
   >
     Skip to content
   </a>
+)
+
+// ─── Screenshot strip ─────────────────────────────────────────────────────────
+// Horizontal, snap-scrolling row of click-to-expand screenshots. Used by the
+// newer case studies (Valo, Kajo) that have both desktop and phone captures.
+export const ScreenStrip = ({ screens, width, height, c }: {
+  screens: { src: string; label: string }[]
+  width: number
+  height: number
+  c: Tokens
+}) => (
+  <div
+    className="flex gap-4 overflow-x-auto pb-2"
+    style={{ scrollSnapType: 'x mandatory', msOverflowStyle: 'none', scrollbarWidth: 'none' }}
+  >
+    {screens.map(screen => (
+      <div key={screen.src} className="flex-shrink-0 flex flex-col gap-2.5" style={{ scrollSnapAlign: 'start' }}>
+        <LightboxImage src={screen.src} alt={screen.label} caption={screen.label}>
+          <div className="overflow-hidden border" style={{ width, height, borderColor: c.border }}>
+            <Image
+              src={screen.src}
+              alt={screen.label}
+              width={width}
+              height={height}
+              loading="lazy"
+              style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top', display: 'block' }}
+            />
+          </div>
+        </LightboxImage>
+        <p className="font-mono uppercase" style={{ fontSize: '8px', letterSpacing: '0.12em', color: c.textFaint, width }}>
+          {screen.label}
+        </p>
+      </div>
+    ))}
+  </div>
+)
+
+// ─── Full-width figure ────────────────────────────────────────────────────────
+// A single large, click-to-expand image with a caption underneath.
+export const Figure = ({ src, alt, caption, width, height, c }: {
+  src: string
+  alt: string
+  caption?: string
+  width: number
+  height: number
+  c: Tokens
+}) => (
+  <figure>
+    <LightboxImage src={src} alt={alt} caption={caption}>
+      <div className="overflow-hidden border" style={{ borderColor: c.border }}>
+        <Image
+          src={src}
+          alt={alt}
+          width={width}
+          height={height}
+          loading="lazy"
+          sizes="(min-width: 1280px) 1152px, 100vw"
+          style={{ width: '100%', height: 'auto', display: 'block' }}
+        />
+      </div>
+    </LightboxImage>
+    {caption && (
+      <figcaption className="font-mono mt-3" style={{ fontSize: '10px', letterSpacing: '0.04em', color: c.textFaint }}>
+        {caption}
+      </figcaption>
+    )}
+  </figure>
 )

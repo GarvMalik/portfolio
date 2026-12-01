@@ -516,6 +516,7 @@ export default function EEGADHDPage() {
 
         <ProjectNav
           prev={{ label: 'Talos Care', href: '/projects/talos' }}
+          next={{ label: 'Valo', href: '/projects/valo' }}
           c={c}
         />
       </div>

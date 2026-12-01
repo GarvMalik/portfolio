@@ -15,6 +15,8 @@ const PROJECT_PAGES: { slug: string; priority: number }[] = [
   { slug: 'noise-experiment', priority: 0.7 },
   { slug: 'talos',            priority: 0.8 },
   { slug: 'eeg-adhd',         priority: 0.8 },
+  { slug: 'valo',             priority: 0.8 },
+  { slug: 'kajo',             priority: 0.8 },
 ]
 
 export default function sitemap(): MetadataRoute.Sitemap {
