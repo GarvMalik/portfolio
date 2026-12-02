@@ -1,6 +1,7 @@
 import Image from "next/image"
 import { HeroSection } from "@/components/HeroSection"
 import { ProjectShowcase } from "@/components/ProjectShowcase"
+import { DitherBand } from "@/components/DitherBand"
 import { Reveal } from "@/components/Reveal"
 import { EXPERIENCE } from "@/data/projects"
 
@@ -13,13 +14,15 @@ export default function HomePage() {
       {/* ── RHYTHMIC GALLERY + SCANNABLE INDEX WORK SHOWCASE ── */}
       <ProjectShowcase />
 
+      {/* ── RHYTHMIC TINY-BOX DITHER TRANSITION ── */}
+      <DitherBand />
+
       {/* ── ABOUT & EXPERIENCE (Sticky editorial portrait + chronological ledger) ── */}
       <Reveal>
         <section
           id="about"
           aria-labelledby="about-heading"
-          className="pt-20 pb-10 md:pt-28 border-t"
-          style={{ borderColor: "var(--border)" }}
+          className="pt-16 pb-10 md:pt-24"
         >
           <div className="site-frame grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
             {/* Left column: Sticky Portrait + Personal Story */}

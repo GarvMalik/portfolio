@@ -1,14 +1,10 @@
 import { CopyEmail } from "./CopyEmail"
+import { FooterMatrixShell } from "./FooterMatrixShell"
 import { SOCIAL_LINKS } from "@/data/projects"
 
 export function SiteFooter() {
   return (
-    <footer
-      id="contact"
-      className="border-t mt-24 md:mt-36"
-      style={{ borderColor: "var(--border)" }}
-      aria-label="Contact"
-    >
+    <FooterMatrixShell>
       <div className="site-frame py-20 md:py-32 space-y-16">
         <div className="max-w-4xl space-y-6">
           <h2 className="font-display text-4xl sm:text-6xl lg:text-[4.4rem] leading-[0.98] tracking-[-0.03em]">
@@ -54,11 +50,18 @@ export function SiteFooter() {
             ))}
           </div>
 
-          <span className="font-tabular text-xs">
+          <span
+            className="font-tabular text-xs self-start sm:self-auto px-2.5 py-1 rounded-full backdrop-blur-[2px]"
+            style={{
+              backgroundColor:
+                "color-mix(in srgb, var(--bg) 82%, transparent)",
+              color: "var(--ink-secondary)",
+            }}
+          >
             Garv Malik · Tampere 61.5° N
           </span>
         </div>
       </div>
-    </footer>
+    </FooterMatrixShell>
   )
 }

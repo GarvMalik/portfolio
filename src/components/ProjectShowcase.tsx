@@ -5,6 +5,7 @@ import Image from "next/image"
 import { AnimatePresence, m } from "motion/react"
 import { PROJECTS, type ProjectEntry } from "@/data/projects"
 import { TransitionLink } from "./TransitionLink"
+import { NordicLightCanvas } from "./NordicLightCanvas"
 import { EASE_OUT, SPRING_SNAPPY, VIEWPORT_ONCE } from "@/lib/motion"
 
 type FilterKey = "all" | "shipped" | "systems" | "research"
@@ -361,6 +362,9 @@ function KajoStage() {
 function TalosSpotlightBand({ project }: { project: ProjectEntry }) {
   return (
     <div className="w-full border-y border-black/10 dark:border-white/12 py-16 sm:py-22 bg-[#0B120E] dark:bg-[#0F1713] text-[#F3F4F6] relative overflow-hidden">
+      {/* Subtle perimeter tiny-box dither echo matching the hero language */}
+      <NordicLightCanvas variant="darkroom" />
+
       {/* Subtle architectural spotlight behind the 4 phones */}
       <div
         aria-hidden="true"

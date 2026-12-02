@@ -2,6 +2,7 @@ import type { ReactNode } from "react"
 import { TransitionLink } from "./TransitionLink"
 import { getAdjacentProjects, type ProjectEntry } from "@/data/projects"
 import { ChapterRail, type ChapterItem } from "./ChapterRail"
+import { NordicLightCanvas } from "./NordicLightCanvas"
 
 export function CaseStudyHeader({
   title,
@@ -15,8 +16,9 @@ export function CaseStudyHeader({
   links?: { label: string; href: string; download?: boolean }[]
 }) {
   return (
-    <header className="pt-8 pb-12 md:pt-14 md:pb-16">
-      <div className="site-frame max-w-5xl">
+    <header className="relative overflow-hidden pt-8 pb-12 md:pt-14 md:pb-16">
+      <NordicLightCanvas variant="case-header" />
+      <div className="relative z-10 site-frame max-w-5xl">
         <div className="mb-8">
           <TransitionLink
             href="/#work"

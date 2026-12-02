@@ -44,8 +44,22 @@ export function HeroSection() {
       onClick={handleClick}
       className="relative -mt-16 overflow-hidden lg:min-h-[min(86svh,760px)] flex flex-col justify-between pt-24 pb-10 sm:pt-32 sm:pb-14"
     >
-      {/* Silky Optical Nordic Light & Aurora Canvas (pauses when offscreen/hidden) */}
-      <NordicLightCanvas pointerRef={pointerRef} ripplesRef={ripplesRef} />
+      {/* Interactive 60fps Tiny-Box Nordic Light & Aurora Canvas (pauses when offscreen/hidden) */}
+      <NordicLightCanvas
+        variant="hero"
+        pointerRef={pointerRef}
+        ripplesRef={ripplesRef}
+      />
+
+      {/* Contrast-safe central veil so typography stays > 14:1 across every sky phase */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(ellipse 68% 64% at 50% 48%, var(--bg) 40%, transparent 100%)",
+        }}
+      />
 
       {/* Organic bottom fade into --bg so the hero dissolves seamlessly into Work */}
       <div

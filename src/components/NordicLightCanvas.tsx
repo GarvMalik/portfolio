@@ -11,86 +11,89 @@ export interface CanvasRipple {
   bornAt: number
 }
 
-interface OpticalPalette {
-  orbs: { r: number; g: number; b: number; alpha: number }[]
-  ringColor: string
-  hairlineColor: string
-  auroraVeil: boolean
-  stars: boolean
+export type MatrixVariant = "hero" | "band" | "darkroom" | "footer" | "case-header"
+
+interface PhaseColors {
+  primary: [number, number, number]
+  secondary: [number, number, number]
+  accent: [number, number, number]
+  maxAlpha: number
+  aurora: boolean
 }
 
-const PALETTES: Record<SkyPhaseId, OpticalPalette> = {
+const PALETTES: Record<SkyPhaseId, PhaseColors> = {
   daylight: {
-    orbs: [
-      { r: 147, g: 197, b: 253, alpha: 0.24 }, // Nordic pale sky
-      { r: 251, g: 191, b: 36, alpha: 0.14 },  // High-latitude sunlight
-      { r: 96, g: 165, b: 250, alpha: 0.16 },  // Zenith blue
-    ],
-    ringColor: "rgba(29, 78, 216, 0.24)",
-    hairlineColor: "rgba(17, 18, 21, 0.045)",
-    auroraVeil: false,
-    stars: false,
+    primary: [37, 99, 235],   // Nordic cobalt
+    secondary: [56, 189, 248], // Crisp sky cyan
+    accent: [217, 119, 6],     // Solar amber
+    maxAlpha: 0.62,
+    aurora: false,
   },
   golden: {
-    orbs: [
-      { r: 245, g: 158, b: 11, alpha: 0.24 },  // Warm low-angle amber
-      { r: 251, g: 146, b: 60, alpha: 0.16 },  // Horizon apricot
-      { r: 147, g: 197, b: 253, alpha: 0.14 }, // Cool sky counter-tone
-    ],
-    ringColor: "rgba(217, 119, 6, 0.28)",
-    hairlineColor: "rgba(17, 18, 21, 0.045)",
-    auroraVeil: false,
-    stars: false,
+    primary: [217, 119, 6],
+    secondary: [245, 158, 11],
+    accent: [59, 130, 246],
+    maxAlpha: 0.64,
+    aurora: false,
   },
   "blue-twilight": {
-    orbs: [
-      { r: 59, g: 130, b: 246, alpha: 0.22 },
-      { r: 99, g: 102, b: 241, alpha: 0.18 },
-      { r: 56, g: 189, b: 248, alpha: 0.14 },
-    ],
-    ringColor: "rgba(96, 165, 250, 0.28)",
-    hairlineColor: "rgba(243, 244, 246, 0.055)",
-    auroraVeil: true,
-    stars: true,
+    primary: [59, 130, 246],
+    secondary: [99, 102, 241],
+    accent: [56, 189, 248],
+    maxAlpha: 0.62,
+    aurora: true,
   },
   "deep-twilight": {
-    orbs: [
-      { r: 45, g: 212, b: 191, alpha: 0.18 },
-      { r: 59, g: 130, b: 246, alpha: 0.20 },
-      { r: 129, g: 140, b: 248, alpha: 0.14 },
-    ],
-    ringColor: "rgba(96, 165, 250, 0.28)",
-    hairlineColor: "rgba(243, 244, 246, 0.055)",
-    auroraVeil: true,
-    stars: true,
+    primary: [20, 184, 166],
+    secondary: [59, 130, 246],
+    accent: [129, 140, 248],
+    maxAlpha: 0.66,
+    aurora: true,
   },
   night: {
-    orbs: [
-      { r: 16, g: 185, b: 129, alpha: 0.20 },  // Calm Nordic aurora emerald
-      { r: 56, g: 189, b: 248, alpha: 0.16 },  // Polar cyan veil
-      { r: 99, g: 102, b: 241, alpha: 0.15 },  // Deep twilight indigo
-    ],
-    ringColor: "rgba(96, 165, 250, 0.30)",
-    hairlineColor: "rgba(243, 244, 246, 0.055)",
-    auroraVeil: true,
-    stars: true,
+    primary: [16, 185, 129],  // Nordic aurora emerald
+    secondary: [56, 189, 248], // Polar cyan
+    accent: [139, 92, 246],    // Zenith violet
+    maxAlpha: 0.72,
+    aurora: true,
   },
 }
 
-// Deterministic zenith star coordinates (zero Math.random during render)
-const STARS = Array.from({ length: 34 }, (_, i) => ({
-  nx: ((i * 37.3 + 11.7) % 94 + 3) / 100,
-  ny: ((i * 23.9 + 5.1) % 62 + 4) / 100,
-  r: i % 5 === 0 ? 1.25 : 0.85,
-  phase: i * 0.9,
-}))
+const DARKROOM_PALETTE: PhaseColors = {
+  primary: [52, 211, 153],
+  secondary: [96, 165, 250],
+  accent: [110, 231, 183],
+  maxAlpha: 0.42,
+  aurora: true,
+}
+
+// 4x4 Bayer ordered dithering matrix
+const BAYER_4X4 = [
+  [0 / 16, 8 / 16, 2 / 16, 10 / 16],
+  [12 / 16, 4 / 16, 14 / 16, 6 / 16],
+  [3 / 16, 11 / 16, 1 / 16, 9 / 16],
+  [15 / 16, 7 / 16, 13 / 16, 5 / 16],
+]
+
+const ALPHA_BUCKETS = 10
+
+function buildColorBuckets(rgb: [number, number, number], maxAlpha: number): string[] {
+  const out: string[] = []
+  for (let i = 0; i < ALPHA_BUCKETS; i++) {
+    const a = (((i + 1) / ALPHA_BUCKETS) * maxAlpha).toFixed(3)
+    out.push(`rgba(${rgb[0]},${rgb[1]},${rgb[2]},${a})`)
+  }
+  return out
+}
 
 export function NordicLightCanvas({
+  variant = "hero",
   pointerRef,
   ripplesRef,
 }: {
-  pointerRef: React.MutableRefObject<{ x: number; y: number; active: boolean }>
-  ripplesRef: React.MutableRefObject<CanvasRipple[]>
+  variant?: MatrixVariant
+  pointerRef?: React.MutableRefObject<{ x: number; y: number; active: boolean }>
+  ripplesRef?: React.MutableRefObject<CanvasRipple[]>
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const theme = useTheme()
@@ -105,10 +108,13 @@ export function NordicLightCanvas({
         ? "daylight"
         : sky.phaseId
 
-  const paletteRef = useRef<OpticalPalette>(PALETTES[paletteKey])
+  const activePalette =
+    variant === "darkroom" ? DARKROOM_PALETTE : PALETTES[paletteKey]
+
+  const paletteRef = useRef(activePalette)
   useEffect(() => {
-    paletteRef.current = PALETTES[paletteKey]
-  }, [paletteKey])
+    paletteRef.current = activePalette
+  }, [activePalette])
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -120,13 +126,31 @@ export function NordicLightCanvas({
       "(prefers-reduced-motion: reduce)"
     ).matches
 
+    // Pre-allocate fill style strings per palette change (zero GC churn inside hot loop)
+    const pal = paletteRef.current
+    const scale =
+      variant === "hero"
+        ? 1
+        : variant === "footer"
+          ? 0.72
+          : variant === "case-header"
+            ? 0.56
+            : 0.65
+    const primaryBuckets = buildColorBuckets(pal.primary, pal.maxAlpha * scale)
+    const secondaryBuckets = buildColorBuckets(pal.secondary, pal.maxAlpha * scale)
+    const accentBuckets = buildColorBuckets(pal.accent, pal.maxAlpha * Math.min(1, scale * 1.15))
+
     let width = 0
     let height = 0
     let rafId = 0
-    let isInView = true
-    let elapsedSec = 2.4
+    let isInView = variant === "hero"
+    let elapsedSec = 2.2
     let lastTs = performance.now()
-    const smoothPtr = { x: 0.65, y: 0.32 }
+    const smoothPtr = { x: -999, y: -999, active: false }
+
+    const CELL = variant === "band" ? 10 : 12
+    const BOX_INSET = 1 // crisp 1px architectural gap between tiny boxes
+    const BOX_SIZE = CELL - BOX_INSET
 
     const resize = () => {
       const parent = canvas.parentElement
@@ -151,130 +175,159 @@ export function NordicLightCanvas({
         elapsedSec += dt
       }
 
-      const t = elapsedSec
-      const pal = paletteRef.current
+      const t = elapsedSec * 0.55
       ctx.clearRect(0, 0, width, height)
 
-      // Smoothly lerp pointer influence for buttery optical inertia
-      const ptr = pointerRef.current
-      const targetNx = ptr.active && width > 0 ? ptr.x / width : 0.72 + Math.sin(t * 0.25) * 0.08
-      const targetNy = ptr.active && height > 0 ? ptr.y / height : 0.28 + Math.cos(t * 0.2) * 0.06
-      const lerp = reducedMotion ? 1 : 0.06
-      smoothPtr.x += (targetNx - smoothPtr.x) * lerp
-      smoothPtr.y += (targetNy - smoothPtr.y) * lerp
-
-      // 1. Multi-layer atmospheric silk light fields (3 soft optical gradients, < 0.4ms/frame)
-      const orbConfigs = [
-        {
-          cx: width * (0.76 + Math.sin(t * 0.32) * 0.07) + (smoothPtr.x - 0.5) * width * 0.16,
-          cy: height * (0.24 + Math.cos(t * 0.26) * 0.06) + (smoothPtr.y - 0.5) * height * 0.14,
-          radius: Math.max(width, height) * 0.56,
-          c: pal.orbs[0],
-        },
-        {
-          cx: width * (0.22 + Math.cos(t * 0.24) * 0.06) - (smoothPtr.x - 0.5) * width * 0.10,
-          cy: height * (0.74 + Math.sin(t * 0.28) * 0.05),
-          radius: Math.max(width, height) * 0.48,
-          c: pal.orbs[1],
-        },
-        {
-          cx: width * smoothPtr.x,
-          cy: height * smoothPtr.y,
-          radius: Math.max(width, height) * 0.36,
-          c: pal.orbs[2],
-        },
-      ]
-
-      for (const orb of orbConfigs) {
-        const grad = ctx.createRadialGradient(orb.cx, orb.cy, 0, orb.cx, orb.cy, orb.radius)
-        grad.addColorStop(0, `rgba(${orb.c.r}, ${orb.c.g}, ${orb.c.b}, ${orb.c.alpha})`)
-        grad.addColorStop(0.52, `rgba(${orb.c.r}, ${orb.c.g}, ${orb.c.b}, ${(orb.c.alpha * 0.35).toFixed(3)})`)
-        grad.addColorStop(1, `rgba(${orb.c.r}, ${orb.c.g}, ${orb.c.b}, 0)`)
-        ctx.fillStyle = grad
-        ctx.fillRect(0, 0, width, height)
+      // Smooth pointer inertia
+      const ptr = pointerRef?.current
+      if (ptr?.active) {
+        if (!smoothPtr.active) {
+          smoothPtr.x = ptr.x
+          smoothPtr.y = ptr.y
+          smoothPtr.active = true
+        } else {
+          smoothPtr.x += (ptr.x - smoothPtr.x) * 0.14
+          smoothPtr.y += (ptr.y - smoothPtr.y) * 0.14
+        }
+      } else {
+        smoothPtr.active = false
       }
 
-      // 2. Smooth translucent Aurora silk ribbon veil in twilight/night phases
-      if (pal.auroraVeil) {
-        ctx.save()
-        for (let band = 0; band < 2; band++) {
-          const baseY = height * (0.20 + band * 0.12)
-          const ribbonGrad = ctx.createLinearGradient(0, baseY - 55, 0, baseY + 155)
-          const cA = pal.orbs[band]
-          const cB = pal.orbs[(band + 1) % pal.orbs.length]
-          ribbonGrad.addColorStop(0, `rgba(${cA.r}, ${cA.g}, ${cA.b}, 0)`)
-          ribbonGrad.addColorStop(0.28, `rgba(${cA.r}, ${cA.g}, ${cA.b}, 0.18)`)
-          ribbonGrad.addColorStop(0.62, `rgba(${cB.r}, ${cB.g}, ${cB.b}, 0.11)`)
-          ribbonGrad.addColorStop(1, `rgba(${cB.r}, ${cB.g}, ${cB.b}, 0)`)
+      // Prune finished click ripples (> 1600ms)
+      const ripples = ripplesRef?.current
+      if (ripples) {
+        while (ripples.length > 0 && nowMs - ripples[0].bornAt > 1600) {
+          ripples.shift()
+        }
+      }
 
-          ctx.beginPath()
-          ctx.moveTo(0, baseY)
-          for (let x = 0; x <= width; x += 36) {
-            const nx = x / width
-            const pull = Math.exp(-Math.pow((nx - smoothPtr.x) * 3, 2)) * (smoothPtr.y - 0.35) * 44
-            const y =
-              baseY +
-              Math.sin(nx * 4.2 + t * (0.45 + band * 0.15) + band) * 32 +
-              Math.cos(nx * 2.4 - t * 0.3) * 16 +
-              pull
-            ctx.lineTo(x, y)
+      const cols = Math.ceil(width / CELL)
+      const rows = Math.ceil(height / CELL)
+      const invW = 1 / Math.max(1, width)
+      const invH = 1 / Math.max(1, height)
+
+      for (let r = 0; r < rows; r++) {
+        const py = r * CELL
+        const cy = py + CELL * 0.5
+        const ny = cy * invH
+        const bayerRow = BAYER_4X4[r & 3]
+
+        for (let c = 0; c < cols; c++) {
+          const px = c * CELL
+          const cx = px + CELL * 0.5
+          const nx = cx * invW
+
+          // Spatial envelope tailored to each section variant so the tiny-box
+          // motif rhymes across the entire portfolio while protecting typography contrast
+          let envelope = 0
+          if (variant === "hero") {
+            const dx = (nx - 0.5) * 1.08
+            const dy = (ny - 0.48) * 1.44
+            const rad = Math.hypot(dx, dy)
+            envelope = Math.max(0, Math.min(1, (rad - 0.42) * 1.65))
+          } else if (variant === "band") {
+            // Flowing horizontal ribbon peaking along center wave
+            const centerWave = 0.5 + Math.sin(nx * 5.4 + t * 1.1) * 0.24
+            const distY = Math.abs(ny - centerWave)
+            envelope = Math.max(0, 1 - distY * 2.15)
+          } else if (variant === "darkroom") {
+            // Subtle perimeter light weave framing Talos phones along top & outer sides
+            const sideEdge = Math.max(0, Math.min(1, (Math.abs(nx - 0.5) - 0.24) * 3.1))
+            const topEdge = Math.max(0, 1 - ny * 3.6)
+            envelope = Math.max(sideEdge * 0.85, topEdge * 0.72)
+          } else if (variant === "footer") {
+            // Sculptural bottom-right & lower horizon tapestry echoing the hero
+            const rightFlow = Math.max(0, (nx - 0.34) * 1.5)
+            const bottomFlow = Math.max(0, (ny - 0.35) * 1.55)
+            envelope = Math.min(1, rightFlow * 0.65 + bottomFlow * 0.75)
+          } else {
+            // case-header: quiet top-right architectural mist
+            const rightCorner = Math.max(0, (nx - 0.52) * 2.1) * Math.max(0, 1 - ny * 1.1)
+            envelope = Math.min(1, rightCorner)
           }
-          ctx.lineTo(width, baseY + 155)
-          ctx.lineTo(0, baseY + 155)
-          ctx.closePath()
-          ctx.fillStyle = ribbonGrad
-          ctx.fill()
-        }
-        ctx.restore()
-      }
 
-      // 3. Subtle architectural latitude/horizon hairlines (Swiss precision grammar)
-      ctx.save()
-      ctx.strokeStyle = pal.hairlineColor
-      ctx.lineWidth = 1
-      const yLines = [0.28, 0.62]
-      for (const frac of yLines) {
-        const y = Math.round(height * frac) + 0.5
-        ctx.beginPath()
-        ctx.moveTo(0, y)
-        ctx.lineTo(width, y)
-        ctx.stroke()
-      }
-      ctx.restore()
+          // Cursor magnetic boost (lets visitors wake up tiny boxes anywhere in interactive sections)
+          let cursorBoost = 0
+          if (smoothPtr.active) {
+            const dx = cx - smoothPtr.x
+            const dy = cy - smoothPtr.y
+            const distSq = dx * dx + dy * dy
+            if (distSq < 36100) {
+              // radius 190px
+              const falloff = 1 - Math.sqrt(distSq) / 190
+              cursorBoost = falloff * falloff * 0.62
+            }
+          }
 
-      // 4. Delicate zenith stars in night/twilight phases
-      if (pal.stars) {
-        ctx.save()
-        for (const s of STARS) {
-          const twinkle = reducedMotion ? 0.38 : 0.22 + 0.28 * (0.5 + 0.5 * Math.sin(t * 1.4 + s.phase))
-          ctx.fillStyle = `rgba(243, 244, 246, ${twinkle.toFixed(3)})`
-          ctx.beginPath()
-          ctx.arc(s.nx * width, s.ny * height, s.r, 0, Math.PI * 2)
-          ctx.fill()
-        }
-        ctx.restore()
-      }
+          // Click ripple boost
+          let rippleBoost = 0
+          if (ripples && ripples.length > 0) {
+            for (let k = 0; k < ripples.length; k++) {
+              const rip = ripples[k]
+              const age = (nowMs - rip.bornAt) * 0.001
+              const radius = age * 340
+              const dist = Math.hypot(cx - rip.x, cy - rip.y)
+              const band = Math.abs(dist - radius)
+              if (band < 38) {
+                const fade = Math.max(0, 1 - age / 1.6)
+                rippleBoost += (1 - band / 38) * fade * 0.8
+              }
+            }
+          }
 
-      // 5. Delicate concentric optical refraction rings on click
-      const ripples = ripplesRef.current
-      while (ripples.length > 0 && nowMs - ripples[0].bornAt > 1500) {
-        ripples.shift()
-      }
-      if (ripples.length > 0) {
-        ctx.save()
-        ctx.lineWidth = 1.25
-        for (const rip of ripples) {
-          const progress = (nowMs - rip.bornAt) / 1500
-          const eased = 1 - Math.pow(1 - progress, 3)
-          const radius = 14 + eased * 240
-          const alpha = Math.max(0, (1 - progress) * 0.55)
-          ctx.strokeStyle = pal.ringColor
-          ctx.globalAlpha = alpha
-          ctx.beginPath()
-          ctx.arc(rip.x, rip.y, radius, 0, Math.PI * 2)
-          ctx.stroke()
+          if (envelope <= 0.04 && cursorBoost <= 0.04 && rippleBoost <= 0.04) {
+            continue
+          }
+
+          const waveA = Math.sin(nx * 5.8 + t * 1.15 + Math.cos(ny * 3.6 - t * 0.7))
+          const waveB = Math.cos(ny * 4.4 - t * 0.85 + Math.sin(nx * 3.2 + t * 0.6))
+          const curtain =
+            pal.aurora && variant === "hero"
+              ? Math.max(
+                  0,
+                  Math.sin(nx * 7.2 + t * 1.2 + Math.sin(ny * 2.2) * 1.6) *
+                    Math.exp(-Math.pow((ny - 0.22 - Math.sin(nx * 3 + t) * 0.07) * 3.0, 2))
+                ) * 0.65
+              : 0
+
+          const energy =
+            envelope * (0.50 + 0.30 * waveA + 0.22 * waveB) +
+            curtain +
+            cursorBoost +
+            rippleBoost
+
+          if (energy <= 0.14) continue
+
+          const dithered = energy - bayerRow[c & 3] * 0.54
+          if (dithered <= 0.06) continue
+
+          const bucketIdx = Math.min(
+            ALPHA_BUCKETS - 1,
+            Math.max(0, Math.floor(dithered * ALPHA_BUCKETS))
+          )
+
+          const useAccent = rippleBoost > 0.18 || cursorBoost > 0.34
+          const buckets = useAccent
+            ? accentBuckets
+            : waveA > 0.08
+              ? primaryBuckets
+              : secondaryBuckets
+
+          ctx.fillStyle = buckets[bucketIdx]
+
+          // Crisp machined tiny boxes: full 11x11 tile at high energy, smaller inset micro-squares tapering inward
+          if (dithered > 0.46) {
+            ctx.fillRect(px, py, BOX_SIZE, BOX_SIZE)
+          } else if (dithered > 0.24) {
+            const s = Math.max(4, Math.round(BOX_SIZE * 0.64))
+            const off = Math.floor((CELL - s) * 0.5)
+            ctx.fillRect(px + off, py + off, s, s)
+          } else {
+            const s = Math.max(2, Math.round(BOX_SIZE * 0.34))
+            const off = Math.floor((CELL - s) * 0.5)
+            ctx.fillRect(px + off, py + off, s, s)
+          }
         }
-        ctx.restore()
       }
 
       if (!reducedMotion && isInView && !document.hidden) {
@@ -303,7 +356,7 @@ export function NordicLightCanvas({
 
     const io = new IntersectionObserver(
       (entries) => {
-        const visible = entries[0]?.isIntersecting ?? true
+        const visible = entries[0]?.isIntersecting ?? false
         isInView = visible
         if (visible) startLoop()
         else stopLoop()
@@ -318,7 +371,6 @@ export function NordicLightCanvas({
     }
     document.addEventListener("visibilitychange", onVisibility)
 
-    // Paint initial frame immediately
     drawFrame(performance.now())
 
     return () => {
@@ -327,7 +379,7 @@ export function NordicLightCanvas({
       ro.disconnect()
       document.removeEventListener("visibilitychange", onVisibility)
     }
-  }, [pointerRef, ripplesRef, paletteKey])
+  }, [variant, pointerRef, ripplesRef, paletteKey])
 
   return (
     <canvas
