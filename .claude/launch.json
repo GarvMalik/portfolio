@@ -2,28 +2,10 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "photography",
-      "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "dev", "--prefix", "/Users/primary/Photography website"],
-      "port": 3000
-    },
-    {
       "name": "portfolio",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "dev", "--", "--port", "3001"],
-      "port": 3001
-    },
-    {
-      "name": "talos-app",
-      "runtimeExecutable": "python3",
-      "runtimeArgs": ["-m", "http.server", "3002", "--directory", "/Users/primary/Documents/talos-app-latest"],
-      "port": 3002
-    },
-    {
-      "name": "timeless",
-      "runtimeExecutable": "python3",
-      "runtimeArgs": ["-m", "http.server", "5050", "--directory", "/private/tmp/claude-501/-Users-primary-my-portfolio/3110c849-589e-44fa-8a0e-f3905ad5481c/scratchpad/timeless"],
-      "port": 5050
+      "runtimeArgs": ["run", "dev"],
+      "port": 3000
     }
   ]
 }

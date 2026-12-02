@@ -36,6 +36,12 @@
   --project-stage: var(--bg-subtle);
 
   /* Per-project light mode tokens */
+  --valo-accent: #22505D;
+  --valo-sun: #9E6814;
+  --valo-stage: #EAE6DC;
+  --kajo-accent: #186446;
+  --kajo-red: #A8321F;
+  --kajo-stage: #DFE8E6;
   --talos-accent: #25542E;
   --talos-stage: #E4ECE3;
   --cityloop-accent: #A93F1B;
@@ -75,6 +81,12 @@
   --shadow-soft: 0 22px 48px -20px rgba(0, 0, 0, 0.55);
   --shadow-device: 0 26px 56px -18px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(240, 237, 230, 0.10);
 
+  --valo-accent: #8CC3CF;
+  --valo-sun: #E2A33D;
+  --valo-stage: #151B1C;
+  --kajo-accent: #72E3B4;
+  --kajo-red: #FF8A7D;
+  --kajo-stage: #101822;
   --talos-accent: #74B95C;
   --talos-stage: #161F17;
   --cityloop-accent: #E6764C;
@@ -89,6 +101,14 @@
   --eeg-stage: #1A1525;
 }
 
+[data-project="valo"] {
+  --project-accent: var(--valo-accent);
+  --project-stage: var(--valo-stage);
+}
+[data-project="kajo"] {
+  --project-accent: var(--kajo-accent);
+  --project-stage: var(--kajo-stage);
+}
 [data-project="talos"] {
   --project-accent: var(--talos-accent);
   --project-stage: var(--talos-stage);

@@ -1,4 +1,4 @@
-export type ProjectCategory = "product" | "research"
+export type ProjectCategory = "product" | "systems" | "research"
 
 export interface ProjectEntry {
   slug: string
@@ -15,20 +15,58 @@ export interface ProjectEntry {
   summary: string
   hook: string
   tags: string[]
-  accentLight: string
-  accentDark: string
-  stageBgLight: string
-  stageBgDark: string
   href: string
   liveUrl?: string
   repoUrl?: string
+  figmaUrl?: string
   pdfUrl?: string
 }
 
 export const PROJECTS: ProjectEntry[] = [
   {
-    slug: "talos",
+    slug: "valo",
     index: "01",
+    title: "Valo",
+    shortTitle: "Valo",
+    subtitle: "Light and weather planning for photographers — without a black-box score",
+    year: "2026",
+    timeline: "Nov 2026",
+    role: "Solo: Research, UX/UI, Design System & Build",
+    context: "Personal Shipped Product · Cloudflare Workers PWA",
+    categories: ["product", "systems"],
+    disciplineLabel: "Product Design · 201-Var Design System · Live PWA",
+    summary:
+      "Overcast sky ruins a landscape shoot and flatters a portrait — yet most photo-planning apps mash the sky into one opaque 'photo score'. Valo puts sun, moon, twilight phases, and three cloud layers on one keyboard-accessible timeline, labelling every figure by how certain it actually is (Calculated, Forecast, Estimate, or Interpretation).",
+    hook: "201 Figma variables · 72/72 AA contrast pairs · React 19 + Astronomy Engine",
+    tags: ["Product Design", "Design System", "WCAG 2.2 AA", "React 19"],
+    href: "/projects/valo",
+    liveUrl: "https://valo.garv-malik.workers.dev",
+    repoUrl: "https://github.com/GarvMalik/Valo",
+    figmaUrl: "https://www.figma.com/design/nEayVKui7mi2kyMDu7CS86/Valo-Design-System?node-id=0-1",
+  },
+  {
+    slug: "kajo",
+    index: "02",
+    title: "Kajo",
+    shortTitle: "Kajo",
+    subtitle: "An honest Northern Lights and viewing-weather outlook for Finland",
+    year: "2026",
+    timeline: "Nov – Dec 2026",
+    role: "Solo: Product Design, Design System & Front-End",
+    context: "Personal Shipped Product · Multi-Model Forecast Engine",
+    categories: ["product", "systems", "research"],
+    disciplineLabel: "Product Design · 217-Var Night-Vision System · Backtested Forecast",
+    summary:
+      "A '40% aurora chance' built solely from the global Kp index means very little under 98% Lapland cloud cover. Kajo answers three separate questions — geomagnetic activity, cloud cover across four weather models, and sky darkness — in a five-step outlook built for gloved hands and dark-adapted eyes, complete with a one-switch red Night-Vision mode.",
+    hook: "217 Figma variables · 1,420-hour Finnish cloud backtest · Red Night-Vision mode",
+    tags: ["Data Visualisation", "Design System", "Night-Vision UX", "TypeScript"],
+    href: "/projects/kajo",
+    figmaUrl: "https://www.figma.com/design/WWlCwzVc9l3vmAXdhkktKU/Kajo-Design-System?node-id=2-7",
+    repoUrl: "https://github.com/GarvMalik/kajo-aurora",
+  },
+  {
+    slug: "talos",
+    index: "03",
     title: "Talos Care",
     shortTitle: "Talos Care",
     subtitle: "Pre-appointment voice & chat screening for sensitive symptoms",
@@ -42,17 +80,13 @@ export const PROJECTS: ProjectEntry[] = [
       "Patients routinely hold back symptoms around mental health, sexual health, or substance use because they worry a clinician will judge them. Talos lets them talk or tap through a private pre-screening before the appointment, then hands the doctor a scannable QR summary — with zero backend servers ever touching patient data.",
     hook: "Shipped browser app in 10 languages · Groq Llama-4-Scout + Web Speech API",
     tags: ["Conversational UX", "Voice Interface", "Groq API", "Zero-Backend Privacy"],
-    accentLight: "#2D5A36",
-    accentDark: "#6FB357",
-    stageBgLight: "#E6ECE5",
-    stageBgDark: "#151D16",
     href: "/projects/talos",
     liveUrl: "https://garvmalik.github.io/talos-app",
     repoUrl: "https://github.com/GarvMalik/talos-app",
   },
   {
     slug: "cityloop",
-    index: "02",
+    index: "04",
     title: "CityLoop",
     shortTitle: "CityLoop",
     subtitle: "Weather- and mood-aware local discovery for Tampere",
@@ -66,15 +100,11 @@ export const PROJECTS: ProjectEntry[] = [
       "Most city guides assume you already know what you are looking for. CityLoop starts from what is actually happening outside — 12°C and raining on a Tuesday evening — and pairs local saunas, museums, gig listings, and cafés with how much energy you have left.",
     hook: "15+ high-fidelity screens · Heuristic evaluation & cognitive walkthroughs",
     tags: ["Mobile UX/UI", "Context-Aware Design", "Heuristic Evaluation", "WCAG 2.2"],
-    accentLight: "#B6461F",
-    accentDark: "#E26D42",
-    stageBgLight: "#EFE5DE",
-    stageBgDark: "#1E1613",
     href: "/projects/cityloop",
   },
   {
     slug: "mytown",
-    index: "03",
+    index: "05",
     title: "MyTown",
     shortTitle: "MyTown",
     subtitle: "First-month relocation guide for international students in Finland",
@@ -82,21 +112,17 @@ export const PROJECTS: ProjectEntry[] = [
     timeline: "Oct – Dec 2025",
     role: "Product & Service Designer",
     context: "Group Service Design Project · Tampere University",
-    categories: ["product"],
+    categories: ["product", "systems"],
     disciplineLabel: "Service Design · Co-Creation · Design System",
     summary:
       "Landing in Finland means untangling DVV registration, police ID, bank authentication, SIM plans, and transit cards all in week one — mostly across Finnish-only portals and scattered Telegram chats. Co-created with newly arrived students, MyTown puts those errands in the order they actually depend on each other.",
     hook: "Co-creation workshop + full Figma token & component system",
     tags: ["Service Design", "Co-Creation", "Information Architecture", "Design System"],
-    accentLight: "#285C8F",
-    accentDark: "#69AEF0",
-    stageBgLight: "#E3EAF0",
-    stageBgDark: "#141A21",
     href: "/projects/mytown",
   },
   {
     slug: "playpal",
-    index: "04",
+    index: "06",
     title: "PlayPal",
     shortTitle: "PlayPal",
     subtitle: "Finding pickup sports partners and booking courts in one flow",
@@ -104,21 +130,17 @@ export const PROJECTS: ProjectEntry[] = [
     timeline: "Oct – Dec 2025",
     role: "UI/UX Designer",
     context: "Academic Project · Tampere University",
-    categories: ["product"],
+    categories: ["product", "systems"],
     disciplineLabel: "Design System · Mobile Interaction",
     summary:
       "People rarely stop playing badminton or football because they lose interest — they stop because coordinating six strangers on WhatsApp and booking a court on a separate site takes twenty messages. PlayPal matches players by skill tier and folds venue booking directly into game setup.",
     hook: "Component-first Figma library · Unified player matching & court booking",
     tags: ["Design Systems", "Interaction Design", "Mobile App", "User Flows"],
-    accentLight: "#1D56C9",
-    accentDark: "#5C98FF",
-    stageBgLight: "#E3E9F4",
-    stageBgDark: "#131824",
     href: "/projects/playpal",
   },
   {
     slug: "noise-experiment",
-    index: "05",
+    index: "07",
     title: "Noise & Reaction Time",
     shortTitle: "Noise Study",
     subtitle: "Controlled lab study on traffic noise, motor speed, and perceived focus",
@@ -132,15 +154,11 @@ export const PROJECTS: ProjectEntry[] = [
       "We tested whether ambient traffic noise slows down button-press reaction times across silent (<40 dB), moderate (40–60 dB), and loud (60–80 dB) conditions. Objective speed barely moved (6 ms gap, p = .687), yet participants felt significantly less focused in loud noise (p = .020) — a sharp lesson in why task metrics alone miss half the user experience.",
     hook: "90 trials per participant · E-Prime 3.0, Chronos & SPSS analysis",
     tags: ["Controlled Experiment", "E-Prime 3.0", "SPSS", "Within-Subjects"],
-    accentLight: "#966612",
-    accentDark: "#E6B655",
-    stageBgLight: "#EFE9DC",
-    stageBgDark: "#1D1912",
     href: "/projects/noise-experiment",
   },
   {
     slug: "eeg-adhd",
-    index: "06",
+    index: "08",
     title: "EEG ADHD Classification",
     shortTitle: "EEG ADHD Thesis",
     subtitle: "Detecting childhood ADHD from 19-channel brainwave recordings",
@@ -154,10 +172,6 @@ export const PROJECTS: ProjectEntry[] = [
       "ADHD diagnosis still relies heavily on subjective parent and teacher checklists. For my undergraduate computer science thesis, I built an MNE preprocessing pipeline on 19-channel EEG data from 121 children, benchmarked seven classical classifiers across six scalers, and trained a 5-block 1D CNN directly on raw signal segments to reach 98.53% cross-validated accuracy.",
     hook: "121-child EEG dataset · 98.53% 10-fold CV accuracy with 1D CNN",
     tags: ["Deep Learning (CNN)", "EEG / MNE-Python", "LightGBM & XGBoost", "B.Tech Thesis"],
-    accentLight: "#5B38B5",
-    accentDark: "#A480FF",
-    stageBgLight: "#EAE5F3",
-    stageBgDark: "#181422",
     href: "/projects/eeg-adhd",
     pdfUrl: "/garv-malik-thesis-eeg-adhd.pdf",
   },
@@ -218,10 +232,10 @@ export const CAPABILITIES = [
     group: "Product & Interaction",
     items: [
       "Interaction & flow architecture",
-      "Component-first design systems",
+      "Token-bound Figma design systems",
       "Information architecture & sitemaps",
-      "Interactive prototyping (Figma & code)",
-      "WCAG 2.2 AA accessibility",
+      "Interactive prototyping (Figma & React)",
+      "WCAG 2.2 AA & axe-core verification",
     ],
   },
   {
@@ -231,17 +245,17 @@ export const CAPABILITIES = [
       "Heuristic evaluation & walkthroughs",
       "Usability testing & journey mapping",
       "Controlled lab studies (E-Prime, SPSS)",
-      "Quantitative & statistical analysis",
+      "Forecast & model calibration analysis",
     ],
   },
   {
-    group: "Technical & Tools",
+    group: "Engineering & Stack",
     items: [
-      "Figma, Miro & Mural",
-      "HTML, CSS, JavaScript / TypeScript",
-      "LLM prompt constraints & Web Speech API",
+      "Figma Variables, Miro & Mural",
+      "React 19, TypeScript & Next.js",
+      "Cloudflare Workers, Groq & Web Speech API",
       "Python (MNE, scikit-learn, TensorFlow)",
-      "Git, GitHub & design-to-dev handoff",
+      "Playwright, Vitest & design-to-dev parity",
     ],
   },
 ]

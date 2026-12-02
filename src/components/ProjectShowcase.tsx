@@ -5,14 +5,19 @@ import Image from "next/image"
 import { PROJECTS, type ProjectEntry } from "@/data/projects"
 import { TransitionLink } from "./TransitionLink"
 
-type FilterKey = "all" | "product" | "research"
+type FilterKey = "all" | "product" | "systems" | "research"
 
 const FILTERS: { key: FilterKey; label: string; count: number }[] = [
   { key: "all", label: "All Work", count: PROJECTS.length },
   {
     key: "product",
-    label: "Product & Systems",
+    label: "Products & Apps",
     count: PROJECTS.filter((p) => p.categories.includes("product")).length,
+  },
+  {
+    key: "systems",
+    label: "Design Systems",
+    count: PROJECTS.filter((p) => p.categories.includes("systems")).length,
   },
   {
     key: "research",
@@ -23,16 +28,107 @@ const FILTERS: { key: FilterKey; label: string; count: number }[] = [
 
 function ProjectVisualStage({ slug, priority = false }: { slug: string; priority?: boolean }) {
   switch (slug) {
+    case "valo":
+      return (
+        <div
+          className="relative w-full overflow-hidden rounded-2xl border p-5 sm:p-8 flex items-center justify-center"
+          style={{
+            backgroundColor: "var(--valo-stage)",
+            borderColor: "var(--border)",
+          }}
+        >
+          <div className="preview-zoom relative w-full">
+            <div
+              className="rounded-xl overflow-hidden border bg-[#F6F4EF]"
+              style={{
+                borderColor: "var(--border)",
+                boxShadow: "var(--shadow-soft)",
+              }}
+            >
+              <Image
+                src="/valo/day-light-desktop.jpg"
+                alt="Valo day view showing sun elevation, twilight phases, cloud layers, and provenance tags"
+                width={1280}
+                height={900}
+                priority={priority}
+                className="w-full h-auto block"
+              />
+            </div>
+            <div
+              className="hidden sm:block absolute -bottom-3 right-4 w-[24%] rounded-xl overflow-hidden border"
+              style={{
+                borderColor: "rgba(255,255,255,0.16)",
+                boxShadow: "var(--shadow-device)",
+              }}
+            >
+              <Image
+                src="/valo/day-dark-mobile.jpg"
+                alt="Valo dark theme mobile view"
+                width={350}
+                height={758}
+                priority={priority}
+                className="w-full h-auto block"
+              />
+            </div>
+          </div>
+        </div>
+      )
+
+    case "kajo":
+      return (
+        <div
+          className="relative w-full overflow-hidden rounded-2xl border p-5 sm:p-8 flex items-center justify-center"
+          style={{
+            backgroundColor: "var(--kajo-stage)",
+            borderColor: "var(--border)",
+          }}
+        >
+          <div className="preview-zoom relative w-full">
+            <div
+              className="rounded-xl overflow-hidden border bg-[#070B14]"
+              style={{
+                borderColor: "rgba(255,255,255,0.12)",
+                boxShadow: "var(--shadow-soft)",
+              }}
+            >
+              <Image
+                src="/kajo/tonight-night-desktop.jpg"
+                alt="Kajo Tonight view for Rovaniemi showing honest cloud-blocked verdict and three viewing dimensions"
+                width={1280}
+                height={860}
+                priority={priority}
+                className="w-full h-auto block"
+              />
+            </div>
+            <div
+              className="hidden sm:block absolute -bottom-3 right-4 w-[24%] rounded-xl overflow-hidden border"
+              style={{
+                borderColor: "rgba(255,138,125,0.28)",
+                boxShadow: "var(--shadow-device)",
+              }}
+            >
+              <Image
+                src="/kajo/tonight-nightvision-mobile.jpg"
+                alt="Kajo red Night-Vision mobile mode preserving dark adaptation"
+                width={350}
+                height={758}
+                className="w-full h-auto block"
+              />
+            </div>
+          </div>
+        </div>
+      )
+
     case "talos":
       return (
         <div
-          className="relative w-full overflow-hidden rounded-2xl border px-5 pt-8 pb-0 sm:px-10 sm:pt-10 min-h-[300px] sm:min-h-[390px] flex items-end justify-center"
+          className="relative w-full overflow-hidden rounded-2xl border px-5 pt-8 pb-0 sm:px-10 sm:pt-10 min-h-[300px] sm:min-h-[380px] flex items-end justify-center"
           style={{
             backgroundColor: "var(--talos-stage)",
             borderColor: "var(--border)",
           }}
         >
-          <div className="preview-zoom grid grid-cols-3 gap-3 sm:gap-5 items-end max-w-[560px] w-full">
+          <div className="preview-zoom grid grid-cols-3 gap-3 sm:gap-5 items-end max-w-[540px] w-full">
             <div
               className="rounded-t-[18px] overflow-hidden border-t border-x translate-y-4"
               style={{
@@ -45,7 +141,6 @@ function ProjectVisualStage({ slug, priority = false }: { slug: string; priority
                 alt="Talos Care home screen with Start Screening and Emergency Protocols"
                 width={330}
                 height={715}
-                priority={priority}
                 className="w-full h-auto block"
               />
             </div>
@@ -61,7 +156,6 @@ function ProjectVisualStage({ slug, priority = false }: { slug: string; priority
                 alt="Talos Care continuous voice listening orb"
                 width={330}
                 height={715}
-                priority={priority}
                 className="w-full h-auto block"
               />
             </div>
@@ -131,14 +225,14 @@ function ProjectVisualStage({ slug, priority = false }: { slug: string; priority
     case "mytown":
       return (
         <div
-          className="relative w-full overflow-hidden rounded-2xl border px-6 pt-8 pb-0 sm:px-8 sm:pt-10 aspect-[4/3] sm:aspect-[16/13] flex items-end justify-center"
+          className="relative w-full overflow-hidden rounded-2xl border px-6 pt-8 pb-0 sm:px-8 sm:pt-10 aspect-[16/11] flex items-end justify-center"
           style={{
             backgroundColor: "var(--mytown-stage)",
             borderColor: "var(--border)",
           }}
         >
           <div
-            className="preview-zoom w-full max-w-[360px] h-[94%] rounded-t-[18px] overflow-hidden border-t border-x bg-white"
+            className="preview-zoom w-full max-w-[380px] h-[94%] rounded-t-[18px] overflow-hidden border-t border-x bg-white"
             style={{
               borderColor: "var(--border)",
               boxShadow: "var(--shadow-device)",
@@ -158,14 +252,14 @@ function ProjectVisualStage({ slug, priority = false }: { slug: string; priority
     case "playpal":
       return (
         <div
-          className="relative w-full overflow-hidden rounded-2xl border p-5 sm:p-8 flex items-center justify-center"
+          className="relative w-full overflow-hidden rounded-2xl border p-5 sm:p-7 aspect-[16/11] flex items-center justify-center"
           style={{
             backgroundColor: "var(--playpal-stage)",
             borderColor: "var(--border)",
           }}
         >
           <div
-            className="preview-zoom w-full rounded-xl overflow-hidden border bg-white"
+            className="preview-zoom w-full h-full rounded-xl overflow-hidden border bg-white"
             style={{
               borderColor: "var(--border)",
               boxShadow: "var(--shadow-soft)",
@@ -176,7 +270,7 @@ function ProjectVisualStage({ slug, priority = false }: { slug: string; priority
               alt="PlayPal Home, Play, and Book venue screens"
               width={1100}
               height={900}
-              className="w-full h-auto block"
+              className="w-full h-full object-cover object-top block"
             />
           </div>
         </div>
@@ -274,7 +368,6 @@ function ProjectVisualStage({ slug, priority = false }: { slug: string; priority
             <span style={{ color: "var(--ink-muted)" }}>10-Fold CV</span>
           </div>
 
-          {/* Crisp SVG EEG Epoch Signal + Model Accuracy Bars */}
           <div className="my-5 space-y-5">
             <svg
               viewBox="0 0 420 58"
@@ -402,8 +495,140 @@ function CompactEditorialItem({ project }: { project: ProjectEntry }) {
           className="pt-1 font-mono-meta text-xs"
           style={{ color: "var(--ink-muted)" }}
         >
-          Role: {project.role}
+          {project.hook}
         </p>
+      </div>
+    </article>
+  )
+}
+
+function FeatureSpread({
+  project,
+  badge,
+  badgeBg,
+  badgeFg,
+  reversed = false,
+  priority = false,
+}: {
+  project: ProjectEntry
+  badge: string
+  badgeBg: string
+  badgeFg: string
+  reversed?: boolean
+  priority?: boolean
+}) {
+  return (
+    <article className="group grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+      <div
+        className={`lg:col-span-5 space-y-4 ${
+          reversed ? "order-2 lg:order-2" : "order-2 lg:order-1"
+        }`}
+      >
+        <div className="flex flex-wrap items-center gap-2.5 font-mono-meta text-xs">
+          <span style={{ color: "var(--ink-muted)" }}>
+            {project.index} · {project.year}
+          </span>
+          <span
+            className="px-2.5 py-0.5 rounded-full"
+            style={{
+              backgroundColor: badgeBg,
+              color: badgeFg,
+            }}
+          >
+            {badge}
+          </span>
+        </div>
+
+        <h3 className="text-3xl sm:text-4xl font-medium tracking-[-0.03em] leading-[1.08]">
+          <TransitionLink
+            href={project.href}
+            className="group-hover:text-[var(--accent)] transition-colors"
+          >
+            {project.title}
+          </TransitionLink>
+        </h3>
+
+        <p
+          className="font-serif-editorial italic text-lg sm:text-xl leading-snug"
+          style={{ color: "var(--ink)" }}
+        >
+          {project.subtitle}
+        </p>
+
+        <p
+          className="text-[16px] leading-[1.65]"
+          style={{ color: "var(--ink-secondary)" }}
+        >
+          {project.summary}
+        </p>
+
+        <div
+          className="pt-1 font-mono-meta text-xs space-y-1"
+          style={{ color: "var(--ink-muted)" }}
+        >
+          <p>Role: {project.role}</p>
+          <p>{project.hook}</p>
+        </div>
+
+        <div className="pt-3 flex flex-wrap items-center gap-5">
+          <TransitionLink
+            href={project.href}
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium transition-opacity hover:opacity-90"
+            style={{
+              backgroundColor: "var(--ink)",
+              color: "var(--bg)",
+            }}
+          >
+            <span>Read case study</span>
+            <span className="arrow-shift-right" aria-hidden="true">
+              →
+            </span>
+          </TransitionLink>
+
+          {project.liveUrl && (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="editorial-link text-sm font-mono-meta"
+              style={{ color: "var(--ink-secondary)" }}
+            >
+              <span>Live app</span>
+              <span className="arrow-shift" aria-hidden="true">
+                ↗
+              </span>
+            </a>
+          )}
+
+          {!project.liveUrl && project.figmaUrl && (
+            <a
+              href={project.figmaUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="editorial-link text-sm font-mono-meta"
+              style={{ color: "var(--ink-secondary)" }}
+            >
+              <span>Figma library</span>
+              <span className="arrow-shift" aria-hidden="true">
+                ↗
+              </span>
+            </a>
+          )}
+        </div>
+      </div>
+
+      <div
+        className={`lg:col-span-7 ${
+          reversed ? "order-1 lg:order-1" : "order-1 lg:order-2"
+        }`}
+      >
+        <TransitionLink
+          href={project.href}
+          aria-label={`Open ${project.title} case study`}
+          className="block"
+        >
+          <ProjectVisualStage slug={project.slug} priority={priority} />
+        </TransitionLink>
       </div>
     </article>
   )
@@ -417,12 +642,7 @@ export function ProjectShowcase() {
       ? PROJECTS
       : PROJECTS.filter((p) => p.categories.includes(filter))
 
-  const talos = PROJECTS[0]
-  const cityloop = PROJECTS[1]
-  const mytown = PROJECTS[2]
-  const playpal = PROJECTS[3]
-  const noise = PROJECTS[4]
-  const eeg = PROJECTS[5]
+  const [valo, kajo, talos, cityloop, mytown, playpal, noise, eeg] = PROJECTS
 
   return (
     <section
@@ -447,7 +667,7 @@ export function ProjectShowcase() {
               id="selected-work-heading"
               className="text-2xl sm:text-3xl font-medium tracking-[-0.025em]"
             >
-              Case studies &amp; empirical research
+              Products, design systems &amp; empirical studies
             </h2>
           </div>
 
@@ -481,179 +701,129 @@ export function ProjectShowcase() {
 
         {filter === "all" ? (
           <div className="space-y-20 md:space-y-28">
-            {/* 01 — Lead Feature: Talos Care */}
-            <article className="group grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-              <div className="lg:col-span-5 space-y-4 order-2 lg:order-1">
-                <div className="flex flex-wrap items-center gap-2.5 font-mono-meta text-xs">
-                  <span style={{ color: "var(--ink-muted)" }}>
-                    {talos.index} · {talos.year}
-                  </span>
-                  <span
-                    className="px-2.5 py-0.5 rounded-full"
-                    style={{
-                      backgroundColor: "var(--talos-stage)",
-                      color: "var(--talos-accent)",
-                    }}
-                  >
-                    Live Web App
-                  </span>
-                </div>
+            {/* 01 — Lead Feature: Valo */}
+            <FeatureSpread
+              project={valo}
+              badge="Live PWA · Solo Design & Build"
+              badgeBg="var(--valo-stage)"
+              badgeFg="var(--valo-accent)"
+              priority
+            />
 
-                <h3 className="text-3xl sm:text-4xl font-medium tracking-[-0.03em] leading-[1.08]">
-                  <TransitionLink
-                    href={talos.href}
-                    className="group-hover:text-[var(--accent)] transition-colors"
-                  >
-                    {talos.title}
-                  </TransitionLink>
-                </h3>
-
-                <p
-                  className="font-serif-editorial italic text-lg sm:text-xl leading-snug"
-                  style={{ color: "var(--ink)" }}
-                >
-                  {talos.subtitle}
-                </p>
-
-                <p
-                  className="text-[16px] leading-[1.65]"
-                  style={{ color: "var(--ink-secondary)" }}
-                >
-                  {talos.summary}
-                </p>
-
-                <div
-                  className="pt-1 font-mono-meta text-xs space-y-1"
-                  style={{ color: "var(--ink-muted)" }}
-                >
-                  <p>Role: {talos.role}</p>
-                  <p>{talos.hook}</p>
-                </div>
-
-                <div className="pt-3 flex flex-wrap items-center gap-5">
-                  <TransitionLink
-                    href={talos.href}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium transition-opacity hover:opacity-90"
-                    style={{
-                      backgroundColor: "var(--ink)",
-                      color: "var(--bg)",
-                    }}
-                  >
-                    <span>Read case study</span>
-                    <span className="arrow-shift-right" aria-hidden="true">
-                      →
-                    </span>
-                  </TransitionLink>
-
-                  {talos.liveUrl && (
-                    <a
-                      href={talos.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="editorial-link text-sm font-mono-meta"
-                      style={{ color: "var(--ink-secondary)" }}
-                    >
-                      <span>Try live app</span>
-                      <span className="arrow-shift" aria-hidden="true">
-                        ↗
-                      </span>
-                    </a>
-                  )}
-                </div>
-              </div>
-
-              <div className="lg:col-span-7 order-1 lg:order-2">
-                <TransitionLink
-                  href={talos.href}
-                  aria-label="Open Talos Care case study"
-                  className="block"
-                >
-                  <ProjectVisualStage slug="talos" priority />
-                </TransitionLink>
-              </div>
-            </article>
-
-            {/* 02 & 03 — Asymmetric Product Pair: CityLoop (7 cols) + MyTown (5 cols) */}
+            {/* 02 — Alternating Feature: Kajo */}
             <div
-              className="pt-16 md:pt-20 border-t grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-start"
+              className="pt-16 md:pt-20 border-t"
               style={{ borderColor: "var(--border)" }}
             >
-              <div className="lg:col-span-7">
-                <CompactEditorialItem project={cityloop} />
+              <FeatureSpread
+                project={kajo}
+                badge="217-Var System · Backtested Forecast"
+                badgeBg="var(--kajo-stage)"
+                badgeFg="var(--kajo-accent)"
+                reversed
+              />
+            </div>
+
+            {/* 03 — Feature Spread: Talos Care */}
+            <div
+              className="pt-16 md:pt-20 border-t"
+              style={{ borderColor: "var(--border)" }}
+            >
+              <FeatureSpread
+                project={talos}
+                badge="Live Web App · Conversational AI"
+                badgeBg="var(--talos-stage)"
+                badgeFg="var(--talos-accent)"
+              />
+            </div>
+
+            {/* 04, 05, 06 — Studio Product & Service Trio */}
+            <div
+              className="pt-16 md:pt-20 border-t space-y-12"
+              style={{ borderColor: "var(--border)" }}
+            >
+              <div className="max-w-xl space-y-1.5">
+                <p
+                  className="font-mono-meta text-xs uppercase tracking-[0.09em]"
+                  style={{ color: "var(--ink-muted)" }}
+                >
+                  Mobile &amp; Service Design · Tampere University
+                </p>
+                <p
+                  className="text-[15px] leading-relaxed"
+                  style={{ color: "var(--ink-secondary)" }}
+                >
+                  Research-driven concepts tackling spontaneous city outings,
+                  international student relocation, and recreational sports
+                  coordination.
+                </p>
               </div>
-              <div className="lg:col-span-5">
-                <CompactEditorialItem project={mytown} />
+
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-start">
+                <div className="lg:col-span-6">
+                  <CompactEditorialItem project={cityloop} />
+                </div>
+                <div className="lg:col-span-6">
+                  <CompactEditorialItem project={mytown} />
+                </div>
+              </div>
+
+              <div
+                className="pt-12 border-t grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center"
+                style={{ borderColor: "var(--border)" }}
+              >
+                <div className="lg:col-span-7">
+                  <TransitionLink
+                    href={playpal.href}
+                    aria-label="Open PlayPal case study"
+                    className="block"
+                  >
+                    <ProjectVisualStage slug="playpal" />
+                  </TransitionLink>
+                </div>
+                <div className="lg:col-span-5 space-y-3.5">
+                  <p
+                    className="font-mono-meta text-xs"
+                    style={{ color: "var(--ink-muted)" }}
+                  >
+                    {playpal.index} · {playpal.disciplineLabel} · {playpal.year}
+                  </p>
+                  <h3 className="text-2xl sm:text-3xl font-medium tracking-[-0.026em]">
+                    <TransitionLink
+                      href={playpal.href}
+                      className="hover:text-[var(--accent)] transition-colors"
+                    >
+                      {playpal.title}
+                    </TransitionLink>
+                  </h3>
+                  <p
+                    className="font-serif-editorial italic text-lg"
+                    style={{ color: "var(--ink)" }}
+                  >
+                    {playpal.subtitle}
+                  </p>
+                  <p
+                    className="text-[15.5px] leading-[1.64]"
+                    style={{ color: "var(--ink-secondary)" }}
+                  >
+                    {playpal.summary}
+                  </p>
+                  <div className="pt-1">
+                    <TransitionLink
+                      href={playpal.href}
+                      className="editorial-link text-sm font-medium"
+                    >
+                      <span>Read case study</span>
+                      <span className="arrow-shift-right" aria-hidden="true">
+                        →
+                      </span>
+                    </TransitionLink>
+                  </div>
+                </div>
               </div>
             </div>
 
-            {/* 04 — Wide Feature: PlayPal */}
-            <article
-              className="pt-16 md:pt-20 border-t group grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center"
-              style={{ borderColor: "var(--border)" }}
-            >
-              <div className="lg:col-span-7">
-                <TransitionLink
-                  href={playpal.href}
-                  aria-label="Open PlayPal case study"
-                  className="block"
-                >
-                  <ProjectVisualStage slug="playpal" />
-                </TransitionLink>
-              </div>
-
-              <div className="lg:col-span-5 space-y-4">
-                <div
-                  className="font-mono-meta text-xs"
-                  style={{ color: "var(--ink-muted)" }}
-                >
-                  {playpal.index} · {playpal.disciplineLabel} · {playpal.year}
-                </div>
-
-                <h3 className="text-3xl sm:text-[2.1rem] font-medium tracking-[-0.028em] leading-[1.1]">
-                  <TransitionLink
-                    href={playpal.href}
-                    className="group-hover:text-[var(--accent)] transition-colors"
-                  >
-                    {playpal.title}
-                  </TransitionLink>
-                </h3>
-
-                <p
-                  className="font-serif-editorial italic text-lg leading-snug"
-                  style={{ color: "var(--ink)" }}
-                >
-                  {playpal.subtitle}
-                </p>
-
-                <p
-                  className="text-[15.5px] leading-[1.64]"
-                  style={{ color: "var(--ink-secondary)" }}
-                >
-                  {playpal.summary}
-                </p>
-
-                <p
-                  className="font-mono-meta text-xs"
-                  style={{ color: "var(--ink-muted)" }}
-                >
-                  Role: {playpal.role} · {playpal.hook}
-                </p>
-
-                <div className="pt-2">
-                  <TransitionLink
-                    href={playpal.href}
-                    className="editorial-link text-sm font-medium"
-                  >
-                    <span>Read case study</span>
-                    <span className="arrow-shift-right" aria-hidden="true">
-                      →
-                    </span>
-                  </TransitionLink>
-                </div>
-              </div>
-            </article>
-
-            {/* 05 & 06 — Empirical & ML Research Pair */}
+            {/* 07 & 08 — Empirical & ML Research Pair */}
             <div
               className="pt-16 md:pt-20 border-t space-y-10"
               style={{ borderColor: "var(--border)" }}
@@ -669,9 +839,8 @@ export function ProjectShowcase() {
                   className="text-[15px] leading-relaxed"
                   style={{ color: "var(--ink-secondary)" }}
                 >
-                  Alongside product design, I run controlled lab experiments and build
-                  machine learning pipelines — habits from my Computer Science degree and
-                  HTI research training.
+                  Controlled lab experiments and neural-network signal pipelines
+                  from my Computer Science degree and HTI research training.
                 </p>
               </div>
 

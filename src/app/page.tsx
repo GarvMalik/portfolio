@@ -23,11 +23,11 @@ export default function HomePage() {
               </p>
 
               <h1 className="text-[2.15rem] sm:text-5xl md:text-[3.35rem] font-medium leading-[1.08] tracking-[-0.032em]">
-                I design clear, unhurried interfaces for{" "}
+                I design clear, honest interfaces for{" "}
                 <span className="font-serif-editorial italic font-normal">
                   messy real-world decisions
                 </span>{" "}
-                — from clinical AI pre-screening to first-week student relocation.
+                — from Nordic light and aurora forecasts to clinical voice AI.
               </h1>
             </div>
 

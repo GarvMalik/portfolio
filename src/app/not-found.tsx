@@ -18,7 +18,7 @@ export default function NotFound() {
           style={{ color: "var(--ink-secondary)" }}
         >
           The link may have moved during the redesign, or the URL might have a
-          typo. All six case studies are right on the homepage.
+          typo. All eight case studies are right on the homepage.
         </p>
         <div className="pt-2">
           <TransitionLink
