@@ -1,16 +1,16 @@
-import { OG_SIZE, renderEditorialOg } from "@/components/OgCard"
+import { OG_SIZE, renderPortfolioOg } from "@/components/OgCard"
 
 export const size = OG_SIZE
 export const contentType = "image/png"
-export const alt = "PlayPal — Case Study by Garv Malik"
+export const alt = "PlayPal · Case Study by Garv Malik"
 
 export default function OpenGraphImage() {
-  return renderEditorialOg({
-    eyebrow: "Case Study 04 · Design System & Mobile Product",
+  return renderPortfolioOg({
+    context: "Design System & Mobile Interaction · 2025",
     title: "PlayPal",
     subtitle:
-      "Skill-matched pickup sports partners and integrated venue booking in a single workflow.",
-    accent: "#1B4FB9",
+      "Skill-matched pickup sports partners and integrated venue booking in one single-sheet flow.",
+    accent: "#3B82F6",
     footerRight: "garvmalik.lol/projects/playpal",
   })
 }

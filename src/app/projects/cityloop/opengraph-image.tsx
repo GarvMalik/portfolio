@@ -1,16 +1,16 @@
-import { OG_SIZE, renderEditorialOg } from "@/components/OgCard"
+import { OG_SIZE, renderPortfolioOg } from "@/components/OgCard"
 
 export const size = OG_SIZE
 export const contentType = "image/png"
-export const alt = "CityLoop — Case Study by Garv Malik"
+export const alt = "CityLoop · Case Study by Garv Malik"
 
 export default function OpenGraphImage() {
-  return renderEditorialOg({
-    eyebrow: "Case Study 02 · Context-Aware Mobile UX",
+  return renderPortfolioOg({
+    context: "Context-Aware Mobile UX · 2025",
     title: "CityLoop",
     subtitle:
       "Weather- and mood-aware local discovery designed for spontaneous evenings in Tampere, Finland.",
-    accent: "#A93F1B",
+    accent: "#D95F30",
     footerRight: "garvmalik.lol/projects/cityloop",
   })
 }

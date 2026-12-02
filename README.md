@@ -1,20 +1,19 @@
-# Garv Malik — Portfolio
+# Garv Malik · Portfolio
 
-Personal portfolio of **Garv Malik**, UX/UI & Product Designer based in Tampere, Finland (M.Sc. in Human-Technology Interaction at Tampere University; B.Tech in Computer Science).
+Personal portfolio of **Garv Malik**, UX and Product Designer based in Tampere, Finland (M.Sc. in Human-Technology Interaction at Tampere University; B.Tech in Computer Science).
 
 Live domain: [https://garvmalik.lol](https://garvmalik.lol)
 
-## Design System & Architecture
+## Design & Engineering Architecture
 
-- **Framework**: Next.js 16 (App Router, React 19 Server Components + focused Client Islands)
+- **Framework**: Next.js 16 (App Router, React 19 Server Components with focused Client Islands)
 - **Typography**: Self-hosted via `next/font/google`
-  - **Instrument Sans** (`--font-sans`) — Primary editorial headings, UI, and body prose
-  - **Newsreader** (`--font-serif`) — Selective italic display emphasis and callouts
-  - **IBM Plex Mono** (`--font-mono`) — Numeric indices, statistical tables, and technical metadata
-- **Colour & Theme System**: CSS Custom Properties (`data-theme="light"` warm archival paper `#F6F4EF` default, with zero-FOUC toggle to `data-theme="dark"` deep warm charcoal `#111110`), all text/accent pairs verified to WCAG 2.2 Level AA/AAA.
-- **Motion & Performance**: Instant first paint (no blocking entrance loader), progressive View Transitions API route navigation, lightweight `IntersectionObserver` scroll reveals, and full `prefers-reduced-motion` / `prefers-contrast: more` support.
-- **Content Registry**: [`src/data/projects.ts`](./src/data/projects.ts) serves as the single source of truth across the homepage showcase, navigation, circular next/previous links, and generated `sitemap.xml`.
-- **Open Graph**: Programmatic `1200×630` editorial preview images generated per route via `next/og`.
+  - **Newsreader** (`--font-display`): Expressive serif display statements, case study headlines, and italic pull insights
+  - **Geist** (`--font-sans`): Crisp grotesque UI, subheadings, and long-form prose
+  - **Geist Mono** (`--font-mono`): Tabular figures, solar coordinates, and statistical tables
+- **Palette & Horizon Theme**: High-contrast gallery chalk (`#F7F7F4`) in daylight mode and obsidian (`#0B0C0F`) in polar night mode, paired with an interactive `Tampere 61.5° N` 24-hour solar horizon slider and zero-FOUC persistence.
+- **Accessibility & Performance**: Instant first paint (no entrance loader), keyboard-operable interactive previews, semantic `ChapterRail` case study navigation, WCAG 2.2 AA contrast verification, and full `prefers-reduced-motion` and `prefers-contrast: more` support.
+- **Content Registry**: [`src/data/projects.ts`](./src/data/projects.ts) serves as the single source of truth across all eight projects, filtering, adjacent project navigation, and `sitemap.xml`.
 
 ## Development
 

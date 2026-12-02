@@ -1,16 +1,16 @@
-import { OG_SIZE, renderEditorialOg } from "@/components/OgCard"
+import { OG_SIZE, renderPortfolioOg } from "@/components/OgCard"
 
 export const size = OG_SIZE
 export const contentType = "image/png"
-export const alt = "Valo — Case Study by Garv Malik"
+export const alt = "Valo · Case Study by Garv Malik"
 
 export default function OpenGraphImage() {
-  return renderEditorialOg({
-    eyebrow: "Case Study 01 · Product Design, Design System & PWA",
+  return renderPortfolioOg({
+    context: "Product Design, Design System & PWA · 2026",
     title: "Valo",
     subtitle:
-      "Light and weather planning for photographers — sun, moon, and sky on one honest timeline.",
-    accent: "#22505D",
+      "Sun, moon, twilight phases, and cloud layers on one honest timeline for photographers.",
+    accent: "#E5B052",
     footerRight: "garvmalik.lol/projects/valo",
   })
 }

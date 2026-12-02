@@ -13,44 +13,34 @@ export function CopyEmail() {
       await navigator.clipboard.writeText(EMAIL)
       setCopied(true)
       clearTimeout(timerRef.current)
-      timerRef.current = setTimeout(() => setCopied(false), 2400)
+      timerRef.current = setTimeout(() => setCopied(false), 2200)
     } catch {
       window.location.href = `mailto:${EMAIL}`
     }
   }
 
   return (
-    <div className="flex flex-wrap items-center gap-3">
+    <div className="flex flex-wrap items-baseline gap-x-6 gap-y-2">
       <button
         type="button"
         onClick={handleCopy}
-        aria-label={`Copy email address ${EMAIL} to clipboard`}
-        className="group inline-flex items-center gap-3 px-5 py-3 rounded-full border text-[15px] font-medium transition-all duration-200 cursor-pointer hover:border-[var(--border-strong)]"
-        style={{
-          backgroundColor: copied ? "var(--ink)" : "var(--surface)",
-          color: copied ? "var(--bg)" : "var(--ink)",
-          borderColor: copied ? "var(--ink)" : "var(--border-strong)",
-        }}
+        aria-label={`Copy email address ${EMAIL}`}
+        className="font-display text-2xl sm:text-4xl tracking-[-0.02em] text-left cursor-pointer hover:text-[var(--accent)] transition-colors"
+        style={{ color: "var(--ink)" }}
       >
-        <span>{EMAIL}</span>
-        <span
-          className="font-mono-meta text-[11px] px-2.5 py-0.5 rounded-full transition-colors duration-200"
-          style={{
-            backgroundColor: copied ? "rgba(255,255,255,0.16)" : "var(--accent-soft)",
-            color: copied ? "inherit" : "var(--accent)",
-          }}
-        >
-          {copied ? "Copied ✓" : "Copy"}
-        </span>
+        {EMAIL}
       </button>
+
+      <span className="text-sm" style={{ color: copied ? "var(--accent)" : "var(--ink-muted)" }}>
+        {copied ? "Copied to clipboard" : "Click address to copy"}
+      </span>
 
       <a
         href={`mailto:${EMAIL}`}
-        className="inline-flex items-center gap-2 px-4 py-3 rounded-full text-sm transition-colors duration-200 hover:text-[var(--accent)]"
+        className="text-sm text-link"
         style={{ color: "var(--ink-secondary)" }}
       >
-        <span>Open mail app</span>
-        <span className="arrow-shift" aria-hidden="true">↗</span>
+        Open mail app ↗
       </a>
 
       <span role="status" aria-live="polite" className="sr-only">

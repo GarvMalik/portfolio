@@ -41,7 +41,6 @@ export function SiteHeader() {
   const currentProject = PROJECTS.find((p) => pathname === p.href)
   const isHome = pathname === "/"
 
-  // Focus trap & Escape handler for mobile menu
   useEffect(() => {
     if (!menuOpen || !drawerRef.current) return
     const container = drawerRef.current
@@ -88,139 +87,95 @@ export function SiteHeader() {
     document.documentElement.dataset.theme = next
     try {
       localStorage.setItem("gm-theme", next)
-    } catch {
-      /* ignore private mode errors */
-    }
+    } catch {}
     window.dispatchEvent(new Event(THEME_CHANGE_EVENT))
   }
 
-  const toggleMenu = () => {
-    setOpenForPath((prev) => (prev === pathname ? null : pathname))
-  }
-
-  const closeMenu = () => {
-    setOpenForPath(null)
-  }
+  const closeMenu = () => setOpenForPath(null)
 
   return (
     <>
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-4 focus:z-[200] focus:px-4 focus:py-2.5 focus:rounded-md focus:text-sm focus:font-medium"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-4 focus:z-[200] focus:px-4 focus:py-2 focus:rounded focus:text-sm focus:font-medium"
         style={{ backgroundColor: "var(--ink)", color: "var(--bg)" }}
       >
         Skip to content
       </a>
 
       <header
-        className="sticky top-0 z-50 border-b backdrop-blur-md transition-colors duration-200"
-        style={{
-          backgroundColor: "var(--nav-bg)",
-          borderColor: "var(--border)",
-        }}
+        className="sticky top-0 z-50 backdrop-blur-md transition-colors duration-200"
+        style={{ backgroundColor: "var(--nav-bg)" }}
       >
-        <div className="editorial-container h-16 flex items-center justify-between gap-4">
-          {/* Left: Identity + contextual breadcrumb */}
-          <div className="flex items-center gap-2.5 min-w-0">
+        <div className="site-frame h-16 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-2 min-w-0 text-[15px]">
             <TransitionLink
               href="/"
-              className="font-medium text-[15px] tracking-[-0.015em] hover:opacity-75 transition-opacity truncate"
+              className="font-medium tracking-[-0.015em] hover:opacity-70 transition-opacity truncate"
               style={{ color: "var(--ink)" }}
             >
               Garv Malik
             </TransitionLink>
 
-            {currentProject ? (
-              <div className="hidden sm:flex items-center gap-2 min-w-0 text-sm">
-                <span style={{ color: "var(--ink-muted)" }} aria-hidden="true">
-                  /
-                </span>
-                <span
-                  className="truncate font-mono-meta text-xs"
-                  style={{ color: "var(--ink-muted)" }}
-                >
-                  {currentProject.shortTitle}
-                </span>
-              </div>
-            ) : (
-              <span
-                className="hidden sm:inline-flex items-center gap-1.5 font-mono-meta text-[11px] ml-1"
-                style={{ color: "var(--ink-muted)" }}
-              >
-                <span
-                  className="w-1.5 h-1.5 rounded-full inline-block"
-                  style={{ backgroundColor: "var(--accent)" }}
-                  aria-hidden="true"
-                />
-                Tampere, Finland
+            {currentProject && (
+              <span className="hidden sm:inline truncate" style={{ color: "var(--ink-muted)" }}>
+                / {currentProject.title}
               </span>
             )}
           </div>
 
-          {/* Right: Desktop navigation + Theme toggle */}
-          <div className="flex items-center gap-1 sm:gap-6">
+          <div className="flex items-center gap-2 sm:gap-7">
             <nav
               aria-label="Primary navigation"
-              className="hidden md:flex items-center gap-7 text-[14px]"
+              className="hidden md:flex items-center gap-7 text-[14.5px]"
             >
               <TransitionLink
                 href={isHome ? "#work" : "/#work"}
-                className="editorial-link py-1"
+                className="hover:opacity-70 transition-opacity py-1"
                 style={{ color: "var(--ink-secondary)" }}
               >
                 Work
               </TransitionLink>
               <TransitionLink
                 href={isHome ? "#about" : "/#about"}
-                className="editorial-link py-1"
+                className="hover:opacity-70 transition-opacity py-1"
                 style={{ color: "var(--ink-secondary)" }}
               >
                 About
-              </TransitionLink>
-              <TransitionLink
-                href={isHome ? "#contact" : "/#contact"}
-                className="editorial-link py-1"
-                style={{ color: "var(--ink-secondary)" }}
-              >
-                Contact
               </TransitionLink>
               <a
                 href="/garv-malik-cv.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="editorial-link py-1 font-mono-meta text-[12px]"
+                className="hover:opacity-70 transition-opacity py-1"
                 style={{ color: "var(--ink-secondary)" }}
-                aria-label="Open CV as PDF in a new tab"
               >
-                CV <span className="arrow-shift" aria-hidden="true">↗</span>
+                CV ↗
               </a>
+              <TransitionLink
+                href={isHome ? "#contact" : "/#contact"}
+                className="font-medium hover:opacity-75 transition-opacity py-1"
+                style={{ color: "var(--ink)" }}
+              >
+                Get in touch
+              </TransitionLink>
             </nav>
-
-            <div
-              className="hidden md:block w-px h-4"
-              style={{ backgroundColor: "var(--border)" }}
-              aria-hidden="true"
-            />
 
             <button
               type="button"
               onClick={toggleTheme}
-              aria-label={`Switch to ${theme === "light" ? "dark" : "light"} theme`}
-              className="w-10 h-10 rounded-full flex items-center justify-center border transition-colors duration-200 cursor-pointer hover:border-[var(--border-strong)]"
-              style={{
-                borderColor: "var(--border)",
-                color: "var(--ink-secondary)",
-                backgroundColor: "var(--surface)",
-              }}
+              aria-label={`Switch to ${theme === "light" ? "night" : "daylight"} mode`}
+              className="w-9 h-9 rounded-full flex items-center justify-center transition-colors cursor-pointer hover:bg-black/5 dark:hover:bg-white/10"
+              style={{ color: "var(--ink-secondary)" }}
             >
               {theme === "dark" ? (
                 <svg
-                  width="15"
-                  height="15"
+                  width="16"
+                  height="16"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
-                  strokeWidth="1.8"
+                  strokeWidth="1.75"
                   strokeLinecap="round"
                   strokeLinejoin="round"
                   aria-hidden="true"
@@ -230,12 +185,12 @@ export function SiteHeader() {
                 </svg>
               ) : (
                 <svg
-                  width="14"
-                  height="14"
+                  width="15"
+                  height="15"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
-                  strokeWidth="1.8"
+                  strokeWidth="1.75"
                   strokeLinecap="round"
                   strokeLinejoin="round"
                   aria-hidden="true"
@@ -245,44 +200,23 @@ export function SiteHeader() {
               )}
             </button>
 
-            {/* Mobile Menu Button — 44px touch target */}
             <button
               type="button"
-              onClick={toggleMenu}
+              onClick={() =>
+                setOpenForPath((prev) => (prev === pathname ? null : pathname))
+              }
               aria-expanded={menuOpen}
               aria-controls="mobile-nav-drawer"
-              aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-              className="md:hidden w-11 h-11 rounded-full border flex items-center justify-center cursor-pointer"
-              style={{
-                borderColor: "var(--border)",
-                backgroundColor: "var(--surface)",
-                color: "var(--ink)",
-              }}
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              className="md:hidden w-10 h-10 flex items-center justify-center cursor-pointer"
+              style={{ color: "var(--ink)" }}
             >
               {menuOpen ? (
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  aria-hidden="true"
-                >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
                   <path d="M18 6L6 18M6 6l12 12" />
                 </svg>
               ) : (
-                <svg
-                  width="17"
-                  height="17"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  aria-hidden="true"
-                >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
                   <path d="M4 8h16M4 16h16" />
                 </svg>
               )}
@@ -291,7 +225,7 @@ export function SiteHeader() {
         </div>
       </header>
 
-      {/* Mobile Navigation Sheet */}
+      {/* Mobile Navigation Drawer */}
       <div
         id="mobile-nav-drawer"
         ref={drawerRef}
@@ -305,27 +239,20 @@ export function SiteHeader() {
         }}
       >
         <div className="space-y-8">
-          <nav
-            aria-label="Mobile navigation"
-            className="flex flex-col border-t"
-            style={{ borderColor: "var(--border)" }}
-          >
+          <nav aria-label="Mobile navigation" className="flex flex-col">
             {[
-              { label: "Selected Work", href: isHome ? "#work" : "/#work" },
-              { label: "About & Experience", href: isHome ? "#about" : "/#about" },
-              { label: "Get in Touch", href: isHome ? "#contact" : "/#contact" },
+              { label: "Work", href: isHome ? "#work" : "/#work" },
+              { label: "About", href: isHome ? "#about" : "/#about" },
+              { label: "Contact", href: isHome ? "#contact" : "/#contact" },
             ].map((item) => (
               <TransitionLink
                 key={item.label}
                 href={item.href}
                 onClick={closeMenu}
-                className="py-4 border-b text-2xl font-medium tracking-tight flex items-center justify-between"
+                className="py-3.5 border-b font-display text-3xl tracking-tight"
                 style={{ borderColor: "var(--border)", color: "var(--ink)" }}
               >
-                <span>{item.label}</span>
-                <span className="text-base" style={{ color: "var(--ink-muted)" }} aria-hidden="true">
-                  →
-                </span>
+                {item.label}
               </TransitionLink>
             ))}
             <a
@@ -333,48 +260,34 @@ export function SiteHeader() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={closeMenu}
-              className="py-4 border-b text-2xl font-medium tracking-tight flex items-center justify-between"
+              className="py-3.5 border-b font-display text-3xl tracking-tight"
               style={{ borderColor: "var(--border)", color: "var(--ink)" }}
             >
-              <span>Read CV (PDF)</span>
-              <span className="text-base" style={{ color: "var(--accent)" }} aria-hidden="true">
-                ↗
-              </span>
+              CV (PDF) ↗
             </a>
           </nav>
 
-          <div>
-            <p
-              className="font-mono-meta text-[11px] uppercase tracking-[0.1em] mb-3"
-              style={{ color: "var(--ink-muted)" }}
-            >
-              Case Studies
-            </p>
-            <div className="grid grid-cols-1 gap-1">
-              {PROJECTS.map((p) => (
-                <TransitionLink
-                  key={p.slug}
-                  href={p.href}
-                  onClick={closeMenu}
-                  className="py-2 flex items-baseline justify-between text-base"
-                  style={{
-                    color: pathname === p.href ? "var(--accent)" : "var(--ink-secondary)",
-                  }}
-                >
-                  <span>{p.title}</span>
-                  <span className="font-mono-meta text-xs" style={{ color: "var(--ink-muted)" }}>
-                    {p.year}
-                  </span>
-                </TransitionLink>
-              ))}
-            </div>
+          <div className="space-y-2">
+            {PROJECTS.map((p) => (
+              <TransitionLink
+                key={p.slug}
+                href={p.href}
+                onClick={closeMenu}
+                className="py-1.5 flex items-baseline justify-between text-[15px]"
+                style={{
+                  color: pathname === p.href ? "var(--accent)" : "var(--ink-secondary)",
+                }}
+              >
+                <span>{p.title}</span>
+                <span className="font-tabular text-xs" style={{ color: "var(--ink-muted)" }}>
+                  {p.year}
+                </span>
+              </TransitionLink>
+            ))}
           </div>
         </div>
 
-        <div
-          className="pt-6 border-t flex flex-wrap items-center justify-between gap-4"
-          style={{ borderColor: "var(--border)" }}
-        >
+        <div className="pt-6 border-t flex items-center justify-between text-sm" style={{ borderColor: "var(--border)" }}>
           <div className="flex gap-5">
             {SOCIAL_LINKS.map((s) => (
               <a
@@ -382,16 +295,13 @@ export function SiteHeader() {
                 href={s.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-mono-meta text-xs py-1"
                 style={{ color: "var(--ink-secondary)" }}
               >
-                {s.label} ↗
+                {s.label}
               </a>
             ))}
           </div>
-          <span className="font-mono-meta text-xs" style={{ color: "var(--ink-muted)" }}>
-            Tampere, FI
-          </span>
+          <span style={{ color: "var(--ink-muted)" }}>Tampere</span>
         </div>
       </div>
     </>

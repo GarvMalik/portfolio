@@ -5,14 +5,14 @@ export const OG_SIZE = {
   height: 630,
 }
 
-export function renderEditorialOg({
-  eyebrow,
+export function renderPortfolioOg({
+  context,
   title,
   subtitle,
-  accent = "#B43C1B",
+  accent = "#60A5FA",
   footerRight = "garvmalik.lol",
 }: {
-  eyebrow: string
+  context: string
   title: string
   subtitle: string
   accent?: string
@@ -28,18 +28,17 @@ export function renderEditorialOg({
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "68px 76px",
-          backgroundColor: "#F6F4EF",
-          color: "#161614",
+          backgroundColor: "#0B0C0F",
+          color: "#F3F4F6",
           fontFamily: "sans-serif",
         }}
       >
-        {/* Top bar */}
         <div
           style={{
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            borderBottom: "1px solid rgba(22, 22, 20, 0.14)",
+            borderBottom: "1px solid rgba(243, 244, 246, 0.14)",
             paddingBottom: "24px",
           }}
         >
@@ -54,9 +53,10 @@ export function renderEditorialOg({
             />
             <span
               style={{
-                fontSize: "20px",
+                fontSize: "21px",
                 fontWeight: 600,
-                letterSpacing: "-0.01em",
+                letterSpacing: "-0.015em",
+                color: "#F3F4F6",
               }}
             >
               Garv Malik
@@ -64,32 +64,29 @@ export function renderEditorialOg({
           </div>
           <span
             style={{
-              fontSize: "16px",
-              color: "#625E56",
-              letterSpacing: "0.08em",
-              textTransform: "uppercase",
+              fontSize: "18px",
+              color: "#9CA3AF",
             }}
           >
-            {eyebrow}
+            {context}
           </span>
         </div>
 
-        {/* Center headline */}
         <div
           style={{
             display: "flex",
             flexDirection: "column",
-            gap: "20px",
+            gap: "22px",
             maxWidth: "980px",
           }}
         >
           <div
             style={{
-              fontSize: "66px",
+              fontSize: "68px",
               fontWeight: 600,
-              lineHeight: 1.05,
+              lineHeight: 1.04,
               letterSpacing: "-0.035em",
-              color: "#161614",
+              color: "#F3F4F6",
             }}
           >
             {title}
@@ -97,8 +94,8 @@ export function renderEditorialOg({
           <div
             style={{
               fontSize: "28px",
-              lineHeight: 1.4,
-              color: "#43413B",
+              lineHeight: 1.42,
+              color: "#B4BCC8",
               maxWidth: "880px",
             }}
           >
@@ -106,19 +103,18 @@ export function renderEditorialOg({
           </div>
         </div>
 
-        {/* Footer */}
         <div
           style={{
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            borderTop: "1px solid rgba(22, 22, 20, 0.14)",
+            borderTop: "1px solid rgba(243, 244, 246, 0.14)",
             paddingTop: "24px",
             fontSize: "18px",
-            color: "#625E56",
+            color: "#9CA3AF",
           }}
         >
-          <span>UX/UI &amp; Product Designer · Tampere, Finland</span>
+          <span>UX &amp; Product Designer · Tampere 61.5° N</span>
           <span style={{ color: accent, fontWeight: 600 }}>{footerRight}</span>
         </div>
       </div>

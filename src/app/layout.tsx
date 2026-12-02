@@ -1,57 +1,55 @@
 import type { Metadata } from "next"
-import { Instrument_Sans, Newsreader, IBM_Plex_Mono } from "next/font/google"
+import { Geist, Geist_Mono, Newsreader } from "next/font/google"
 import "./globals.css"
 import { SiteHeader } from "@/components/SiteHeader"
 import { SiteFooter } from "@/components/SiteFooter"
 
-const instrumentSans = Instrument_Sans({
+const geistSans = Geist({
   subsets: ["latin"],
   variable: "--font-sans",
+  display: "swap",
+})
+
+const geistMono = Geist_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono",
   display: "swap",
 })
 
 const newsreader = Newsreader({
   subsets: ["latin"],
   style: ["normal", "italic"],
-  variable: "--font-serif",
-  display: "swap",
-})
-
-const ibmPlexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-mono",
+  variable: "--font-display",
   display: "swap",
 })
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://garvmalik.lol"),
   title: {
-    default: "Garv Malik — UX/UI & Product Designer",
-    template: "%s — Garv Malik",
+    default: "Garv Malik, Product Designer",
+    template: "%s · Garv Malik",
   },
   description:
-    "Portfolio of Garv Malik, a UX/UI and product designer in Tampere, Finland. M.Sc. Human-Technology Interaction candidate at Tampere University with a Computer Science background.",
+    "Garv Malik is a product and UX/UI designer in Tampere, Finland, studying Human-Technology Interaction at Tampere University with a degree in Computer Science.",
   authors: [{ name: "Garv Malik", url: "https://garvmalik.lol" }],
   creator: "Garv Malik",
   keywords: [
     "Garv Malik",
-    "UX Designer",
-    "UI Designer",
     "Product Designer",
-    "Human-Technology Interaction",
-    "Tampere University",
+    "UX Designer",
+    "Design Engineer",
+    "Tampere",
     "Finland",
-    "Conversational UX",
+    "Human-Technology Interaction",
     "Design Systems",
   ],
   alternates: {
     canonical: "https://garvmalik.lol",
   },
   openGraph: {
-    title: "Garv Malik — UX/UI & Product Designer",
+    title: "Garv Malik, Product Designer",
     description:
-      "Designing calm interfaces for complicated problems — across mobile products, service systems, and conversational AI. Based in Tampere, Finland.",
+      "Product designer in Tampere, Finland. Research-first interfaces, token-bound design systems, and working front-end software.",
     url: "https://garvmalik.lol",
     siteName: "Garv Malik",
     locale: "en_US",
@@ -59,9 +57,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Garv Malik — UX/UI & Product Designer",
+    title: "Garv Malik, Product Designer",
     description:
-      "UX/UI & product designer in Tampere, Finland. M.Sc. Human-Technology Interaction at Tampere University.",
+      "Product designer in Tampere, Finland. M.Sc. Human-Technology Interaction at Tampere University.",
     creator: "@thegarvmalik",
   },
   robots: {
@@ -96,7 +94,7 @@ const PERSON_JSON_LD = {
   "@type": "Person",
   name: "Garv Malik",
   url: "https://garvmalik.lol",
-  jobTitle: "UX/UI & Product Designer",
+  jobTitle: "Product & UX/UI Designer",
   email: "mailto:thegarvmalik@gmail.com",
   address: {
     "@type": "PostalAddress",
@@ -104,14 +102,8 @@ const PERSON_JSON_LD = {
     addressCountry: "FI",
   },
   alumniOf: [
-    {
-      "@type": "CollegeOrUniversity",
-      name: "Tampere University",
-    },
-    {
-      "@type": "CollegeOrUniversity",
-      name: "BML Munjal University",
-    },
+    { "@type": "CollegeOrUniversity", name: "Tampere University" },
+    { "@type": "CollegeOrUniversity", name: "BML Munjal University" },
   ],
   sameAs: [
     "https://linkedin.com/in/thegarvmalik",
@@ -127,7 +119,7 @@ export default function RootLayout({
     <html
       lang="en"
       data-theme="light"
-      className={`${instrumentSans.variable} ${newsreader.variable} ${ibmPlexMono.variable}`}
+      className={`${geistSans.variable} ${geistMono.variable} ${newsreader.variable}`}
       suppressHydrationWarning
     >
       <head>

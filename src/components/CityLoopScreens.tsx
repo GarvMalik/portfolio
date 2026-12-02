@@ -11,7 +11,7 @@ const SCREENS = [
     src: "/home-moodcast.png",
     width: 1648,
     height: 9440,
-    note: "Leads immediately with 12°C + Rain alert in Tampere, surfacing warm indoor picks (Rauhaniemi Folk Spa, Museokeskus Vapriikki) and low-visibility local markets.",
+    note: "Leads with 12°C and a Tampere rain alert, surfacing indoor spots like Rauhaniemi Folk Spa and Museokeskus Vapriikki alongside small local markets.",
   },
   {
     id: "dining",
@@ -19,7 +19,7 @@ const SCREENS = [
     src: "/dining.png",
     width: 1648,
     height: 10048,
-    note: "Filters cafés and restaurants by crowd level, distance, and atmosphere rather than forcing multi-step cuisine trees.",
+    note: "Shows crowd levels, walking distance, and atmosphere upfront instead of hiding places behind nested cuisine dropdowns.",
   },
   {
     id: "events",
@@ -27,7 +27,7 @@ const SCREENS = [
     src: "/event.png",
     width: 1648,
     height: 10540,
-    note: "Highlights neighbourhood gigs, exhibitions, and student-friendly events alongside weather suitability tags.",
+    note: "Pairs student-friendly gigs and neighbourhood exhibitions with live weather suitability cues.",
   },
   {
     id: "movies",
@@ -35,7 +35,7 @@ const SCREENS = [
     src: "/movies.png",
     width: 1648,
     height: 6888,
-    note: "Shows nearby screenings for rainy evenings when outdoor plans fall through.",
+    note: "Surfaces nearby evening screenings when sleet or rain rules out outdoor plans.",
   },
 ]
 
@@ -45,32 +45,19 @@ export function CityLoopScreens() {
 
   return (
     <div className="space-y-8">
-      {/* Interactive Viewport Explorer */}
       <div
-        className="rounded-2xl border p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
-        style={{
-          backgroundColor: "var(--project-stage)",
-          borderColor: "var(--border)",
-        }}
+        className="rounded-2xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center text-[#F3F4F6]"
+        style={{ backgroundColor: "#14100E" }}
       >
-        {/* Left controls & contextual note */}
-        <div className="lg:col-span-5 space-y-6">
-          <div>
-            <p
-              className="font-mono-meta text-[11px] uppercase tracking-[0.09em] mb-2"
-              style={{ color: "var(--project-accent)" }}
-            >
-              Interactive Screen Feed
-            </p>
-            <h3 className="text-xl sm:text-2xl font-medium tracking-tight">
-              Browse the four full-length flows
-            </h3>
-          </div>
+        <div className="lg:col-span-5 space-y-5">
+          <h3 className="font-display text-2xl sm:text-3xl leading-tight">
+            Scroll through the four full-height Tampere screens
+          </h3>
 
           <div
             role="tablist"
-            aria-label="CityLoop screen flows"
-            className="flex flex-wrap lg:flex-col gap-2"
+            aria-label="CityLoop screens"
+            className="flex flex-wrap gap-2"
           >
             {SCREENS.map((s, idx) => {
               const selected = idx === activeIdx
@@ -81,61 +68,35 @@ export function CityLoopScreens() {
                   role="tab"
                   aria-selected={selected}
                   onClick={() => setActiveIdx(idx)}
-                  className="text-left px-4 py-3 rounded-xl border transition-all duration-200 flex items-center justify-between gap-3 cursor-pointer"
+                  className="px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer"
                   style={{
-                    backgroundColor: selected ? "var(--surface)" : "transparent",
-                    borderColor: selected ? "var(--border-strong)" : "var(--border)",
-                    color: selected ? "var(--ink)" : "var(--ink-secondary)",
+                    backgroundColor: selected ? "#D95F30" : "rgba(255,255,255,0.09)",
+                    color: selected ? "#FFFFFF" : "rgba(255,255,255,0.75)",
                   }}
                 >
-                  <span className="font-medium text-sm">{s.label}</span>
-                  <span
-                    className="font-mono-meta text-[11px]"
-                    style={{
-                      color: selected ? "var(--project-accent)" : "var(--ink-muted)",
-                    }}
-                  >
-                    0{idx + 1}
-                  </span>
+                  {s.label}
                 </button>
               )
             })}
           </div>
 
-          <p
-            className="text-sm leading-relaxed"
-            style={{ color: "var(--ink-secondary)" }}
-          >
-            {active.note}
-          </p>
-
-          <p
-            className="font-mono-meta text-xs"
-            style={{ color: "var(--ink-muted)" }}
-          >
-            Tip: Scroll inside the phone frame on the right to explore the full vertical feed.
+          <p className="text-sm leading-relaxed text-white/80">{active.note}</p>
+          <p className="text-xs text-white/50">
+            Scroll inside the phone frame to inspect the full vertical feed.
           </p>
         </div>
 
-        {/* Right scrollable phone viewport */}
         <div className="lg:col-span-7 flex justify-center">
-          <div
-            className="w-full max-w-[330px] rounded-[28px] p-2.5 border"
-            style={{
-              backgroundColor: "#141413",
-              borderColor: "rgba(255,255,255,0.14)",
-              boxShadow: "var(--shadow-device)",
-            }}
-          >
+          <div className="w-full max-w-[330px] rounded-[28px] p-2.5 bg-[#0A0A0A] border border-white/15 shadow-2xl">
             <div
               key={active.id}
               tabIndex={0}
               aria-label={`Scrollable preview of ${active.label}`}
-              className="h-[540px] overflow-y-auto rounded-[20px] bg-[#101110]"
+              className="h-[520px] overflow-y-auto rounded-[20px] bg-[#101110]"
             >
               <Image
                 src={active.src}
-                alt={`CityLoop ${active.label} full mobile flow`}
+                alt={`CityLoop ${active.label} screen`}
                 width={660}
                 height={Math.round((660 * active.height) / active.width)}
                 className="w-full h-auto block"
@@ -146,33 +107,26 @@ export function CityLoopScreens() {
         </div>
       </div>
 
-      {/* Top-of-fold comparison grid with Lightbox */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         {SCREENS.map((s) => (
           <div key={s.id} className="space-y-2">
             <LightboxTrigger
               src={s.src}
               alt={`CityLoop ${s.label} screen`}
-              caption={`CityLoop — ${s.label}`}
+              caption={`CityLoop · ${s.label}`}
               tallScroll
             >
-              <div
-                className="aspect-[9/17] overflow-hidden rounded-xl border bg-[#101110]"
-                style={{ borderColor: "var(--border)" }}
-              >
+              <div className="aspect-[9/17] overflow-hidden rounded-xl bg-[#101110] border border-black/10 dark:border-white/10">
                 <Image
                   src={s.src}
-                  alt={`Top viewport of CityLoop ${s.label}`}
+                  alt={`Top of CityLoop ${s.label}`}
                   width={420}
                   height={2400}
-                  className="w-full h-full object-cover object-top preview-zoom"
+                  className="w-full h-full object-cover object-top"
                 />
               </div>
             </LightboxTrigger>
-            <p
-              className="font-mono-meta text-[11px] text-center"
-              style={{ color: "var(--ink-muted)" }}
-            >
+            <p className="text-xs text-center" style={{ color: "var(--ink-muted)" }}>
               {s.label}
             </p>
           </div>
