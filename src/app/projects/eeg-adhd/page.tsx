@@ -7,19 +7,15 @@ import {
   StoryBlock,
 } from "@/components/CaseStudyPrimitives"
 
-export const metadata: Metadata = {
+import { buildCaseStudyMetadata } from "@/lib/metadata"
+
+export const metadata: Metadata = buildCaseStudyMetadata("eeg-adhd", {
   title: "EEG-Based ADHD Classification, B.Tech CS Thesis",
   description:
     "Undergraduate Computer Science thesis by Garv Malik (BML Munjal University, 2024). Benchmarking seven classical ML classifiers and a 5-block 1D CNN (98.53% accuracy) on 19-channel EEG signals from 121 children.",
-  alternates: { canonical: "https://garvmalik.lol/projects/eeg-adhd" },
-  openGraph: {
-    title: "EEG-Based ADHD Classification · Garv Malik",
-    description:
-      "Detecting childhood ADHD from 19-channel EEG recordings with MNE-Python, LightGBM, and a 5-block 1D CNN (98.53% 10-fold CV accuracy).",
-    url: "https://garvmalik.lol/projects/eeg-adhd",
-    type: "article",
-  },
-}
+  ogDescription:
+    "Detecting childhood ADHD from 19-channel EEG recordings with MNE-Python, LightGBM, and a 5-block 1D CNN (98.53% 10-fold CV accuracy).",
+})
 
 const CLASSIFIERS = [
   { name: "5-Block 1D CNN (raw EEG, 3,000 epochs)", acc: 98.53, label: "98.53%", highlight: true },

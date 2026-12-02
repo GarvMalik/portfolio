@@ -10,19 +10,15 @@ import {
 import { InteractiveCompare } from "@/components/InteractiveCompare"
 import { LightboxTrigger } from "@/components/Lightbox"
 
-export const metadata: Metadata = {
+import { buildCaseStudyMetadata } from "@/lib/metadata"
+
+export const metadata: Metadata = buildCaseStudyMetadata("kajo", {
   title: "Kajo, Northern Lights Outlook for Finland",
   description:
     "Case study by Garv Malik. Kajo answers whether it is worth going outside to see the aurora tonight in Finland, combining backtested multi-model cloud cover, a five-step outlook, and a red night-vision system.",
-  alternates: { canonical: "https://garvmalik.lol/projects/kajo" },
-  openGraph: {
-    title: "Kajo · Garv Malik",
-    description:
-      "An honest Northern Lights and sky-visibility outlook for Finland, built for gloved hands and dark-adapted eyes.",
-    url: "https://garvmalik.lol/projects/kajo",
-    type: "article",
-  },
-}
+  ogDescription:
+    "An honest Northern Lights and sky-visibility outlook for Finland, built for gloved hands and dark-adapted eyes.",
+})
 
 const MOBILE_SCREENS = [
   { src: "/kajo/tonight-night-mobile.jpg", label: "Tonight verdict" },
@@ -182,13 +178,14 @@ export default function KajoCaseStudy() {
                   alt={`Kajo mobile: ${s.label}`}
                   caption={`Kajo phone interface · ${s.label}`}
                 >
-                  <div className="rounded-[18px] overflow-hidden border border-white/15 bg-[#070B14]">
+                  <div className="aspect-[9/19.5] rounded-[18px] overflow-hidden border border-white/15 bg-[#070B14]">
                     <Image
                       src={s.src}
                       alt={s.label}
                       width={390}
                       height={844}
-                      className="w-full h-auto block"
+                      sizes="195px"
+                      className="w-full h-full object-cover object-top block"
                     />
                   </div>
                 </LightboxTrigger>
@@ -232,6 +229,7 @@ export default function KajoCaseStudy() {
                   alt="Night vs Night-Vision mode in Figma"
                   width={1000}
                   height={1271}
+                  sizes="(max-width: 768px) 100vw, 672px"
                   className="w-full h-auto block"
                 />
               </div>
@@ -265,11 +263,11 @@ export default function KajoCaseStudy() {
               { k: "0.043", v: "Expected calibration error" },
               { k: "0.92", v: "ROC AUC (clear vs cloudy)" },
             ].map((m) => (
-              <div key={m.v} className="space-y-1">
-                <dd className="font-display text-3xl tracking-tight">{m.k}</dd>
+              <div key={m.v} className="flex flex-col-reverse gap-1">
                 <dt className="text-xs leading-snug" style={{ color: "var(--ink-muted)" }}>
                   {m.v}
                 </dt>
+                <dd className="font-display text-3xl tracking-tight">{m.k}</dd>
               </div>
             ))}
           </dl>

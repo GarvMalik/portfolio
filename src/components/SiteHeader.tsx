@@ -1,42 +1,21 @@
 "use client"
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react"
+import { useEffect, useRef, useState } from "react"
 import { usePathname } from "next/navigation"
 import { TransitionLink } from "./TransitionLink"
 import { PROJECTS, SOCIAL_LINKS } from "@/data/projects"
+import { toggleTheme, useTheme } from "@/lib/theme"
 
 const FOCUSABLE_SELECTOR =
   'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
 
-const THEME_CHANGE_EVENT = "gm-theme-change"
-
-function subscribeTheme(onStoreChange: () => void) {
-  window.addEventListener(THEME_CHANGE_EVENT, onStoreChange)
-  window.addEventListener("storage", onStoreChange)
-  return () => {
-    window.removeEventListener(THEME_CHANGE_EVENT, onStoreChange)
-    window.removeEventListener("storage", onStoreChange)
-  }
-}
-
-function getClientThemeSnapshot(): "light" | "dark" {
-  return document.documentElement.dataset.theme === "dark" ? "dark" : "light"
-}
-
-function getServerThemeSnapshot(): "light" | "dark" {
-  return "light"
-}
-
 export function SiteHeader() {
   const pathname = usePathname()
-  const theme = useSyncExternalStore(
-    subscribeTheme,
-    getClientThemeSnapshot,
-    getServerThemeSnapshot
-  )
+  const theme = useTheme()
   const [openForPath, setOpenForPath] = useState<string | null>(null)
   const menuOpen = openForPath === pathname
   const drawerRef = useRef<HTMLDivElement>(null)
+  const menuButtonRef = useRef<HTMLButtonElement>(null)
 
   const currentProject = PROJECTS.find((p) => pathname === p.href)
   const isHome = pathname === "/"
@@ -44,9 +23,19 @@ export function SiteHeader() {
   useEffect(() => {
     if (!menuOpen || !drawerRef.current) return
     const container = drawerRef.current
-    const prevFocus = document.activeElement as HTMLElement | null
+    const triggerEl = menuButtonRef.current
     const prevOverflow = document.body.style.overflow
     document.body.style.overflow = "hidden"
+
+    const bgLandmarks = [
+      document.getElementById("main-content"),
+      document.querySelector("footer"),
+      document.querySelector("header"),
+    ].filter((el): el is HTMLElement => Boolean(el))
+
+    bgLandmarks.forEach((el) => {
+      el.setAttribute("inert", "")
+    })
 
     const getFocusables = () =>
       Array.from(container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)).filter(
@@ -78,18 +67,12 @@ export function SiteHeader() {
     return () => {
       window.removeEventListener("keydown", onKeyDown)
       document.body.style.overflow = prevOverflow
-      prevFocus?.focus()
+      bgLandmarks.forEach((el) => {
+        el.removeAttribute("inert")
+      })
+      triggerEl?.focus()
     }
   }, [menuOpen])
-
-  const toggleTheme = () => {
-    const next = theme === "light" ? "dark" : "light"
-    document.documentElement.dataset.theme = next
-    try {
-      localStorage.setItem("gm-theme", next)
-    } catch {}
-    window.dispatchEvent(new Event(THEME_CHANGE_EVENT))
-  }
 
   const closeMenu = () => setOpenForPath(null)
 
@@ -163,7 +146,7 @@ export function SiteHeader() {
 
             <button
               type="button"
-              onClick={toggleTheme}
+              onClick={() => toggleTheme()}
               aria-label={`Switch to ${theme === "light" ? "night" : "daylight"} mode`}
               className="w-9 h-9 rounded-full flex items-center justify-center transition-colors cursor-pointer hover:bg-black/5 dark:hover:bg-white/10"
               style={{ color: "var(--ink-secondary)" }}
@@ -201,25 +184,27 @@ export function SiteHeader() {
             </button>
 
             <button
+              ref={menuButtonRef}
               type="button"
-              onClick={() =>
-                setOpenForPath((prev) => (prev === pathname ? null : pathname))
-              }
+              onClick={() => setOpenForPath(pathname)}
               aria-expanded={menuOpen}
               aria-controls="mobile-nav-drawer"
-              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              aria-label="Open menu"
               className="md:hidden w-10 h-10 flex items-center justify-center cursor-pointer"
               style={{ color: "var(--ink)" }}
             >
-              {menuOpen ? (
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
-                  <path d="M18 6L6 18M6 6l12 12" />
-                </svg>
-              ) : (
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
-                  <path d="M4 8h16M4 16h16" />
-                </svg>
-              )}
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                aria-hidden="true"
+              >
+                <path d="M4 8h16M4 16h16" />
+              </svg>
             </button>
           </div>
         </div>
@@ -229,16 +214,48 @@ export function SiteHeader() {
       <div
         id="mobile-nav-drawer"
         ref={drawerRef}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Site navigation"
         aria-hidden={!menuOpen}
         inert={!menuOpen}
-        className="md:hidden fixed inset-0 z-40 pt-20 pb-8 px-6 flex flex-col justify-between overflow-y-auto transition-opacity duration-200"
+        className="md:hidden fixed inset-0 z-[60] pb-8 px-6 flex flex-col justify-between overflow-y-auto transition-opacity duration-200"
         style={{
           backgroundColor: "var(--bg)",
           opacity: menuOpen ? 1 : 0,
           pointerEvents: menuOpen ? "auto" : "none",
         }}
       >
-        <div className="space-y-8">
+        <div className="space-y-6">
+          <div className="h-16 flex items-center justify-between">
+            <span
+              className="text-[15px] font-medium tracking-[-0.015em]"
+              style={{ color: "var(--ink)" }}
+            >
+              Garv Malik
+            </span>
+            <button
+              type="button"
+              onClick={closeMenu}
+              aria-label="Close menu"
+              className="w-10 h-10 flex items-center justify-center cursor-pointer"
+              style={{ color: "var(--ink)" }}
+            >
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                aria-hidden="true"
+              >
+                <path d="M18 6L6 18M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+
           <nav aria-label="Mobile navigation" className="flex flex-col">
             {[
               { label: "Work", href: isHome ? "#work" : "/#work" },
@@ -287,7 +304,10 @@ export function SiteHeader() {
           </div>
         </div>
 
-        <div className="pt-6 border-t flex items-center justify-between text-sm" style={{ borderColor: "var(--border)" }}>
+        <div
+          className="pt-6 border-t flex items-center justify-between text-sm"
+          style={{ borderColor: "var(--border)" }}
+        >
           <div className="flex gap-5">
             {SOCIAL_LINKS.map((s) => (
               <a

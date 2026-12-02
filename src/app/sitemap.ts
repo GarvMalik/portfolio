@@ -17,7 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${BASE_URL}${project.href}`,
       lastModified,
       changeFrequency: "yearly" as const,
-      priority: project.slug === "talos" ? 0.9 : 0.8,
+      priority: ["valo", "kajo", "talos"].includes(project.slug) ? 0.9 : 0.8,
     })),
   ]
 }

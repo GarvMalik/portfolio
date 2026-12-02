@@ -12,26 +12,45 @@ export function ChapterRail({ chapters }: { chapters: ChapterItem[] }) {
 
   useEffect(() => {
     if (!chapters.length) return
-    const elements = chapters
-      .map((c) => document.getElementById(c.id))
-      .filter((el): el is HTMLElement => Boolean(el))
+    let rafId = 0
 
-    if (!elements.length) return
+    const updateActive = () => {
+      rafId = 0
+      const atBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 48
+      if (atBottom) {
+        setActiveId(chapters[chapters.length - 1].id)
+        return
+      }
 
-    const io = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)
-        if (visible[0]?.target?.id) {
-          setActiveId(visible[0].target.id)
+      let current = chapters[0].id
+      for (const ch of chapters) {
+        const el = document.getElementById(ch.id)
+        if (!el) continue
+        if (el.getBoundingClientRect().top <= 148) {
+          current = ch.id
+        } else {
+          break
         }
-      },
-      { rootMargin: "-18% 0px -65% 0px", threshold: 0 }
-    )
+      }
+      setActiveId(current)
+    }
 
-    elements.forEach((el) => io.observe(el))
-    return () => io.disconnect()
+    const onScroll = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(updateActive)
+      }
+    }
+
+    updateActive()
+    window.addEventListener("scroll", onScroll, { passive: true })
+    window.addEventListener("resize", onScroll, { passive: true })
+    return () => {
+      window.removeEventListener("scroll", onScroll)
+      window.removeEventListener("resize", onScroll)
+      if (rafId) window.cancelAnimationFrame(rafId)
+    }
   }, [chapters])
 
   return (
@@ -53,6 +72,8 @@ export function ChapterRail({ chapters }: { chapters: ChapterItem[] }) {
               )}
               <a
                 href={`#${ch.id}`}
+                aria-current={active ? "location" : undefined}
+                onClick={() => setActiveId(ch.id)}
                 className="block leading-snug transition-colors hover:text-[var(--ink)]"
                 style={{
                   color: active ? "var(--ink)" : "var(--ink-muted)",

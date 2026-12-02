@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useId, useRef, useState } from "react"
 import Image from "next/image"
 import { LightboxTrigger } from "./Lightbox"
 
@@ -41,7 +41,17 @@ const SCREENS = [
 
 export function CityLoopScreens() {
   const [activeIdx, setActiveIdx] = useState(0)
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([])
+  const baseId = useId()
   const active = SCREENS[activeIdx]
+
+  const selectTab = (nextIdx: number, focus = false) => {
+    const wrapped = (nextIdx + SCREENS.length) % SCREENS.length
+    setActiveIdx(wrapped)
+    if (focus) {
+      tabRefs.current[wrapped]?.focus()
+    }
+  }
 
   return (
     <div className="space-y-8">
@@ -50,9 +60,9 @@ export function CityLoopScreens() {
         style={{ backgroundColor: "#14100E" }}
       >
         <div className="lg:col-span-5 space-y-5">
-          <h3 className="font-display text-2xl sm:text-3xl leading-tight">
+          <h2 className="font-display text-2xl sm:text-3xl leading-tight">
             Scroll through the four full-height Tampere screens
-          </h3>
+          </h2>
 
           <div
             role="tablist"
@@ -64,14 +74,38 @@ export function CityLoopScreens() {
               return (
                 <button
                   key={s.id}
+                  ref={(el) => {
+                    tabRefs.current[idx] = el
+                  }}
+                  id={`${baseId}-tab-${s.id}`}
                   type="button"
                   role="tab"
+                  tabIndex={selected ? 0 : -1}
                   aria-selected={selected}
-                  onClick={() => setActiveIdx(idx)}
+                  aria-controls={`${baseId}-panel`}
+                  onClick={() => selectTab(idx)}
+                  onKeyDown={(e) => {
+                    if (e.key === "ArrowRight") {
+                      e.preventDefault()
+                      selectTab(idx + 1, true)
+                    } else if (e.key === "ArrowLeft") {
+                      e.preventDefault()
+                      selectTab(idx - 1, true)
+                    } else if (e.key === "Home") {
+                      e.preventDefault()
+                      selectTab(0, true)
+                    } else if (e.key === "End") {
+                      e.preventDefault()
+                      selectTab(SCREENS.length - 1, true)
+                    }
+                  }}
                   className="px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer"
                   style={{
-                    backgroundColor: selected ? "#D95F30" : "rgba(255,255,255,0.09)",
-                    color: selected ? "#FFFFFF" : "rgba(255,255,255,0.75)",
+                    backgroundColor: selected ? "#B5451B" : "rgba(255,255,255,0.10)",
+                    color: selected ? "#FFFFFF" : "rgba(255,255,255,0.82)",
+                    border: selected
+                      ? "1px solid transparent"
+                      : "1px solid rgba(255,255,255,0.14)",
                   }}
                 >
                   {s.label}
@@ -81,12 +115,17 @@ export function CityLoopScreens() {
           </div>
 
           <p className="text-sm leading-relaxed text-white/80">{active.note}</p>
-          <p className="text-xs text-white/50">
+          <p className="text-xs text-white/60">
             Scroll inside the phone frame to inspect the full vertical feed.
           </p>
         </div>
 
-        <div className="lg:col-span-7 flex justify-center">
+        <div
+          id={`${baseId}-panel`}
+          role="tabpanel"
+          aria-labelledby={`${baseId}-tab-${active.id}`}
+          className="lg:col-span-7 flex justify-center"
+        >
           <div className="w-full max-w-[330px] rounded-[28px] p-2.5 bg-[#0A0A0A] border border-white/15 shadow-2xl">
             <div
               key={active.id}
@@ -99,8 +138,9 @@ export function CityLoopScreens() {
                 alt={`CityLoop ${active.label} screen`}
                 width={660}
                 height={Math.round((660 * active.height) / active.width)}
-                className="w-full h-auto block"
+                sizes="320px"
                 priority={activeIdx === 0}
+                className="w-full h-auto block"
               />
             </div>
           </div>
@@ -122,6 +162,7 @@ export function CityLoopScreens() {
                   alt={`Top of CityLoop ${s.label}`}
                   width={420}
                   height={2400}
+                  sizes="(max-width: 640px) 50vw, 25vw"
                   className="w-full h-full object-cover object-top"
                 />
               </div>

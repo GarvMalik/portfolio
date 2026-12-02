@@ -10,19 +10,15 @@ import {
 import { InteractiveCompare } from "@/components/InteractiveCompare"
 import { LightboxTrigger } from "@/components/Lightbox"
 
-export const metadata: Metadata = {
+import { buildCaseStudyMetadata } from "@/lib/metadata"
+
+export const metadata: Metadata = buildCaseStudyMetadata("playpal", {
   title: "PlayPal, Sports Partner & Venue Booking Platform",
   description:
     "Design system and mobile interaction case study by Garv Malik. PlayPal connects casual sports players by skill tier and links court booking into one single-sheet flow.",
-  alternates: { canonical: "https://garvmalik.lol/projects/playpal" },
-  openGraph: {
-    title: "PlayPal · Garv Malik",
-    description:
-      "Component-first Figma design system and mobile app for finding pickup sports partners and booking courts.",
-    url: "https://garvmalik.lol/projects/playpal",
-    type: "article",
-  },
-}
+  ogDescription:
+    "Component-first Figma design system and mobile app for finding pickup sports partners and booking courts.",
+})
 
 export default function PlayPalCaseStudy() {
   return (
@@ -206,6 +202,7 @@ export default function PlayPalCaseStudy() {
                       alt={sheet.label}
                       width={sheet.w}
                       height={sheet.h}
+                      sizes="(max-width: 640px) 100vw, 440px"
                       className="w-full h-auto block"
                     />
                   </div>

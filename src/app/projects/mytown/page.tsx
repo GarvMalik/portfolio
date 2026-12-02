@@ -9,19 +9,15 @@ import {
 } from "@/components/CaseStudyPrimitives"
 import { LightboxTrigger } from "@/components/Lightbox"
 
-export const metadata: Metadata = {
+import { buildCaseStudyMetadata } from "@/lib/metadata"
+
+export const metadata: Metadata = buildCaseStudyMetadata("mytown", {
   title: "MyTown, Student Relocation Service & Design System",
   description:
     "Service and product design case study by Garv Malik. MyTown helps international students navigate their first four weeks in Finland through sequenced checklists, co-created guides, and a Figma design system.",
-  alternates: { canonical: "https://garvmalik.lol/projects/mytown" },
-  openGraph: {
-    title: "MyTown · Garv Malik",
-    description:
-      "Co-created relocation roadmap and Figma component library for international students arriving in Finland.",
-    url: "https://garvmalik.lol/projects/mytown",
-    type: "article",
-  },
-}
+  ogDescription:
+    "Co-created relocation roadmap and Figma component library for international students arriving in Finland.",
+})
 
 export default function MyTownCaseStudy() {
   return (
@@ -81,6 +77,7 @@ export default function MyTownCaseStudy() {
                       alt={item.label}
                       width={760}
                       height={Math.round((760 * item.h) / item.w)}
+                      sizes="(max-width: 768px) 100vw, 33vw"
                       priority={idx === 0}
                       className="w-full h-full object-contain"
                     />
@@ -219,6 +216,7 @@ export default function MyTownCaseStudy() {
                 alt="MyTown sitemap"
                 width={1400}
                 height={716}
+                sizes="(max-width: 1024px) 100vw, 880px"
                 className="w-full h-auto block"
               />
             </div>

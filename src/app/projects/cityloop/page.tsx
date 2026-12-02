@@ -9,19 +9,15 @@ import {
 } from "@/components/CaseStudyPrimitives"
 import { CityLoopScreens } from "@/components/CityLoopScreens"
 
-export const metadata: Metadata = {
+import { buildCaseStudyMetadata } from "@/lib/metadata"
+
+export const metadata: Metadata = buildCaseStudyMetadata("cityloop", {
   title: "CityLoop, Mood & Weather City Discovery",
   description:
     "UX/UI case study by Garv Malik. CityLoop helps people in Tampere decide where to go based on live Nordic weather, time of day, crowd levels, and mood.",
-  alternates: { canonical: "https://garvmalik.lol/projects/cityloop" },
-  openGraph: {
-    title: "CityLoop · Garv Malik",
-    description:
-      "Weather- and mood-aware local discovery mobile app designed for Tampere, Finland.",
-    url: "https://garvmalik.lol/projects/cityloop",
-    type: "article",
-  },
-}
+  ogDescription:
+    "Weather- and mood-aware local discovery mobile app designed for Tampere, Finland.",
+})
 
 export default function CityLoopCaseStudy() {
   return (

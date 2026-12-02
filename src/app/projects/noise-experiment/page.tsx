@@ -7,19 +7,15 @@ import {
   StoryBlock,
 } from "@/components/CaseStudyPrimitives"
 
-export const metadata: Metadata = {
+import { buildCaseStudyMetadata } from "@/lib/metadata"
+
+export const metadata: Metadata = buildCaseStudyMetadata("noise-experiment", {
   title: "Noise & Reaction Time, Experimental HCI Study",
   description:
     "Controlled experimental research study by Garv Malik, Dilara Albayrak, and Heejin Kang at Tampere University (HTI.350). Comparing millisecond reaction speed against perceived focus across three environmental noise levels.",
-  alternates: { canonical: "https://garvmalik.lol/projects/noise-experiment" },
-  openGraph: {
-    title: "Noise & Reaction Time · Garv Malik",
-    description:
-      "Why loud traffic noise did not slow participants down (p = .687), yet made them feel significantly less able to focus (p = .020).",
-    url: "https://garvmalik.lol/projects/noise-experiment",
-    type: "article",
-  },
-}
+  ogDescription:
+    "Why loud traffic noise did not slow participants down (p = .687), yet made them feel significantly less able to focus (p = .020).",
+})
 
 export default function NoiseExperimentCaseStudy() {
   return (
@@ -88,9 +84,9 @@ export default function NoiseExperimentCaseStudy() {
                 >
                   {item.stat}
                 </p>
-                <h2 className="font-medium text-base text-white">
+                <p className="font-medium text-base text-white">
                   {item.title}
-                </h2>
+                </p>
                 <p className="text-xs leading-relaxed text-white/68">
                   {item.detail}
                 </p>

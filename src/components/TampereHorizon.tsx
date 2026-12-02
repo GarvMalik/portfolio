@@ -1,83 +1,65 @@
 "use client"
 
-import { useCallback, useRef, useState, useSyncExternalStore } from "react"
+import { useCallback, useMemo, useRef, useState, useSyncExternalStore } from "react"
+import { setTheme, useTheme, type Theme } from "@/lib/theme"
+import {
+  buildTampereSolarSchedule,
+  describeTampereHour,
+  getHelsinkiDateKey,
+} from "@/lib/solar"
 
-const THEME_CHANGE_EVENT = "gm-theme-change"
+const SSR_FALLBACK_DATE = "2026-12-02"
 
-const SKY_BANDS = [
-  { flex: 32, color: "#111625" },
-  { flex: 8, color: "#212B4A" },
-  { flex: 7, color: "#3B5284" },
-  { flex: 9, color: "#DFA03A" },
-  { flex: 28, color: "#F2E7CE" },
-  { flex: 9, color: "#DFA03A" },
-  { flex: 7, color: "#3B5284" },
-  { flex: 8, color: "#212B4A" },
-  { flex: 32, color: "#111625" },
-]
-
-function subscribeTheme(cb: () => void) {
-  window.addEventListener(THEME_CHANGE_EVENT, cb)
-  window.addEventListener("storage", cb)
-  return () => {
-    window.removeEventListener(THEME_CHANGE_EVENT, cb)
-    window.removeEventListener("storage", cb)
-  }
+function subscribeNoop(): () => void {
+  return () => {}
 }
 
-function getClientTheme(): "light" | "dark" {
-  return document.documentElement.dataset.theme === "dark" ? "dark" : "light"
+function getClientDateKey(): string {
+  return getHelsinkiDateKey()
 }
 
-function getServerTheme(): "light" | "dark" {
-  return "light"
-}
-
-function describeHour(hourFloat: number): {
-  time: string
-  phase: string
-  isDay: boolean
-} {
-  const clamped = Math.max(0, Math.min(23.98, hourFloat))
-  const h = Math.floor(clamped)
-  const m = Math.floor((clamped - h) * 60)
-  const time = `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`
-
-  if (clamped >= 9.6 && clamped <= 14.9) {
-    return { time, phase: "Daylight", isDay: true }
-  }
-  if ((clamped >= 8.4 && clamped < 9.6) || (clamped > 14.9 && clamped <= 16.1)) {
-    return { time, phase: "Golden hour", isDay: true }
-  }
-  if ((clamped >= 7.2 && clamped < 8.4) || (clamped > 16.1 && clamped <= 17.4)) {
-    return { time, phase: "Blue twilight", isDay: false }
-  }
-  return { time, phase: "Polar night sky", isDay: false }
+function getServerDateKey(): string {
+  return SSR_FALLBACK_DATE
 }
 
 export function TampereHorizon() {
-  const theme = useSyncExternalStore(subscribeTheme, getClientTheme, getServerTheme)
-  const [customHour, setCustomHour] = useState<number | null>(null)
+  const theme = useTheme()
+  const dateKey = useSyncExternalStore(
+    subscribeNoop,
+    getClientDateKey,
+    getServerDateKey
+  )
+  const schedule = useMemo(() => buildTampereSolarSchedule(dateKey), [dateKey])
+
+  const [customSelection, setCustomSelection] = useState<{
+    hour: number
+    syncedTheme: Theme
+  } | null>(null)
   const trackRef = useRef<HTMLDivElement>(null)
   const draggingRef = useRef(false)
 
-  const activeHour = customHour ?? (theme === "dark" ? 21.5 : 12.5)
-  const { time, phase } = describeHour(activeHour)
+  // If the header theme toggle changed the theme externally, drop the stale
+  // custom hour so the slider never contradicts the active page theme.
+  const activeHour =
+    customSelection && customSelection.syncedTheme === theme
+      ? customSelection.hour
+      : theme === "dark"
+        ? schedule.nightHour
+        : schedule.dayHour
+
+  const { time, phase } = describeTampereHour(schedule, activeHour)
   const pct = (activeHour / 24) * 100
 
-  const applyHour = useCallback((nextHour: number) => {
-    const clamped = Math.max(0, Math.min(23.98, nextHour))
-    setCustomHour(clamped)
-    const { isDay } = describeHour(clamped)
-    const nextTheme = isDay ? "light" : "dark"
-    if (document.documentElement.dataset.theme !== nextTheme) {
-      document.documentElement.dataset.theme = nextTheme
-      try {
-        localStorage.setItem("gm-theme", nextTheme)
-      } catch {}
-      window.dispatchEvent(new Event(THEME_CHANGE_EVENT))
-    }
-  }, [])
+  const applyHour = useCallback(
+    (nextHour: number) => {
+      const clamped = Math.max(0, Math.min(23.98, nextHour))
+      const { isDay } = describeTampereHour(schedule, clamped)
+      const nextTheme: Theme = isDay ? "light" : "dark"
+      setCustomSelection({ hour: clamped, syncedTheme: nextTheme })
+      setTheme(nextTheme)
+    },
+    [schedule]
+  )
 
   const updateFromClientX = useCallback(
     (clientX: number) => {
@@ -90,8 +72,11 @@ export function TampereHorizon() {
   )
 
   return (
-    <div className="select-none space-y-2 max-w-md">
-      <div className="flex items-center justify-between text-xs" style={{ color: "var(--ink-muted)" }}>
+    <div className="select-none space-y-1.5 max-w-md">
+      <div
+        className="flex items-center justify-between text-xs"
+        style={{ color: "var(--ink-muted)" }}
+      >
         <span>Tampere 61.5° N · Drag the sky</span>
         <span className="font-tabular" style={{ color: "var(--ink-secondary)" }}>
           {time} · {phase}
@@ -119,23 +104,41 @@ export function TampereHorizon() {
         onPointerUp={() => {
           draggingRef.current = false
         }}
+        onPointerCancel={() => {
+          draggingRef.current = false
+        }}
         onKeyDown={(e) => {
           if (e.key === "ArrowRight" || e.key === "ArrowUp") {
             e.preventDefault()
-            applyHour((activeHour + 1) % 24)
+            applyHour((activeHour + 0.5) % 24)
           } else if (e.key === "ArrowLeft" || e.key === "ArrowDown") {
             e.preventDefault()
-            applyHour((activeHour + 23) % 24)
+            applyHour((activeHour + 23.5) % 24)
+          } else if (e.key === "PageUp") {
+            e.preventDefault()
+            applyHour(Math.min(23.98, activeHour + 3))
+          } else if (e.key === "PageDown") {
+            e.preventDefault()
+            applyHour(Math.max(0, activeHour - 3))
+          } else if (e.key === "Home") {
+            e.preventDefault()
+            applyHour(0)
+          } else if (e.key === "End") {
+            e.preventDefault()
+            applyHour(23.98)
           }
         }}
-        className="relative h-5 rounded-md cursor-ew-resize flex items-center"
+        className="relative h-8 rounded-md cursor-ew-resize flex items-center"
       >
         <div
           className="w-full h-2.5 rounded-full overflow-hidden flex border"
           style={{ borderColor: "var(--border-strong)" }}
         >
-          {SKY_BANDS.map((b, i) => (
-            <div key={i} style={{ flexGrow: b.flex, backgroundColor: b.color }} />
+          {schedule.bands.map((b, i) => (
+            <div
+              key={`${b.id}-${i}`}
+              style={{ flexGrow: b.flex, backgroundColor: b.color }}
+            />
           ))}
         </div>
 

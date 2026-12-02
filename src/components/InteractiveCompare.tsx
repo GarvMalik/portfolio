@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useId, useRef, useState } from "react"
 import Image from "next/image"
 import { LightboxTrigger } from "./Lightbox"
 
@@ -17,7 +17,17 @@ export interface CompareSlide {
 
 export function InteractiveCompare({ slides }: { slides: CompareSlide[] }) {
   const [activeIdx, setActiveIdx] = useState(0)
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([])
+  const baseId = useId()
   const current = slides[activeIdx] ?? slides[0]
+
+  const selectTab = (nextIdx: number, focus = false) => {
+    const wrapped = (nextIdx + slides.length) % slides.length
+    setActiveIdx(wrapped)
+    if (focus) {
+      tabRefs.current[wrapped]?.focus()
+    }
+  }
 
   return (
     <figure className="space-y-3">
@@ -34,30 +44,60 @@ export function InteractiveCompare({ slides }: { slides: CompareSlide[] }) {
         >
           {slides.map((s, idx) => {
             const selected = idx === activeIdx
+            const tabId = `${baseId}-tab-${s.id}`
+            const panelId = `${baseId}-panel`
             return (
               <button
                 key={s.id}
+                ref={(el) => {
+                  tabRefs.current[idx] = el
+                }}
+                id={tabId}
                 type="button"
                 role="tab"
+                tabIndex={selected ? 0 : -1}
                 aria-selected={selected}
-                onClick={() => setActiveIdx(idx)}
-                className="px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer"
-                style={{
-                  backgroundColor: selected
-                    ? current.darkCanvas
-                      ? "#F3F4F6"
-                      : "#111215"
-                    : current.darkCanvas
-                      ? "rgba(255,255,255,0.09)"
-                      : "rgba(17,18,21,0.07)",
-                  color: selected
-                    ? current.darkCanvas
-                      ? "#090C12"
-                      : "#F7F7F4"
-                    : current.darkCanvas
-                      ? "rgba(243,244,246,0.75)"
-                      : "var(--ink-secondary)",
+                aria-controls={panelId}
+                onClick={() => selectTab(idx)}
+                onKeyDown={(e) => {
+                  if (e.key === "ArrowRight") {
+                    e.preventDefault()
+                    selectTab(idx + 1, true)
+                  } else if (e.key === "ArrowLeft") {
+                    e.preventDefault()
+                    selectTab(idx - 1, true)
+                  } else if (e.key === "Home") {
+                    e.preventDefault()
+                    selectTab(0, true)
+                  } else if (e.key === "End") {
+                    e.preventDefault()
+                    selectTab(slides.length - 1, true)
+                  }
                 }}
+                className="px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer"
+                style={
+                  current.darkCanvas
+                    ? {
+                        backgroundColor: selected
+                          ? "#F3F4F6"
+                          : "rgba(255,255,255,0.09)",
+                        color: selected
+                          ? "#090C12"
+                          : "rgba(243,244,246,0.82)",
+                        border: selected
+                          ? "1px solid transparent"
+                          : "1px solid rgba(255,255,255,0.16)",
+                      }
+                    : {
+                        backgroundColor: selected
+                          ? "var(--ink)"
+                          : "var(--surface)",
+                        color: selected ? "var(--bg)" : "var(--ink-secondary)",
+                        border: selected
+                          ? "1px solid transparent"
+                          : "1px solid var(--border-strong)",
+                      }
+                }
               >
                 {s.label}
               </button>
@@ -65,23 +105,30 @@ export function InteractiveCompare({ slides }: { slides: CompareSlide[] }) {
           })}
         </div>
 
-        <LightboxTrigger
-          src={current.src}
-          alt={current.alt}
-          caption={current.caption}
+        <div
+          id={`${baseId}-panel`}
+          role="tabpanel"
+          aria-labelledby={`${baseId}-tab-${current.id}`}
         >
-          <div className="rounded-xl overflow-hidden shadow-2xl border border-black/10 dark:border-white/10">
-            <Image
-              key={current.src}
-              src={current.src}
-              alt={current.alt}
-              width={current.width}
-              height={current.height}
-              priority={activeIdx === 0}
-              className="w-full h-auto block"
-            />
-          </div>
-        </LightboxTrigger>
+          <LightboxTrigger
+            src={current.src}
+            alt={current.alt}
+            caption={current.caption}
+          >
+            <div className="rounded-xl overflow-hidden shadow-2xl border border-black/10 dark:border-white/10">
+              <Image
+                key={current.src}
+                src={current.src}
+                alt={current.alt}
+                width={current.width}
+                height={current.height}
+                sizes="(max-width: 1024px) 100vw, 1100px"
+                priority={activeIdx === 0}
+                className="w-full h-auto block"
+              />
+            </div>
+          </LightboxTrigger>
+        </div>
       </div>
 
       <figcaption className="text-xs px-1" style={{ color: "var(--ink-muted)" }}>

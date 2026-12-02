@@ -9,21 +9,17 @@ import {
 } from "@/components/CaseStudyPrimitives"
 import { LightboxTrigger } from "@/components/Lightbox"
 
-export const metadata: Metadata = {
+import { buildCaseStudyMetadata } from "@/lib/metadata"
+
+export const metadata: Metadata = buildCaseStudyMetadata("talos", {
   title: "Talos Care, Conversational AI Pre-Screening",
   description:
     "Case study by Garv Malik. Talos Care is a zero-backend multimodal voice and chat pre-screening web app that helps patients share sensitive symptoms before a doctor's visit.",
-  alternates: { canonical: "https://garvmalik.lol/projects/talos" },
-  openGraph: {
-    title: "Talos Care · Garv Malik",
-    description:
-      "Voice and chat pre-screening agent built with Groq API, Web Speech API, and offline QR clinical handoff.",
-    url: "https://garvmalik.lol/projects/talos",
-    type: "article",
-  },
-}
+  ogDescription:
+    "Voice and chat pre-screening agent built with Groq API, Web Speech API, and offline QR clinical handoff.",
+})
 
-const TALOS_SCREENS = [
+const TALOS_SCREENS: { file: string; label: string; tallScroll?: boolean }[] = [
   { file: "home.png", label: "Home & triage" },
   { file: "chat-welcome.png", label: "Session consent" },
   { file: "voice-listening.png", label: "Voice listening" },
@@ -32,8 +28,8 @@ const TALOS_SCREENS = [
   { file: "chat-conversation.png", label: "Dynamic tap replies" },
   { file: "chat-summary.png", label: "Patient review gate" },
   { file: "past-summaries.png", label: "On-device history" },
-  { file: "emergency.png", label: "Crisis escalation" },
-  { file: "settings.png", label: "10-language setup" },
+  { file: "emergency.png", label: "Crisis escalation", tallScroll: true },
+  { file: "settings.png", label: "10-language setup", tallScroll: true },
 ]
 
 export default function TalosCaseStudy() {
@@ -83,6 +79,7 @@ export default function TalosCaseStudy() {
                   src={`/talos/${s.file}`}
                   alt={`Talos Care: ${s.label}`}
                   caption={`Talos Care · ${s.label}`}
+                  tallScroll={s.tallScroll}
                 >
                   <div className="aspect-[9/19.5] overflow-hidden rounded-[18px] border border-white/15 bg-[#101210] shadow-xl">
                     <Image
@@ -90,6 +87,7 @@ export default function TalosCaseStudy() {
                       alt={s.label}
                       width={330}
                       height={715}
+                      sizes="210px"
                       priority={idx < 4}
                       className="w-full h-full object-cover object-top block"
                     />

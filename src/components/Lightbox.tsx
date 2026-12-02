@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react"
 import { createPortal } from "react-dom"
+import Image from "next/image"
 
 const FOCUSABLE =
   'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
@@ -22,12 +23,13 @@ export function LightboxTrigger({
   children: ReactNode
 }) {
   const [open, setOpen] = useState(false)
+  const triggerRef = useRef<HTMLButtonElement>(null)
   const dialogRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     if (!open || !dialogRef.current) return
     const dialog = dialogRef.current
-    const prevFocus = document.activeElement as HTMLElement | null
+    const triggerEl = triggerRef.current
     const prevOverflow = document.body.style.overflow
     document.body.style.overflow = "hidden"
 
@@ -58,13 +60,14 @@ export function LightboxTrigger({
     return () => {
       window.removeEventListener("keydown", onKeyDown)
       document.body.style.overflow = prevOverflow
-      prevFocus?.focus()
+      triggerEl?.focus()
     }
   }, [open])
 
   return (
     <>
       <button
+        ref={triggerRef}
         type="button"
         onClick={() => setOpen(true)}
         aria-label={`Inspect larger image: ${alt}`}
@@ -85,7 +88,7 @@ export function LightboxTrigger({
             style={{ backgroundColor: "rgba(9, 10, 13, 0.94)" }}
           >
             <div className="w-full max-w-5xl flex items-center justify-between gap-4 mb-3 px-1">
-              <p className="text-xs text-white/75 truncate">
+              <p className="text-xs text-white/80 truncate">
                 {caption || alt}
                 {tallScroll ? " · Scroll to inspect full flow" : ""}
               </p>
@@ -93,7 +96,7 @@ export function LightboxTrigger({
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="Close image viewer"
-                className="px-3.5 py-1.5 rounded-full border border-white/25 text-xs text-white hover:bg-white/10 transition-colors cursor-pointer"
+                className="px-3.5 py-1.5 rounded-full border border-white/25 text-xs text-white hover:bg-white/10 transition-colors cursor-pointer shrink-0"
               >
                 Close (Esc)
               </button>
@@ -101,20 +104,37 @@ export function LightboxTrigger({
 
             {tallScroll ? (
               <div
+                tabIndex={0}
+                role="region"
+                aria-label={`Scrollable full view: ${alt}`}
                 onClick={(e) => e.stopPropagation()}
                 className="w-full max-w-md max-h-[82vh] overflow-y-auto rounded-xl border border-white/15 bg-[#101110] lightbox-enter"
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={src} alt={alt} className="w-full h-auto block" />
+                <Image
+                  src={src}
+                  alt={alt}
+                  width={880}
+                  height={5200}
+                  sizes="(max-width: 640px) 92vw, 448px"
+                  quality={85}
+                  className="w-full h-auto block"
+                />
               </div>
             ) : (
-              /* eslint-disable-next-line @next/next/no-img-element */
-              <img
-                src={src}
-                alt={alt}
+              <div
                 onClick={(e) => e.stopPropagation()}
-                className="max-w-[94vw] max-h-[82vh] object-contain rounded-lg lightbox-enter"
-              />
+                className="flex items-center justify-center max-w-[94vw] max-h-[82vh] lightbox-enter"
+              >
+                <Image
+                  src={src}
+                  alt={alt}
+                  width={1800}
+                  height={1200}
+                  sizes="(max-width: 1280px) 94vw, 1280px"
+                  quality={85}
+                  className="max-w-[94vw] max-h-[82vh] w-auto h-auto object-contain rounded-lg"
+                />
+              </div>
             )}
           </div>,
           document.body

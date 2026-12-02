@@ -6,7 +6,7 @@ export const alt = "Talos Care · Case Study by Garv Malik"
 
 export default function OpenGraphImage() {
   return renderPortfolioOg({
-    context: "Conversational AI & Voice UX · 2025",
+    context: "Conversational AI & Voice UX · 2026",
     title: "Talos Care",
     subtitle:
       "Pre-appointment voice and chat symptom screening with zero-backend QR clinical handoff.",

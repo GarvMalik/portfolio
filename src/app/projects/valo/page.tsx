@@ -10,19 +10,15 @@ import {
 import { InteractiveCompare } from "@/components/InteractiveCompare"
 import { LightboxTrigger } from "@/components/Lightbox"
 
-export const metadata: Metadata = {
+import { buildCaseStudyMetadata } from "@/lib/metadata"
+
+export const metadata: Metadata = buildCaseStudyMetadata("valo", {
   title: "Valo, Light & Weather Planning for Photographers",
   description:
     "Case study by Garv Malik. Valo aligns sun, moon, twilight phases, and forecast cloud layers on one accessible timeline for photographers, labelling every value by how certain it is.",
-  alternates: { canonical: "https://garvmalik.lol/projects/valo" },
-  openGraph: {
-    title: "Valo · Garv Malik",
-    description:
-      "Light and weather planning for photographers. Information first, honest about uncertainty, built to WCAG 2.2 AA.",
-    url: "https://garvmalik.lol/projects/valo",
-    type: "article",
-  },
-}
+  ogDescription:
+    "Light and weather planning for photographers. Information first, honest about uncertainty, built to WCAG 2.2 AA.",
+})
 
 const PHASES = [
   { w: 227, c: "#1d2131" },
@@ -343,13 +339,13 @@ export default function ValoCaseStudy() {
                 { k: "72 / 72", v: "Token contrast pairs passing AA" },
                 { k: "< 1 min", v: "Solar timing delta vs NASA JPL" },
               ].map((s) => (
-                <div key={s.v} className="space-y-1">
-                  <dd className="font-display text-3xl tracking-tight">
-                    {s.k}
-                  </dd>
+                <div key={s.v} className="flex flex-col-reverse gap-1">
                   <dt className="text-xs leading-snug" style={{ color: "var(--ink-muted)" }}>
                     {s.v}
                   </dt>
+                  <dd className="font-display text-3xl tracking-tight">
+                    {s.k}
+                  </dd>
                 </div>
               ))}
             </dl>
@@ -365,6 +361,7 @@ export default function ValoCaseStudy() {
                   alt="Valo Design System cover"
                   width={1280}
                   height={720}
+                  sizes="(max-width: 1024px) 100vw, 880px"
                   className="w-full h-auto block"
                 />
               </div>

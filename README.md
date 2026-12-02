@@ -11,7 +11,7 @@ Live domain: [https://garvmalik.lol](https://garvmalik.lol)
   - **Newsreader** (`--font-display`): Expressive serif display statements, case study headlines, and italic pull insights
   - **Geist** (`--font-sans`): Crisp grotesque UI, subheadings, and long-form prose
   - **Geist Mono** (`--font-mono`): Tabular figures, solar coordinates, and statistical tables
-- **Palette & Horizon Theme**: High-contrast gallery chalk (`#F7F7F4`) in daylight mode and obsidian (`#0B0C0F`) in polar night mode, paired with an interactive `Tampere 61.5° N` 24-hour solar horizon slider and zero-FOUC persistence.
+- **Palette & Horizon Theme**: High-contrast gallery chalk (`#F7F7F4`) in daylight mode and obsidian (`#0B0C0F`) in night mode, paired with an interactive `Tampere 61.5° N` 24-hour solar horizon slider computed from NOAA solar elevation equations and zero-FOUC persistence.
 - **Accessibility & Performance**: Instant first paint (no entrance loader), keyboard-operable interactive previews, semantic `ChapterRail` case study navigation, WCAG 2.2 AA contrast verification, and full `prefers-reduced-motion` and `prefers-contrast: more` support.
 - **Content Registry**: [`src/data/projects.ts`](./src/data/projects.ts) serves as the single source of truth across all eight projects, filtering, adjacent project navigation, and `sitemap.xml`.
 
