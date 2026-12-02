@@ -114,13 +114,41 @@ test.describe("Homepage UX, TampereHorizon, and ProjectShowcase", () => {
     await expect(page).toHaveURL(/\/$/)
     await expect(page.locator('img[alt*="red night-vision mode"]')).toBeVisible()
 
-    // Switch to Index ledger view and verify 8 scannable rows
+    // Switch to Index ledger view, verify 8 scannable rows + hover preview without horizontal overflow
     await page.getByRole("button", { name: "index", exact: true }).click()
     await expect(page.locator("#work article a")).toHaveCount(8)
+    const kajoRow = page.locator("#work article", { hasText: "Kajo" }).first()
+    await kajoRow.hover()
+    const preview = page.getByTestId("index-hover-preview")
+    await expect(preview).toBeVisible()
+    await expect(preview).toContainText("Kajo")
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)
+    ).toBe(true)
     await page.getByRole("button", { name: "gallery", exact: true }).click()
 
-    // Verify interactive Nordic Light Canvas renders in hero
-    await expect(page.locator('section[aria-label="Introduction"] canvas')).toHaveCount(1)
+    // Pure typographic wordmark (no <svg> icon inside brand link) & full-width scroll-frosted header
+    await page.evaluate(() => window.scrollTo(0, 0))
+    const banner = page.getByRole("banner")
+    const brandLink = banner.locator('a[href="/"]')
+    await expect(brandLink).toHaveText("Garv Malik")
+    expect(await brandLink.locator("svg").count()).toBe(0)
+    await expect(banner).toHaveAttribute("data-frosted", "false")
+
+    // Verify Noise interactive buttons >= 28px height
+    const loudBtn = page.getByRole("button", { name: "Loud", exact: true })
+    await loudBtn.scrollIntoViewIfNeeded()
+    const loudBox = await loudBtn.boundingBox()
+    expect(loudBox).not.toBeNull()
+    expect(loudBox!.height).toBeGreaterThanOrEqual(28)
+
+    // When scrolled well past hero: header becomes frosted & hero canvas pauses rAF
+    await page.evaluate(() => window.scrollTo(0, 2600))
+    await page.waitForTimeout(300)
+    await expect(banner).toHaveAttribute("data-frosted", "true")
+    await expect(
+      page.locator('section[aria-label="Introduction"] canvas')
+    ).toHaveAttribute("data-animating", "false")
   })
 })
 
@@ -139,8 +167,14 @@ test.describe("Retina Lightbox, ChapterRail, Interactive Tabs & Mobile Drawer", 
     })
 
     await page.goto("/projects/valo")
-    // Reading progress bar present on case studies
-    await expect(page.locator(".reading-progress")).toHaveCount(1)
+    // Reading progress bar sits flush at bottom edge of full-width sticky header
+    const rp = page.locator(".reading-progress")
+    await expect(rp).toHaveCount(1)
+    const headerBox = await page.getByRole("banner").boundingBox()
+    const rpBox = await rp.boundingBox()
+    expect(headerBox).not.toBeNull()
+    expect(rpBox).not.toBeNull()
+    expect(Math.abs((rpBox!.y + rpBox!.height) - (headerBox!.y + headerBox!.height))).toBeLessThanOrEqual(2)
 
     const inlineTrigger = page.getByRole("button", {
       name: /Inspect larger image: Valo day view for Tampere in light theme/i,

@@ -56,6 +56,20 @@ const NOISE_CONDITIONS = [
   },
 ] as const
 
+const INDEX_PREVIEWS: Record<
+  ProjectEntry["slug"],
+  { src?: string; bg: string; label: string }
+> = {
+  valo: { src: "/valo/day-light-desktop.jpg", bg: "#1C2327", label: "Valo daylight timeline" },
+  kajo: { src: "/kajo/tonight-night-desktop.jpg", bg: "#070B14", label: "Kajo aurora outlook" },
+  talos: { src: "/talos/voice-listening.png", bg: "#0E1612", label: "Talos Care voice intake" },
+  mytown: { src: "/mytown-home-phone.png", bg: "#132235", label: "MyTown relocation checklist" },
+  cityloop: { src: "/home-moodcast.png", bg: "#160F0C", label: "CityLoop Moodcast feed" },
+  playpal: { src: "/home-screen.png", bg: "#102042", label: "PlayPal pickup games & booking" },
+  "noise-experiment": { bg: "#141310", label: "Noise & Reaction Time study" },
+  "eeg-adhd": { bg: "#110E1B", label: "EEG ADHD Classification thesis" },
+}
+
 function handleStageSpotlight(e: PointerEvent<HTMLDivElement>) {
   if (e.pointerType !== "mouse") return
   const rect = e.currentTarget.getBoundingClientRect()
@@ -76,7 +90,8 @@ function CornerArrow({ lightOnDark = true }: { lightOnDark?: boolean }) {
         backdropFilter: "blur(8px)",
       }}
     >
-      <span className="corner-arrow-glyph">↗</span>
+      <span className="corner-arrow-glyph corner-arrow-glyph--primary">↗</span>
+      <span className="corner-arrow-glyph corner-arrow-glyph--incoming">↗</span>
     </span>
   )
 }
@@ -85,13 +100,14 @@ function InlineStageArrow() {
   return (
     <span
       aria-hidden="true"
-      className="corner-arrow pointer-events-none inline-flex items-center justify-center w-8 h-8 rounded-full text-sm"
+      className="corner-arrow relative pointer-events-none inline-flex items-center justify-center w-8 h-8 rounded-full text-sm"
       style={{
         backgroundColor: "rgba(255,255,255,0.12)",
         color: "#FFFFFF",
       }}
     >
-      <span className="corner-arrow-glyph">↗</span>
+      <span className="corner-arrow-glyph corner-arrow-glyph--primary">↗</span>
+      <span className="corner-arrow-glyph corner-arrow-glyph--incoming">↗</span>
     </span>
   )
 }
@@ -179,7 +195,7 @@ function ValoStage() {
       </div>
 
       <div className="space-y-1.5">
-        <h3 className="text-xl sm:text-[1.38rem] font-medium leading-[1.3] tracking-[-0.02em] max-w-2xl">
+        <h3 className="text-xl sm:text-[1.35rem] font-medium leading-[1.3] tracking-[-0.02em] max-w-2xl">
           <TransitionLink
             href={project.href}
             className="after:content-[''] after:absolute after:inset-0 after:z-10 group-hover:text-[var(--accent)] transition-colors"
@@ -293,7 +309,7 @@ function KajoStage() {
                 className="grid grid-cols-2 gap-4 items-end max-w-[390px] w-full h-full"
               >
                 <div
-                  className="h-full rounded-t-[18px] overflow-hidden border-t border-x shadow-2xl transition-transform duration-500 ease-out group-hover:-translate-y-2"
+                  className="h-full rounded-t-xl overflow-hidden border-t border-x shadow-2xl transition-transform duration-500 ease-out group-hover:-translate-y-2"
                   style={{ borderColor: "rgba(255,255,255,0.16)" }}
                 >
                   <Image
@@ -307,7 +323,7 @@ function KajoStage() {
                   />
                 </div>
                 <div
-                  className="h-[88%] rounded-t-[18px] overflow-hidden border-t border-x shadow-2xl transition-transform duration-500 delay-75 ease-out group-hover:-translate-y-3"
+                  className="h-[88%] rounded-t-xl overflow-hidden border-t border-x shadow-2xl transition-transform duration-500 delay-75 ease-out group-hover:-translate-y-3"
                   style={{ borderColor: "rgba(255,255,255,0.14)" }}
                 >
                   <Image
@@ -326,7 +342,7 @@ function KajoStage() {
       </div>
 
       <div className="space-y-1.5">
-        <h3 className="text-xl sm:text-[1.38rem] font-medium leading-[1.3] tracking-[-0.02em]">
+        <h3 className="text-xl sm:text-[1.35rem] font-medium leading-[1.3] tracking-[-0.02em]">
           <TransitionLink
             href={project.href}
             className="after:content-[''] after:absolute after:inset-0 after:z-10 group-hover:text-[var(--accent)] transition-colors"
@@ -342,52 +358,27 @@ function KajoStage() {
   )
 }
 
-function TalosDarkroomBand({ project }: { project: ProjectEntry }) {
+function TalosSpotlightBand({ project }: { project: ProjectEntry }) {
   return (
-    <div
-      className="w-full border-y border-white/10 py-16 sm:py-24 relative overflow-hidden"
-      style={{ backgroundColor: "#060B08", color: "#F3F4F6" }}
-    >
-      {/* Ambient emerald clinical aura behind the voice orb */}
+    <div className="w-full border-y border-black/10 dark:border-white/12 py-16 sm:py-22 bg-[#0B120E] dark:bg-[#0F1713] text-[#F3F4F6] relative overflow-hidden">
+      {/* Subtle architectural spotlight behind the 4 phones */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(620px 360px at 42% 38%, rgba(52, 211, 153, 0.14), transparent 70%)",
+            "radial-gradient(640px 320px at 45% 42%, rgba(96, 165, 250, 0.08), transparent 72%)",
         }}
       />
 
       <div className="site-frame relative z-10">
-        <article className="project-entry relative flex flex-col gap-8 group">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-end">
-            <h3 className="lg:col-span-8 font-display text-3xl sm:text-5xl font-normal leading-[1.06] tracking-[-0.025em] text-[#F3F4F6]">
-              <TransitionLink
-                href={project.href}
-                className="after:content-[''] after:absolute after:inset-0 after:z-10 group-hover:text-[#6EE7B7] transition-colors"
-              >
-                {project.headline}
-              </TransitionLink>
-            </h3>
-            <div className="lg:col-span-4 lg:text-right flex lg:flex-col lg:items-end justify-between gap-2">
-              <p className="text-sm text-[#A7B5AC]">{project.byline}</p>
-              <span
-                aria-hidden="true"
-                className="inline-flex items-center gap-1.5 text-xs font-tabular text-[#6EE7B7]"
-              >
-                <span>Open case study</span>
-                <span className="inline-block transition-transform duration-300 group-hover:translate-x-1">
-                  ↗
-                </span>
-              </span>
-            </div>
-          </div>
-
+        <article className="project-entry relative flex flex-col gap-6 group">
           <div
             onPointerMove={handleStageSpotlight}
-            className="stage-card block px-5 pt-10 pb-0 sm:px-12 sm:pt-14 border border-white/12"
-            style={{ backgroundColor: "#0A120D" }}
+            className="stage-card block px-5 pt-14 pb-0 sm:px-12 sm:pt-16 border border-white/12"
+            style={{ backgroundColor: "#111A15" }}
           >
+            <CornerArrow lightOnDark />
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 items-end max-w-5xl mx-auto">
               {[
                 {
@@ -413,7 +404,7 @@ function TalosDarkroomBand({ project }: { project: ProjectEntry }) {
               ].map((s) => (
                 <div
                   key={s.src}
-                  className={`rounded-t-[20px] overflow-hidden border-t border-x border-white/15 shadow-2xl transition-transform duration-500 ease-out ${s.cls}`}
+                  className={`rounded-t-xl overflow-hidden border-t border-x border-white/15 shadow-2xl transition-transform duration-500 ease-out ${s.cls}`}
                 >
                   <Image
                     src={s.src}
@@ -426,6 +417,21 @@ function TalosDarkroomBand({ project }: { project: ProjectEntry }) {
                 </div>
               ))}
             </div>
+          </div>
+
+          {/* Unified Geist headline grammar below the stage (matching all gallery cards) */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-8 items-baseline">
+            <h3 className="lg:col-span-8 text-xl sm:text-2xl font-medium leading-[1.28] tracking-[-0.022em] text-[#F3F4F6]">
+              <TransitionLink
+                href={project.href}
+                className="after:content-[''] after:absolute after:inset-0 after:z-10 group-hover:text-[#93C5FD] transition-colors"
+              >
+                {project.headline}
+              </TransitionLink>
+            </h3>
+            <p className="lg:col-span-4 lg:text-right text-sm text-[#A6ACB8]">
+              {project.byline}
+            </p>
           </div>
         </article>
       </div>
@@ -452,7 +458,7 @@ function NoiseInteractiveCard({
       >
         <div className="flex items-center justify-between gap-2">
           <div
-            className="relative z-20 inline-flex rounded-full p-0.5 text-[11px]"
+            className="relative z-20 inline-flex rounded-full p-0.5 text-xs"
             style={{ backgroundColor: "rgba(255,255,255,0.09)" }}
           >
             {NOISE_CONDITIONS.map((cond, idx) => {
@@ -463,9 +469,9 @@ function NoiseInteractiveCard({
                   type="button"
                   aria-pressed={isSelected}
                   onClick={() => setSelectedIdx(idx)}
-                  className="relative px-2.5 py-1 rounded-full transition-colors cursor-pointer"
+                  className="relative px-3 py-1.5 rounded-full transition-colors cursor-pointer"
                   style={{
-                    color: isSelected ? "#141310" : "rgba(243,244,246,0.80)",
+                    color: isSelected ? "#141310" : "rgba(243,244,246,0.82)",
                   }}
                 >
                   {isSelected && (
@@ -564,18 +570,30 @@ function StandardProjectTile({
           <div
             onPointerMove={handleStageSpotlight}
             className={`stage-card ${aspect} px-6 pt-14 pb-0 flex items-end justify-center`}
-            style={{ backgroundColor: "#E2EAF3" }}
+            style={{ backgroundColor: "#132235" }}
           >
-            <CornerArrow lightOnDark={false} />
-            <div className="stage-media w-full max-w-[390px] h-full rounded-t-[18px] overflow-hidden bg-white shadow-2xl border-t border-x border-black/10">
-              <Image
-                src="/home.png"
-                alt="MyTown first-week student checklist and SIM card steps"
-                width={720}
-                height={1430}
-                sizes="(max-width: 1024px) 92vw, 390px"
-                className="w-full h-full object-cover object-top scale-[1.06] origin-top block"
-              />
+            <CornerArrow lightOnDark />
+            <div className="grid grid-cols-2 gap-3.5 sm:gap-4 items-end max-w-[380px] w-full h-full">
+              <div className="h-full rounded-t-xl overflow-hidden border-t border-x border-white/20 bg-white shadow-2xl transition-transform duration-500 ease-out group-hover:-translate-y-2">
+                <Image
+                  src="/mytown-home-phone.png"
+                  alt="MyTown first-week student checklist phone screen"
+                  width={420}
+                  height={2080}
+                  sizes="(max-width: 1024px) 44vw, 190px"
+                  className="w-full h-full object-cover object-top block"
+                />
+              </div>
+              <div className="h-[88%] rounded-t-xl overflow-hidden border-t border-x border-white/20 bg-white shadow-2xl transition-transform duration-500 delay-75 ease-out group-hover:-translate-y-3">
+                <Image
+                  src="/mytown-sim-phone.png"
+                  alt="MyTown SIM card guide phone screen"
+                  width={420}
+                  height={2080}
+                  sizes="(max-width: 1024px) 44vw, 190px"
+                  className="w-full h-full object-cover object-top block"
+                />
+              </div>
             </div>
           </div>
         )}
@@ -588,7 +606,7 @@ function StandardProjectTile({
           >
             <CornerArrow lightOnDark />
             <div className="grid grid-cols-2 gap-4 sm:gap-6 items-end max-w-[460px] w-full h-full">
-              <div className="h-full rounded-t-[18px] overflow-hidden border-t border-x border-white/15 bg-[#101110] shadow-2xl transition-transform duration-500 ease-out group-hover:-translate-y-2">
+              <div className="h-full rounded-t-xl overflow-hidden border-t border-x border-white/15 bg-[#101110] shadow-2xl transition-transform duration-500 ease-out group-hover:-translate-y-2">
                 <Image
                   src="/home-moodcast.png"
                   alt="CityLoop Moodcast home with Tampere weather picks"
@@ -598,7 +616,7 @@ function StandardProjectTile({
                   className="w-full h-full object-cover object-top block"
                 />
               </div>
-              <div className="h-[88%] rounded-t-[18px] overflow-hidden border-t border-x border-white/15 bg-[#101110] shadow-2xl transition-transform duration-500 delay-75 ease-out group-hover:-translate-y-3">
+              <div className="h-[88%] rounded-t-xl overflow-hidden border-t border-x border-white/15 bg-[#101110] shadow-2xl transition-transform duration-500 delay-75 ease-out group-hover:-translate-y-3">
                 <Image
                   src="/dining.png"
                   alt="CityLoop Tampere dining discovery"
@@ -725,7 +743,7 @@ function StandardProjectTile({
           <div
             onPointerMove={handleStageSpotlight}
             className={`stage-card ${aspect} px-5 pt-14 pb-0 flex items-end justify-center`}
-            style={{ backgroundColor: "#0B130D" }}
+            style={{ backgroundColor: "#0B120E" }}
           >
             <CornerArrow lightOnDark />
             <div className="grid grid-cols-3 gap-3 items-end max-w-[440px] w-full h-full">
@@ -748,7 +766,7 @@ function StandardProjectTile({
               ].map((s) => (
                 <div
                   key={s.src}
-                  className={`${s.cls} rounded-t-[16px] overflow-hidden border-t border-x border-white/15 shadow-2xl transition-transform duration-500 ease-out`}
+                  className={`${s.cls} rounded-t-xl overflow-hidden border-t border-x border-white/15 shadow-2xl transition-transform duration-500 ease-out`}
                 >
                   <Image
                     src={s.src}
@@ -783,53 +801,162 @@ function StandardProjectTile({
 }
 
 function ProjectIndexLedger({ projects }: { projects: ProjectEntry[] }) {
+  const [hoveredSlug, setHoveredSlug] = useState<ProjectEntry["slug"]>(
+    projects[0]?.slug ?? "valo"
+  )
+  const activeSlug = projects.some((p) => p.slug === hoveredSlug)
+    ? hoveredSlug
+    : projects[0]?.slug ?? "valo"
+  const activeProject =
+    projects.find((p) => p.slug === activeSlug) ?? projects[0]
+  const preview = INDEX_PREVIEWS[activeSlug]
+
   return (
     <div className="site-frame">
-      <div
-        className="divide-y border-b"
-        style={{ borderColor: "var(--border)" }}
-      >
-        {projects.map((project, idx) => (
-          <article
-            key={project.slug}
-            className="relative group py-6 sm:py-7 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 items-baseline transition-colors hover:bg-[var(--bg-alt)] px-3 -mx-3 rounded-xl"
-            style={{ borderColor: "var(--border)" }}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div
+          className="lg:col-span-8 divide-y border-b"
+          style={{ borderColor: "var(--border)" }}
+        >
+          {projects.map((project, idx) => {
+            const isHovered = project.slug === activeSlug
+            return (
+              <article
+                key={project.slug}
+                onMouseEnter={() => setHoveredSlug(project.slug)}
+                onFocus={() => setHoveredSlug(project.slug)}
+                className="relative group py-5 sm:py-6 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-5 items-baseline transition-colors px-3 -mx-3 rounded-xl"
+                style={{
+                  borderColor: "var(--border)",
+                  backgroundColor: isHovered ? "var(--bg-alt)" : "transparent",
+                }}
+              >
+                <span
+                  className="sm:col-span-1 font-tabular text-xs"
+                  style={{ color: "var(--ink-muted)" }}
+                >
+                  {String(idx + 1).padStart(2, "0")}
+                </span>
+
+                <h3 className="sm:col-span-4 font-display text-2xl leading-tight tracking-[-0.02em]">
+                  <TransitionLink
+                    href={project.href}
+                    className="after:content-[''] after:absolute after:inset-0 after:z-10 group-hover:text-[var(--accent)] transition-colors"
+                  >
+                    {project.title}
+                  </TransitionLink>
+                </h3>
+
+                <p
+                  className="sm:col-span-5 text-sm leading-snug"
+                  style={{ color: "var(--ink-secondary)" }}
+                >
+                  {project.headline}
+                </p>
+
+                <div className="sm:col-span-2 flex items-center sm:justify-end gap-2.5 text-xs font-tabular">
+                  <span style={{ color: "var(--ink-muted)" }}>{project.year}</span>
+                  <span
+                    aria-hidden="true"
+                    className="inline-block transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-0.5"
+                    style={{ color: "var(--ink)" }}
+                  >
+                    ↗
+                  </span>
+                </div>
+              </article>
+            )
+          })}
+        </div>
+
+        {/* Desktop sticky live preview stage synced to hovered/focused Index row */}
+        <div
+          aria-hidden="true"
+          data-testid="index-hover-preview"
+          className="hidden lg:block lg:col-span-4 sticky top-28"
+        >
+          <div
+            className="rounded-2xl border p-4 space-y-3 transition-colors"
+            style={{
+              backgroundColor: "var(--surface)",
+              borderColor: "var(--border)",
+            }}
           >
-            <span
-              className="md:col-span-1 font-tabular text-xs"
-              style={{ color: "var(--ink-muted)" }}
+            <div
+              className="relative aspect-[16/10.5] rounded-xl overflow-hidden border border-black/10 dark:border-white/12"
+              style={{ backgroundColor: preview.bg }}
             >
-              {String(idx + 1).padStart(2, "0")}
-            </span>
-
-            <h3 className="md:col-span-3 font-display text-2xl sm:text-[1.7rem] leading-tight tracking-[-0.02em]">
-              <TransitionLink
-                href={project.href}
-                className="after:content-[''] after:absolute after:inset-0 after:z-10 group-hover:text-[var(--accent)] transition-colors"
-              >
-                {project.title}
-              </TransitionLink>
-            </h3>
-
-            <p
-              className="md:col-span-6 text-sm sm:text-[15px] leading-snug"
-              style={{ color: "var(--ink-secondary)" }}
-            >
-              {project.headline}
-            </p>
-
-            <div className="md:col-span-2 flex items-center md:justify-end gap-3 text-xs font-tabular">
-              <span style={{ color: "var(--ink-muted)" }}>{project.year}</span>
-              <span
-                aria-hidden="true"
-                className="inline-block transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-0.5"
-                style={{ color: "var(--ink)" }}
-              >
-                ↗
+              <AnimatePresence mode="wait" initial={false}>
+                <m.div
+                  key={activeSlug}
+                  initial={{ opacity: 0, scale: 0.97 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.98 }}
+                  transition={{ duration: 0.2, ease: EASE_OUT }}
+                  className="w-full h-full flex items-center justify-center"
+                >
+                  {preview.src ? (
+                    <Image
+                      src={preview.src}
+                      alt={preview.label}
+                      width={640}
+                      height={420}
+                      sizes="360px"
+                      className="w-full h-full object-cover object-top block"
+                    />
+                  ) : activeSlug === "noise-experiment" ? (
+                    <div className="w-full p-5 space-y-2.5 text-[#F3F4F6] text-xs">
+                      <p className="font-tabular text-white/65">HTI.350 · 720 trials</p>
+                      <div className="space-y-1.5">
+                        <div className="flex justify-between">
+                          <span className="text-white/80">Silent</span>
+                          <span className="font-tabular">563 ms</span>
+                        </div>
+                        <div className="h-1.5 rounded-full bg-white/10">
+                          <div className="h-full w-[84%] rounded-full bg-white/45" />
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-white/90">Loud</span>
+                          <span className="font-tabular text-[#F59E0B]">569 ms</span>
+                        </div>
+                        <div className="h-1.5 rounded-full bg-white/10">
+                          <div className="h-full w-[85%] rounded-full bg-[#F59E0B]" />
+                        </div>
+                      </div>
+                      <p className="font-tabular text-[11px] text-[#F59E0B] pt-1">
+                        Focus loss: p = .020
+                      </p>
+                    </div>
+                  ) : (
+                    <div className="w-full p-5 space-y-3 text-[#F3F4F6] text-xs">
+                      <p className="font-tabular text-white/65">19-ch EEG · 121 children</p>
+                      <svg viewBox="0 0 300 44" className="w-full h-9">
+                        <path
+                          fill="none"
+                          stroke="#A78BFA"
+                          strokeWidth="2"
+                          d="M0,22 L28,22 L44,10 L60,36 L78,8 L96,34 L120,22 L156,22 L176,12 L194,38 L216,14 L240,22 L300,22"
+                        />
+                      </svg>
+                      <div className="flex justify-between font-tabular">
+                        <span className="text-white/80">5-Block 1D CNN</span>
+                        <span className="text-[#A78BFA]">98.53%</span>
+                      </div>
+                    </div>
+                  )}
+                </m.div>
+              </AnimatePresence>
+            </div>
+            <div className="flex items-baseline justify-between gap-3 text-xs">
+              <span className="font-medium truncate" style={{ color: "var(--ink)" }}>
+                {activeProject?.title}
+              </span>
+              <span className="font-tabular shrink-0" style={{ color: "var(--ink-muted)" }}>
+                {activeProject?.timeline}
               </span>
             </div>
-          </article>
-        ))}
+          </div>
+        </div>
       </div>
     </div>
   )
@@ -846,7 +973,7 @@ export function ProjectShowcase() {
       : PROJECTS.filter((p) => p.categories.includes(filter))
 
   return (
-    <section id="work" aria-label="Selected projects" className="pt-14 sm:pt-20 pb-24 md:pb-32">
+    <section id="work" aria-label="Selected projects" className="pt-12 sm:pt-16 pb-24 md:pb-32">
       <div className="space-y-12 md:space-y-16">
         {/* Work Controls Bar: Category Filters + Gallery / Index Mode Switch */}
         <div className="site-frame">
@@ -962,7 +1089,7 @@ export function ProjectShowcase() {
               transition={{ duration: 0.22, ease: EASE_OUT }}
               className="space-y-20 md:space-y-28"
             >
-              {/* Act I: Asymmetric 7 / 5 Flagship Pair */}
+              {/* Act I: Asymmetric 7 / 5 Flagship Pair (Immediately painted) */}
               <div className="site-frame">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-stretch">
                   <div className="lg:col-span-7">
@@ -974,25 +1101,44 @@ export function ProjectShowcase() {
                 </div>
               </div>
 
-              {/* Act II: Full-Bleed Cinematic Darkroom Band for Talos Care */}
-              <TalosDarkroomBand project={talos} />
+              {/* Act II: Harmonized Full-Bleed Spotlight Band for Talos Care */}
+              <m.div
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={VIEWPORT_ONCE}
+                transition={{ duration: 0.45, ease: EASE_OUT }}
+              >
+                <TalosSpotlightBand project={talos} />
+              </m.div>
 
-              {/* Act III & IV: Light-vs-Dark Spread + Interactive Research Studio Row */}
+              {/* Act III & IV: Asymmetric Dual-Phone Spread + Interactive Research Studio Row */}
               <div className="site-frame space-y-20 md:space-y-28">
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-start">
+                <m.div
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={VIEWPORT_ONCE}
+                  transition={{ duration: 0.45, ease: EASE_OUT }}
+                  className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-start"
+                >
                   <div className="lg:col-span-5">
                     <StandardProjectTile project={mytown} aspect="aspect-[4/3.3]" />
                   </div>
                   <div className="lg:col-span-7">
                     <StandardProjectTile project={cityloop} aspect="aspect-[16/10.5]" />
                   </div>
-                </div>
+                </m.div>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-7 items-start">
+                <m.div
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={VIEWPORT_ONCE}
+                  transition={{ duration: 0.45, ease: EASE_OUT }}
+                  className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-7 items-start"
+                >
                   <StandardProjectTile project={playpal} aspect="aspect-[4/3]" />
                   <StandardProjectTile project={noise} aspect="aspect-[4/3]" />
                   <StandardProjectTile project={eeg} aspect="aspect-[4/3]" />
-                </div>
+                </m.div>
               </div>
             </m.div>
           ) : (

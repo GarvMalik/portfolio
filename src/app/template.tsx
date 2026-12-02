@@ -7,9 +7,9 @@ import { EASE_OUT } from "@/lib/motion"
 export default function Template({ children }: { children: ReactNode }) {
   return (
     <m.div
-      initial={{ opacity: 0.92, y: 6 }}
+      initial={{ opacity: 0.96, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.24, ease: EASE_OUT }}
+      transition={{ duration: 0.28, ease: EASE_OUT }}
     >
       {children}
     </m.div>

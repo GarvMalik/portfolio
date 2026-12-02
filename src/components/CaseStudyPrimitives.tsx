@@ -29,7 +29,9 @@ export function CaseStudyHeader({
         </div>
 
         <h1 className="font-display text-[2.45rem] sm:text-5xl md:text-[3.85rem] font-normal leading-[1.03] tracking-[-0.028em] max-w-4xl">
-          {title}
+          <span className="mask-reveal-wrap">
+            <span className="mask-reveal-line">{title}</span>
+          </span>
         </h1>
 
         <p
