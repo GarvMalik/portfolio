@@ -17,6 +17,7 @@ import {
   getHelsinkiNowHour,
   type SkyPhaseId,
 } from "@/lib/solar"
+import { setSkyState } from "@/lib/skyStore"
 
 const SSR_FALLBACK_DATE = "2026-12-02"
 const SVG_W = 320
@@ -98,7 +99,8 @@ export function TampereHorizon() {
 
   useEffect(() => {
     document.documentElement.style.setProperty("--sky-glow", PHASE_GLOW[phaseId])
-  }, [phaseId])
+    setSkyState({ phaseId, elevation, hour: activeHour })
+  }, [phaseId, elevation, activeHour])
 
   const applyHour = useCallback(
     (nextHour: number, origin?: { x: number; y: number }) => {
@@ -133,10 +135,10 @@ export function TampereHorizon() {
 
   return (
     <div
-      className="select-none rounded-2xl border p-3.5 sm:p-4 max-w-[368px] w-full space-y-2.5 transition-colors"
+      className="select-none rounded-2xl border p-3.5 sm:p-4 max-w-[368px] w-full space-y-2.5 transition-colors backdrop-blur-xl shadow-sm"
       style={{
-        backgroundColor: "var(--surface)",
-        borderColor: "var(--border)",
+        backgroundColor: "var(--nav-bg)",
+        borderColor: "var(--border-strong)",
       }}
     >
       <div className="flex items-center justify-between gap-2 text-xs">

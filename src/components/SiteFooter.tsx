@@ -9,21 +9,21 @@ export function SiteFooter() {
       style={{ borderColor: "var(--border)" }}
       aria-label="Contact"
     >
-      <div className="site-frame py-20 md:py-28 space-y-16">
-        <div className="max-w-3xl space-y-6">
-          <h2 className="font-display text-3xl sm:text-5xl leading-[1.08] tracking-[-0.025em]">
-            Open to UX/UI and product design internships in{" "}
-            <span className="italic">Finland and across Europe.</span>
+      <div className="site-frame py-20 md:py-32 space-y-16">
+        <div className="max-w-4xl space-y-6">
+          <h2 className="font-display text-4xl sm:text-6xl lg:text-[4.4rem] leading-[0.98] tracking-[-0.03em]">
+            Let&apos;s build something{" "}
+            <span className="italic">worth using.</span>
           </h2>
           <p
-            className="text-base sm:text-[17px] leading-relaxed max-w-xl"
+            className="text-base sm:text-lg leading-relaxed max-w-2xl"
             style={{ color: "var(--ink-secondary)" }}
           >
-            Reach out if you are hiring for a design or product team, want a
-            walkthrough of any prototype here, or just want to talk about
-            interface craft.
+            Open to UX/UI and product design internships in Finland and across
+            Europe. Reach out if you are hiring, want a walkthrough of any
+            prototype here, or want to talk shop about interface craft.
           </p>
-          <div className="pt-2">
+          <div className="pt-3">
             <CopyEmail />
           </div>
         </div>
@@ -36,7 +36,7 @@ export function SiteFooter() {
             <a
               href="/garv-malik-cv.pdf"
               download
-              className="text-link"
+              className="text-link font-medium"
               style={{ color: "var(--ink)" }}
             >
               Download CV (PDF)
@@ -54,7 +54,9 @@ export function SiteFooter() {
             ))}
           </div>
 
-          <span>Garv Malik · Tampere, Finland</span>
+          <span className="font-tabular text-xs">
+            Garv Malik · Tampere 61.5° N
+          </span>
         </div>
       </div>
     </footer>

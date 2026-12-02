@@ -113,6 +113,14 @@ test.describe("Homepage UX, TampereHorizon, and ProjectShowcase", () => {
     await page.getByRole("button", { name: "Red vision" }).click()
     await expect(page).toHaveURL(/\/$/)
     await expect(page.locator('img[alt*="red night-vision mode"]')).toBeVisible()
+
+    // Switch to Index ledger view and verify 8 scannable rows
+    await page.getByRole("button", { name: "index", exact: true }).click()
+    await expect(page.locator("#work article a")).toHaveCount(8)
+    await page.getByRole("button", { name: "gallery", exact: true }).click()
+
+    // Verify interactive Nordic Light Canvas renders in hero
+    await expect(page.locator('section[aria-label="Introduction"] canvas')).toHaveCount(1)
   })
 })
 

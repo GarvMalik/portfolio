@@ -9,6 +9,29 @@ import { toggleTheme, useTheme } from "@/lib/theme"
 const FOCUSABLE_SELECTOR =
   'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
 
+function HorizonMark() {
+  return (
+    <svg
+      width="20"
+      height="20"
+      viewBox="0 0 20 20"
+      fill="none"
+      aria-hidden="true"
+      className="shrink-0"
+    >
+      <circle cx="10" cy="10" r="9" stroke="currentColor" strokeWidth="1.25" strokeOpacity="0.28" />
+      <path d="M3.5 11.5h13" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" />
+      <path
+        d="M6.2 11.5a3.8 3.8 0 0 1 7.6 0"
+        stroke="currentColor"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+      />
+      <circle cx="10" cy="7.7" r="1.3" fill="currentColor" />
+    </svg>
+  )
+}
+
 export function SiteHeader() {
   const pathname = usePathname()
   const theme = useTheme()
@@ -86,42 +109,52 @@ export function SiteHeader() {
         Skip to content
       </a>
 
-      <header
-        className="sticky top-0 z-50 backdrop-blur-md transition-colors duration-200"
-        style={{ backgroundColor: "var(--nav-bg)" }}
-      >
-        <div className="site-frame h-16 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-2 min-w-0 text-[15px]">
-            <TransitionLink
-              href="/"
-              className="font-medium tracking-[-0.015em] hover:opacity-70 transition-opacity truncate"
-              style={{ color: "var(--ink)" }}
-            >
-              Garv Malik
-            </TransitionLink>
+      <header className="sticky top-0 z-50 pt-3 pb-2 pointer-events-none">
+        {currentProject && (
+          <div className="reading-progress fixed top-0 left-0 right-0 z-[55]" aria-hidden="true" />
+        )}
 
-            {currentProject && (
-              <span className="hidden sm:inline truncate" style={{ color: "var(--ink-muted)" }}>
-                / {currentProject.title}
-              </span>
-            )}
-          </div>
+        <div className="site-frame flex items-center justify-between gap-3">
+          {/* Left Floating Brand & Primary Nav Capsule */}
+          <div
+            className="pointer-events-auto inline-flex items-center gap-5 sm:gap-7 h-11 px-4 rounded-full border backdrop-blur-xl shadow-sm transition-colors"
+            style={{
+              backgroundColor: "var(--nav-bg)",
+              borderColor: "var(--border-strong)",
+            }}
+          >
+            <div className="flex items-center gap-2 min-w-0 text-[14.5px]">
+              <TransitionLink
+                href="/"
+                className="inline-flex items-center gap-2 font-medium tracking-[-0.015em] hover:opacity-75 transition-opacity truncate"
+                style={{ color: "var(--ink)" }}
+              >
+                <HorizonMark />
+                <span>Garv Malik</span>
+              </TransitionLink>
 
-          <div className="flex items-center gap-2 sm:gap-7">
+              {currentProject && (
+                <span className="hidden sm:inline truncate text-sm" style={{ color: "var(--ink-muted)" }}>
+                  / {currentProject.title}
+                </span>
+              )}
+            </div>
+
             <nav
               aria-label="Primary navigation"
-              className="hidden md:flex items-center gap-7 text-[14.5px]"
+              className="hidden md:flex items-center gap-6 text-[14px] pl-3 border-l"
+              style={{ borderColor: "var(--border)" }}
             >
               <TransitionLink
                 href={isHome ? "#work" : "/#work"}
-                className="hover:opacity-70 transition-opacity py-1"
+                className="hover:text-[var(--ink)] transition-colors py-1"
                 style={{ color: "var(--ink-secondary)" }}
               >
                 Work
               </TransitionLink>
               <TransitionLink
                 href={isHome ? "#about" : "/#about"}
-                className="hover:opacity-70 transition-opacity py-1"
+                className="hover:text-[var(--ink)] transition-colors py-1"
                 style={{ color: "var(--ink-secondary)" }}
               >
                 About
@@ -130,19 +163,27 @@ export function SiteHeader() {
                 href="/garv-malik-cv.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:opacity-70 transition-opacity py-1"
+                className="hover:text-[var(--ink)] transition-colors py-1"
                 style={{ color: "var(--ink-secondary)" }}
               >
                 CV ↗
               </a>
-              <TransitionLink
-                href={isHome ? "#contact" : "/#contact"}
-                className="font-medium hover:opacity-75 transition-opacity py-1"
-                style={{ color: "var(--ink)" }}
-              >
-                Get in touch
-              </TransitionLink>
             </nav>
+          </div>
+
+          {/* Right Action & Theme Control Cluster */}
+          <div className="pointer-events-auto flex items-center gap-2">
+            <TransitionLink
+              href={isHome ? "#contact" : "/#contact"}
+              className="hidden sm:inline-flex items-center gap-1.5 h-11 px-4 rounded-full text-[13.5px] font-medium transition-transform hover:scale-[1.02] active:scale-[0.98] shadow-sm"
+              style={{
+                backgroundColor: "var(--ink)",
+                color: "var(--bg)",
+              }}
+            >
+              <span>Get in touch</span>
+              <span aria-hidden="true">↗</span>
+            </TransitionLink>
 
             <button
               type="button"
@@ -153,8 +194,12 @@ export function SiteHeader() {
                 toggleTheme({ x, y })
               }}
               aria-label={`Switch to ${theme === "light" ? "night" : "daylight"} mode`}
-              className="w-9 h-9 rounded-full flex items-center justify-center transition-colors cursor-pointer hover:bg-black/5 dark:hover:bg-white/10 active:scale-95"
-              style={{ color: "var(--ink-secondary)" }}
+              className="w-11 h-11 rounded-full border backdrop-blur-xl flex items-center justify-center transition-all cursor-pointer hover:border-[var(--ink)] active:scale-95 shadow-sm"
+              style={{
+                backgroundColor: "var(--nav-bg)",
+                borderColor: "var(--border-strong)",
+                color: "var(--ink)",
+              }}
             >
               {theme === "dark" ? (
                 <svg
@@ -195,8 +240,12 @@ export function SiteHeader() {
               aria-expanded={menuOpen}
               aria-controls="mobile-nav-drawer"
               aria-label="Open menu"
-              className="md:hidden w-10 h-10 flex items-center justify-center cursor-pointer"
-              style={{ color: "var(--ink)" }}
+              className="md:hidden w-11 h-11 rounded-full border backdrop-blur-xl flex items-center justify-center cursor-pointer shadow-sm"
+              style={{
+                backgroundColor: "var(--nav-bg)",
+                borderColor: "var(--border-strong)",
+                color: "var(--ink)",
+              }}
             >
               <svg
                 width="18"
@@ -213,9 +262,6 @@ export function SiteHeader() {
             </button>
           </div>
         </div>
-        {currentProject && (
-          <div className="reading-progress" aria-hidden="true" />
-        )}
       </header>
 
       {/* Mobile Navigation Drawer */}
@@ -237,10 +283,11 @@ export function SiteHeader() {
         <div className="space-y-6">
           <div className="h-16 flex items-center justify-between">
             <span
-              className="text-[15px] font-medium tracking-[-0.015em]"
+              className="inline-flex items-center gap-2 text-[15px] font-medium tracking-[-0.015em]"
               style={{ color: "var(--ink)" }}
             >
-              Garv Malik
+              <HorizonMark />
+              <span>Garv Malik</span>
             </span>
             <button
               type="button"

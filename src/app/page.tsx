@@ -1,44 +1,16 @@
 import Image from "next/image"
+import { HeroSection } from "@/components/HeroSection"
 import { ProjectShowcase } from "@/components/ProjectShowcase"
-import { TampereHorizon } from "@/components/TampereHorizon"
 import { Reveal } from "@/components/Reveal"
 import { EXPERIENCE } from "@/data/projects"
 
 export default function HomePage() {
   return (
     <div className="relative">
-      {/* Subtle atmospheric sky glow driven by TampereHorizon solar phase */}
-      <div className="hero-sky-glow" aria-hidden="true" />
+      {/* ── MONUMENTAL INTERACTIVE NORDIC LIGHT & AURORA HERO ── */}
+      <HeroSection />
 
-      {/* ── EXPRESSIVE EDITORIAL OPENING (Projects start right below on the first screen) ── */}
-      <section aria-label="Introduction" className="relative pt-8 pb-10 md:pt-12 md:pb-14">
-        <div className="site-frame">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end">
-            <div className="lg:col-span-8 space-y-5">
-              <h1 className="font-display text-[2.65rem] sm:text-6xl lg:text-[4.55rem] font-normal leading-[0.98] tracking-[-0.03em]">
-                Product designer who{" "}
-                <span className="italic">researches first</span> and builds what
-                ships.
-              </h1>
-              <p
-                className="text-base sm:text-[17.5px] leading-[1.6] max-w-2xl"
-                style={{ color: "var(--ink-secondary)" }}
-              >
-                I&apos;m Garv Malik, pursuing an M.Sc. in Human-Technology
-                Interaction at Tampere University after a degree in Computer
-                Science. I design calm interfaces, token-bound design systems,
-                and working front-end software.
-              </p>
-            </div>
-
-            <div className="lg:col-span-4 lg:flex lg:justify-end">
-              <TampereHorizon />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── WORK SHOWCASE ── */}
+      {/* ── RHYTHMIC GALLERY + SCANNABLE INDEX WORK SHOWCASE ── */}
       <ProjectShowcase />
 
       {/* ── ABOUT & EXPERIENCE (Sticky editorial portrait + chronological ledger) ── */}
