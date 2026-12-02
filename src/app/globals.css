@@ -1,414 +1,324 @@
 @import "tailwindcss";
 
+/* ==========================================================================
+   GARV MALIK — EDITORIAL DESIGN SYSTEM
+   Tokens, Typography, Layout Rhythm, Motion & Accessibility (WCAG 2.2 AA)
+   ========================================================================== */
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Surfaces */
+  --bg: #F6F4EF;
+  --bg-subtle: #EEEAE0;
+  --surface: #FCFBF8;
+  --surface-2: #E6E1D5;
+  --nav-bg: rgba(246, 244, 239, 0.88);
+
+  /* Ink (verified WCAG 2.2 AA/AAA on --bg & --surface) */
+  --ink: #161614;            /* 16.4:1 AAA */
+  --ink-secondary: #43413B;  /*  8.9:1 AAA */
+  --ink-muted: #625E56;      /*  5.4:1 AA  */
+
+  /* Brand accent — Terracotta Vermilion */
+  --accent: #B43C1B;         /*  5.6:1 AA  */
+  --accent-soft: rgba(180, 60, 27, 0.09);
+
+  /* Hairlines & elevation */
+  --border: rgba(22, 22, 20, 0.11);
+  --border-strong: rgba(22, 22, 20, 0.25);
+  --shadow-soft: 0 18px 44px -20px rgba(22, 22, 20, 0.14);
+  --shadow-device: 0 22px 50px -18px rgba(22, 22, 20, 0.20), 0 0 0 1px rgba(22, 22, 20, 0.08);
+
+  /* Project-scoped stage & accent defaults */
+  --project-accent: var(--accent);
+  --project-stage: var(--bg-subtle);
+
+  /* Per-project light mode tokens */
+  --talos-accent: #25542E;
+  --talos-stage: #E4ECE3;
+  --cityloop-accent: #A93F1B;
+  --cityloop-stage: #EFE5DE;
+  --mytown-accent: #225382;
+  --mytown-stage: #E3EAF1;
+  --playpal-accent: #1B4FB9;
+  --playpal-stage: #E3E9F5;
+  --noise-accent: #8A5C0E;
+  --noise-stage: #EFE8DA;
+  --eeg-accent: #5432AC;
+  --eeg-stage: #EAE4F4;
+
+  /* Motion curves */
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-standard: cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #111110;
+  --bg-subtle: #171715;
+  --surface: #1B1B19;
+  --surface-2: #242320;
+  --nav-bg: rgba(17, 17, 16, 0.88);
+
+  --ink: #F0EDE6;            /* 15.9:1 AAA */
+  --ink-secondary: #BAB5A9;  /*  9.3:1 AAA */
+  --ink-muted: #948F84;      /*  5.7:1 AA  */
+
+  --accent: #EB704B;         /*  6.4:1 AA  */
+  --accent-soft: rgba(235, 112, 75, 0.13);
+
+  --border: rgba(240, 237, 230, 0.11);
+  --border-strong: rgba(240, 237, 230, 0.26);
+  --shadow-soft: 0 22px 48px -20px rgba(0, 0, 0, 0.55);
+  --shadow-device: 0 26px 56px -18px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(240, 237, 230, 0.10);
+
+  --talos-accent: #74B95C;
+  --talos-stage: #161F17;
+  --cityloop-accent: #E6764C;
+  --cityloop-stage: #201714;
+  --mytown-accent: #6EB1F2;
+  --mytown-stage: #151C24;
+  --playpal-accent: #6BA2FF;
+  --playpal-stage: #141925;
+  --noise-accent: #E7B95D;
+  --noise-stage: #1F1B13;
+  --eeg-accent: #AE8EFF;
+  --eeg-stage: #1A1525;
+}
+
+[data-project="talos"] {
+  --project-accent: var(--talos-accent);
+  --project-stage: var(--talos-stage);
+}
+[data-project="cityloop"] {
+  --project-accent: var(--cityloop-accent);
+  --project-stage: var(--cityloop-stage);
+}
+[data-project="mytown"] {
+  --project-accent: var(--mytown-accent);
+  --project-stage: var(--mytown-stage);
+}
+[data-project="playpal"] {
+  --project-accent: var(--playpal-accent);
+  --project-stage: var(--playpal-stage);
+}
+[data-project="noise-experiment"] {
+  --project-accent: var(--noise-accent);
+  --project-stage: var(--noise-stage);
+}
+[data-project="eeg-adhd"] {
+  --project-accent: var(--eeg-accent);
+  --project-stage: var(--eeg-stage);
+}
+
 /* === BASE ================================================================= */
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 body {
-  background-color: #0a0a0a;
-  color: #e6e2d3;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  /* Hint to browser: handle vertical scroll natively, no delay */
-  touch-action: pan-y;
-  /* Prevent iOS momentum scroll from causing layout jank */
-  overscroll-behavior-y: none;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.6;
+  transition: background-color 0.25s var(--ease-standard), color 0.25s var(--ease-standard);
+  overflow-x: clip;
 }
 
-/* === TYPOGRAPHY ============================================================ */
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-bebas), sans-serif;
-  font-weight: 400;
-  line-height: 1;
+/* === TYPOGRAPHY HELPERS =================================================== */
+.font-sans-editorial {
+  font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
-body, p, li, dt, dd, blockquote, label, input, textarea, button, a {
-  font-family: var(--font-jetbrains), 'Courier New', monospace;
+.font-serif-editorial {
+  font-family: var(--font-serif), Georgia, serif;
 }
 
-/* === FOCUS (WCAG 2.4.7 / 2.4.11) ========================================= */
+.font-mono-meta {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, sans-serif;
+  letter-spacing: -0.026em;
+  color: var(--ink);
+}
+
+.editorial-container {
+  width: 100%;
+  max-width: 78rem; /* 1248px */
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+
+.prose-measure {
+  max-width: 63ch;
+}
+
+/* === SELECTION & FOCUS (WCAG 2.4.7 / 2.4.11) ============================== */
+::selection {
+  background-color: var(--accent);
+  color: #ffffff;
+}
+
 :focus-visible {
-  outline: 2px solid #ff4d00;
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
   border-radius: 3px;
 }
+
 :focus:not(:focus-visible) {
   outline: none;
 }
 
-/* === HIGH CONTRAST (WCAG 1.4.11 / prefers-contrast) =======================
-   Scope, stated honestly: structural borders and muted text colors are
-   set via inline styles from the JS token map (T.dark/T.light in
-   _shared.tsx), so a CSS media query cannot safely strengthen them
-   without either an !important selector broad enough to also override
-   intentional brand-colored borders (a hack), or migrating every token
-   consumer to CSS custom properties (a real refactor, not done here).
-   What IS safely and fully covered below: a stronger universal focus
-   ring (the highest-value a11y win under this preference) and
-   underlines on inline links so color is never the only differentiator
-   (WCAG 1.4.1, Use of Color). */
+/* === INTERACTIVE LINKS & SURFACES ========================================= */
+.editorial-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--ink);
+  transition: color 0.2s var(--ease-out-expo);
+}
+
+.editorial-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.28s var(--ease-out-expo);
+}
+
+.editorial-link:hover {
+  color: var(--accent);
+}
+
+.editorial-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+.arrow-shift {
+  display: inline-block;
+  transition: transform 0.26s var(--ease-out-expo);
+}
+
+.group:hover .arrow-shift,
+a:hover .arrow-shift,
+button:hover .arrow-shift {
+  transform: translate(2px, -2px);
+}
+
+.group:hover .arrow-shift-right,
+a:hover .arrow-shift-right {
+  transform: translateX(3px);
+}
+
+.arrow-shift-right {
+  display: inline-block;
+  transition: transform 0.26s var(--ease-out-expo);
+}
+
+.preview-zoom {
+  transition: transform 0.55s var(--ease-out-expo);
+  will-change: transform;
+}
+
+.group:hover .preview-zoom {
+  transform: scale(1.024);
+}
+
+/* === REVEAL MOTION ======================================================== */
+.reveal-item {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 0.55s var(--ease-out-expo),
+    transform 0.55s var(--ease-out-expo);
+}
+
+.reveal-item[data-reveal="pending"] {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+}
+
+/* === LIGHTBOX ============================================================= */
+@keyframes lightboxIn {
+  from {
+    opacity: 0;
+    transform: scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.lightbox-enter {
+  animation: lightboxIn 0.22s var(--ease-out-expo);
+}
+
+/* === VIEW TRANSITIONS (Progressive Enhancement) =========================== */
+@supports (view-transition-name: none) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 190ms;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+/* === HIGH CONTRAST & FORCED COLORS ======================================== */
 @media (prefers-contrast: more) {
+  :root,
+  [data-theme="light"] {
+    --ink-secondary: #1E1D1A;
+    --ink-muted: #3A3833;
+    --border: rgba(22, 22, 20, 0.28);
+    --border-strong: rgba(22, 22, 20, 0.5);
+  }
+  [data-theme="dark"] {
+    --ink-secondary: #E4E0D6;
+    --ink-muted: #C5C0B4;
+    --border: rgba(240, 237, 230, 0.3);
+    --border-strong: rgba(240, 237, 230, 0.55);
+  }
   :focus-visible {
     outline-width: 3px;
     outline-offset: 4px;
   }
-  main a:not(nav a):not(.footer-link):not(.hover-accent) {
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-}
-
-/* === FORCED COLORS (Windows High Contrast Mode) ===========================
-   Decorative-only layers (living gradients, cursor-light, aurora blobs)
-   carry no content and must not obscure text or controls when the OS
-   overrides all page colors. */
-@media (forced-colors: active) {
-  .fluid-layer,
-  .footer-cursor-light,
-  .footer-plus {
-    display: none;
-  }
-}
-
-/* === SELECTION ============================================================= */
-::selection {
-  background-color: #ff4d00;
-  color: #000000;
 }
 
 /* === REDUCED MOTION (WCAG 2.3.3) ========================================== */
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-  /* Hide decorative autoplay videos — the gradient fallback shows instead */
-  video[autoplay] { display: none !important; }
-}
-
-/* === SCROLLBAR (cosmetic only) ============================================= */
-::-webkit-scrollbar { width: 4px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: rgba(255, 77, 0, 0.4); border-radius: 2px; }
-::-webkit-scrollbar-thumb:hover { background: #ff4d00; }
-
-/* === PERFORMANCE: GPU layer hints ========================================= */
-/* Nav is fixed + has backdrop-filter — needs its own compositing layer */
-nav {
-  transform: translateZ(0);
-}
-
-/* === SAFARI SCROLL PERFORMANCE ============================================ */
-html {
-  -webkit-overflow-scrolling: touch;
-}
-
-/* content-visibility: auto skips paint for off-screen sections.
-   Do NOT apply to sections with GSAP ScrollTrigger pinning — causes blank flash. */
-.about-section,
-.now-section,
-.footer-section {
-  content-visibility: auto;
-  contain-intrinsic-size: 0 800px;
-}
-
-/* GPU rasterisation for SVG illustrations */
-.project-svg-illustration {
-  transform: translateZ(0);
-  backface-visibility: hidden;
-}
-
-/* === LIGHTBOX ============================================================= */
-@keyframes lightboxPop {
-  from { opacity: 0; transform: scale(0.96); }
-  to   { opacity: 1; transform: scale(1);    }
-}
-.lightbox-pop {
-  animation: lightboxPop 0.22s ease-out;
-}
-
-/* === CINEMATIC DESIGN TOKENS ===============================================
-   Brand palette for the loading cinematic + living background.
-   Change these and the whole sequence re-themes automatically. */
-:root {
-  --cine-bg:        #050505;                 /* site dark background   */
-  --cine-bg-light:  #f5f2ec;                 /* site light background  */
-  --cine-primary:   #ff4d00;                 /* brand orange           */
-  --cine-secondary: #6a3cff;                 /* violet-blue secondary  */
-  --cine-blue:      #2978ff;                 /* electric blue accent   */
-  --cine-accent:    #ffb347;                 /* warm amber accent      */
-}
-
-/* === FLUID BACKGROUND ======================================================
-   The homepage's permanently-living background. Four layers, all
-   compositor-only (transform / opacity). Radial gradients are inherently
-   soft — no CSS blur, no SVG filters (Safari constraint).
-   Layer durations are mutually prime-ish (36s / 47s / 13s) so the
-   combined pattern never visibly repeats. */
-.fluid-layer {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  will-change: transform;
-}
-
-/* Layer 1 — large radial field, slowest drift */
-.fluid-1 {
-  background:
-    radial-gradient(120vmax 120vmax at 8% 110%,
-      color-mix(in srgb, var(--cine-primary) 34%, transparent) 0%,
-      color-mix(in srgb, var(--cine-primary) 12%, transparent) 34%,
-      transparent 62%);
-  animation: fluid-drift-1 36s ease-in-out infinite alternate;
-}
-
-/* Layer 2 — soft mesh (several gradients in one paint), opposite drift */
-.fluid-2 {
-  background:
-    radial-gradient(70vmax 55vmax at 96% -8%,
-      color-mix(in srgb, var(--cine-secondary) 17%, transparent) 0%,
-      transparent 60%),
-    radial-gradient(48vmax 40vmax at 70% 74%,
-      color-mix(in srgb, var(--cine-blue) 8%, transparent) 0%,
-      transparent 58%),
-    radial-gradient(42vmax 36vmax at 36% 30%,
-      color-mix(in srgb, var(--cine-accent) 9%, transparent) 0%,
-      transparent 55%);
-  animation: fluid-drift-2 47s ease-in-out infinite alternate;
-}
-
-/* Layer 3 — lighting bloom, opacity breathes */
-.fluid-3 {
-  background:
-    radial-gradient(52vmax 44vmax at 42% 58%,
-      color-mix(in srgb, var(--cine-accent) 12%, transparent) 0%,
-      transparent 55%);
-  animation: fluid-bloom 13s ease-in-out infinite alternate;
-  will-change: opacity;
-}
-
-/* Layer 4 — static noise tile, kills gradient banding */
-.fluid-noise {
-  background-image: url('/noise.png');
-  background-repeat: repeat;
-  background-size: 64px 64px;
-  opacity: 0.5;
-  will-change: auto;
-}
-
-@keyframes fluid-drift-1 {
-  0%   { transform: translate3d(0, 0, 0)         scale(1);    }
-  50%  { transform: translate3d(6vw, -5vh, 0)    scale(1.12); }
-  100% { transform: translate3d(-4vw, 3vh, 0)    scale(0.97); }
-}
-@keyframes fluid-drift-2 {
-  0%   { transform: translate3d(0, 0, 0)         scale(1)    rotate(0.001deg); }
-  50%  { transform: translate3d(-5vw, 6vh, 0)    scale(1.15) rotate(0.001deg); }
-  100% { transform: translate3d(4vw, -4vh, 0)    scale(0.95) rotate(0.001deg); }
-}
-@keyframes fluid-bloom {
-  0%   { opacity: 0.35; }
-  50%  { opacity: 1;    }
-  100% { opacity: 0.5;  }
-}
-
-/* Light theme — quieter pastel wash so dark type stays dominant */
-.fluid-light .fluid-1 {
-  background:
-    radial-gradient(120vmax 120vmax at 8% 110%,
-      color-mix(in srgb, var(--cine-primary) 18%, transparent) 0%,
-      color-mix(in srgb, var(--cine-primary) 7%, transparent) 36%,
-      transparent 62%);
-}
-.fluid-light .fluid-2 {
-  background:
-    radial-gradient(70vmax 55vmax at 96% -8%,
-      color-mix(in srgb, var(--cine-secondary) 11%, transparent) 0%,
-      transparent 60%),
-    radial-gradient(48vmax 40vmax at 70% 74%,
-      color-mix(in srgb, var(--cine-blue) 5%, transparent) 0%,
-      transparent 58%),
-    radial-gradient(42vmax 36vmax at 36% 30%,
-      color-mix(in srgb, var(--cine-accent) 7%, transparent) 0%,
-      transparent 55%);
-}
-.fluid-light .fluid-3 {
-  background:
-    radial-gradient(52vmax 44vmax at 42% 58%,
-      color-mix(in srgb, var(--cine-accent) 8%, transparent) 0%,
-      transparent 55%);
-}
-.fluid-light .fluid-noise { opacity: 0.35; }
-
-/* === FOOTER MOTION SURFACE =================================================
-   The loader's energy, settled into a calm interactive environment.
-   All layers are transform/opacity only; the cursor light is driven by
-   GSAP quickTo so it lags the pointer with soft inertia. */
-
-/* Slow variant of the fluid layers (40–60s loops per spec) */
-.fluid-slow .fluid-1 { animation-duration: 52s; }
-.fluid-slow .fluid-2 { animation-duration: 61s; }
-.fluid-slow .fluid-3 { animation-duration: 19s; }
-
-/* Cursor-carried light — bloom that follows the pointer */
-.footer-cursor-light {
-  position: absolute;
-  top: 0; left: 0;
-  width: 64vmax; height: 64vmax;
-  margin-left: -32vmax; margin-top: -32vmax;
-  border-radius: 50%;
-  pointer-events: none;
-  background: radial-gradient(circle,
-    color-mix(in srgb, var(--cine-primary) 9%, transparent) 0%,
-    color-mix(in srgb, var(--cine-accent) 4%, transparent) 32%,
-    transparent 62%);
-  opacity: 0;
-  will-change: transform, opacity;
-  z-index: 1;
-}
-
-/* Giant + watermark breathes almost imperceptibly */
-@keyframes plus-breathe {
-  0%, 100% { transform: translateY(-50%) scale(1)    rotate(0deg); }
-  50%      { transform: translateY(-50%) scale(1.05) rotate(2.5deg); }
-}
-.footer-plus {
-  animation: plus-breathe 28s ease-in-out infinite;
-  will-change: transform;
-}
-
-/* ── Footer link: 4-layer hover system ──
-   L1 color transition · L2 glow behind text · L3 underline that grows
-   from the cursor's entry point · L4 neighbor reaction (JS-driven) */
-.footer-link {
-  position: relative;
-  transition: color 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform;
-}
-.footer-link .fl-glow {
-  position: absolute;
-  inset: -60% -30%;
-  z-index: -1;                     /* behind the text, not outside it */
-  background: radial-gradient(ellipse at center,
-    color-mix(in srgb, var(--cine-primary) 22%, transparent) 0%,
-    transparent 68%);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.footer-link:hover .fl-glow { opacity: 1; }
-.footer-link .fl-underline {
-  position: absolute;
-  left: 0.25rem; right: 0.25rem; bottom: 0;
-  height: 1.5px;
-  background: var(--cine-primary);
-  transform: scaleX(0);            /* origin set from cursor position in JS */
-  pointer-events: none;
-}
-
-/* ── Luminous email — travelling light across the glyphs ── */
-.lum-email { position: relative; display: block; }
-.lum-glow {
-  position: absolute;
-  inset: -70% -10%;
-  background: radial-gradient(ellipse at center,
-    color-mix(in srgb, var(--cine-primary) 24%, transparent) 0%,
-    color-mix(in srgb, var(--cine-accent) 9%, transparent) 42%,
-    transparent 72%);
-  opacity: 0;
-  pointer-events: none;
-  will-change: opacity, transform;
-}
-.lum-email .lum-text {
-  background-image: linear-gradient(100deg,
-    var(--lum-base) 0%, var(--lum-base) 38%,
-    var(--lum-bright) 50%,
-    var(--lum-base) 62%, var(--lum-base) 100%);
-  background-size: 240% 100%;
-  background-position: 120% 0;
-  -webkit-background-clip: text;
-  background-clip: text;
-}
-.lum-email.lit .lum-text,
-.lum-email.lit .lum-text span {
-  color: transparent !important;
-  -webkit-text-fill-color: transparent;
-}
-.lum-email.lit .lum-text {
-  animation: lum-sweep 2.3s cubic-bezier(0.45, 0.05, 0.35, 0.95) infinite;
-}
-@keyframes lum-sweep {
-  0%   { background-position: 120% 0; }
-  100% { background-position: -120% 0; }
-}
-.lum-copied {
-  position: absolute;
-  left: 0; top: -2.2em;
-  opacity: 0;
-  pointer-events: none;
-  will-change: transform, opacity;
-}
-
-/* === PAGE TRANSITION ======================================================= */
-/* Stripe drift — direction per stripe via --pt-dir, pure transform */
-@keyframes pt-drift {
-  from { transform: translateX(calc(var(--pt-dir, 1) * -14px)); }
-  to   { transform: translateX(calc(var(--pt-dir, 1) *  14px)); }
-}
-
-/* === ACCESSIBLE HOVER ACCENT ==============================================
-   Links across the site set their resting color via inline style, which
-   silently defeats Tailwind hover: classes (inline style > stylesheet).
-   .hover-accent restores working hovers AND picks the right orange per
-   theme: #ff4d00 on dark, #c03000 on light (AA), via --accent-hover set
-   on each page's <main>. */
-.hover-accent {
-  transition: color 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.hover-accent:hover {
-  color: var(--accent-hover, #ff4d00) !important;
-}
-.hover-accent-border:hover {
-  border-color: var(--accent-hover, #ff4d00) !important;
-}
-.group:hover .group-hover-accent-border {
-  border-color: var(--accent-hover, #ff4d00) !important;
-}
-
-/* Filled-accent hover for outline buttons. The button's resting color is
-   an inline style, which beats Tailwind hover: classes — this rule wins
-   with !important so hover text NEVER blends into the fill. */
-.btn-fill-accent {
-  transition: color 0.3s cubic-bezier(0.22,1,0.36,1),
-              background-color 0.3s cubic-bezier(0.22,1,0.36,1),
-              border-color 0.3s cubic-bezier(0.22,1,0.36,1);
-}
-.btn-fill-accent:hover {
-  background-color: var(--accent-hover, #ff4d00) !important;
-  border-color: var(--accent-hover, #ff4d00) !important;
-  color: #050505 !important;
-}
-
-/* === BRAND-COLORED HOVER (per-project buttons) =============================
-   Separate from .hover-accent on purpose. .hover-accent is the site-wide
-   orange used by shared chrome (nav, footer, ProjectNav, HireCTA).
-   .hover-brand is for buttons that belong to a single project's palette —
-   Talos's sage green, EEG's violet — which previously used dead
-   `hover:text-[#hex]` classes that inline styles silently overrode.
-   Each project page sets --brand-hover on its <main>; falls back to the
-   site accent so the utility is safe to use anywhere. */
-.hover-brand,
-.hover-brand-border {
-  transition: color 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-              border-color 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.hover-brand:hover {
-  color: var(--brand-hover, var(--accent-hover, #ff4d00)) !important;
-}
-.hover-brand-border:hover {
-  border-color: var(--brand-hover, var(--accent-hover, #ff4d00)) !important;
+  .reveal-item[data-reveal="pending"] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }

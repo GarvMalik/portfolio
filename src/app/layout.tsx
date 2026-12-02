@@ -1,70 +1,67 @@
 import type { Metadata } from "next"
-import { Bebas_Neue, JetBrains_Mono } from "next/font/google"
+import { Instrument_Sans, Newsreader, IBM_Plex_Mono } from "next/font/google"
 import "./globals.css"
-import LoaderController from "./cinematic/LoaderController"
-import { PageTransitionProvider } from "./cinematic/PageTransition"
+import { SiteHeader } from "@/components/SiteHeader"
+import { SiteFooter } from "@/components/SiteFooter"
 
-const bebasNeue = Bebas_Neue({
-  weight: "400",
+const instrumentSans = Instrument_Sans({
   subsets: ["latin"],
-  variable: "--font-bebas",
+  variable: "--font-sans",
   display: "swap",
 })
 
-const jetbrainsMono = JetBrains_Mono({
+const newsreader = Newsreader({
   subsets: ["latin"],
-  variable: "--font-jetbrains",
+  style: ["normal", "italic"],
+  variable: "--font-serif",
+  display: "swap",
+})
+
+const ibmPlexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-mono",
   display: "swap",
 })
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://garvmalik.lol"),
   title: {
-    default: "Garv Malik — UX/UI Designer",
+    default: "Garv Malik — UX/UI & Product Designer",
     template: "%s — Garv Malik",
   },
   description:
-    "Portfolio of Garv Malik, a UX/UI Designer based in Tampere, Finland. Pursuing an MSc in Human-Technology Interaction at Tampere University. Open to UX/UI internships in Finland and Europe.",
+    "Portfolio of Garv Malik, a UX/UI and product designer in Tampere, Finland. M.Sc. Human-Technology Interaction candidate at Tampere University with a Computer Science background.",
   authors: [{ name: "Garv Malik", url: "https://garvmalik.lol" }],
+  creator: "Garv Malik",
   keywords: [
     "Garv Malik",
-    "UX designer",
-    "UI designer",
-    "portfolio",
-    "Tampere",
-    "Finland",
+    "UX Designer",
+    "UI Designer",
+    "Product Designer",
     "Human-Technology Interaction",
     "Tampere University",
-    "interaction design",
-    "Figma",
+    "Finland",
+    "Conversational UX",
+    "Design Systems",
   ],
-  creator: "Garv Malik",
   alternates: {
     canonical: "https://garvmalik.lol",
   },
   openGraph: {
-    title: "Garv Malik — UX/UI Designer",
+    title: "Garv Malik — UX/UI & Product Designer",
     description:
-      "Portfolio of Garv Malik — UX/UI Designer based in Tampere, Finland. Research-led, accessible design across apps, services, and conversational AI.",
+      "Designing calm interfaces for complicated problems — across mobile products, service systems, and conversational AI. Based in Tampere, Finland.",
     url: "https://garvmalik.lol",
     siteName: "Garv Malik",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Garv Malik — UX/UI Designer portfolio",
-      },
-    ],
     locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Garv Malik — UX/UI Designer",
+    title: "Garv Malik — UX/UI & Product Designer",
     description:
-      "Portfolio of Garv Malik — UX/UI Designer based in Tampere, Finland.",
-    images: ["/og-image.png"],
+      "UX/UI & product designer in Tampere, Finland. M.Sc. Human-Technology Interaction at Tampere University.",
     creator: "@thegarvmalik",
   },
   robots: {
@@ -79,23 +76,73 @@ export const metadata: Metadata = {
   },
 }
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+const THEME_INIT_SCRIPT = `
+(function() {
+  try {
+    var saved = localStorage.getItem('gm-theme');
+    if (saved === 'dark' || saved === 'light') {
+      document.documentElement.dataset.theme = saved;
+    } else {
+      document.documentElement.dataset.theme = 'light';
+    }
+  } catch (e) {
+    document.documentElement.dataset.theme = 'light';
+  }
+})();
+`
+
+const PERSON_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Garv Malik",
+  url: "https://garvmalik.lol",
+  jobTitle: "UX/UI & Product Designer",
+  email: "mailto:thegarvmalik@gmail.com",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Tampere",
+    addressCountry: "FI",
+  },
+  alumniOf: [
+    {
+      "@type": "CollegeOrUniversity",
+      name: "Tampere University",
+    },
+    {
+      "@type": "CollegeOrUniversity",
+      name: "BML Munjal University",
+    },
+  ],
+  sameAs: [
+    "https://linkedin.com/in/thegarvmalik",
+    "https://github.com/garvmalik",
+    "https://www.behance.net/garvmalik",
+  ],
+}
+
+export default function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
       lang="en"
-      className={`h-full ${bebasNeue.variable} ${jetbrainsMono.variable}`}
+      data-theme="light"
+      className={`${instrumentSans.variable} ${newsreader.variable} ${ibmPlexMono.variable}`}
       suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col antialiased" suppressHydrationWarning>
-        {/*
-          LoaderController is a dynamic client component — it never runs on the
-          server, so it cannot crash SSR or block hydration. The site renders
-          normally underneath it while the loader plays on top.
-        */}
-        <LoaderController />
-        <PageTransitionProvider>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(PERSON_JSON_LD) }}
+        />
+      </head>
+      <body className="min-h-screen flex flex-col antialiased">
+        <SiteHeader />
+        <main id="main-content" className="flex-1">
           {children}
-        </PageTransitionProvider>
+        </main>
+        <SiteFooter />
       </body>
     </html>
   )

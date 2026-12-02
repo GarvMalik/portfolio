@@ -1,318 +1,385 @@
-"use client"
-import { useRef } from 'react'
-import Image from 'next/image'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/dist/ScrollTrigger'
-import { useGSAP } from '@gsap/react'
+import type { Metadata } from "next"
+import Image from "next/image"
+import { getProjectBySlug } from "@/data/projects"
 import {
-  useTheme, T,
-  ThemeToggle, SiteNav, BackButton, ProjectNav, LightboxImage,
-  Stat, SectionHeading, ProcessStep, Card, Tag, SkipLink,
-} from '../_shared'
+  CaseHero,
+  EditorialCallout,
+  EditorialSection,
+  NextProjectNav,
+} from "@/components/CaseStudyPrimitives"
+import { LightboxTrigger } from "@/components/Lightbox"
+import { Reveal } from "@/components/Reveal"
 
-if (typeof window !== 'undefined') gsap.registerPlugin(ScrollTrigger)
-
-// Brand tokens — defined outside component to avoid recreation on every render
-const MYTOWN_BRAND = {
-  primary:   '#FF844B',
-  secondary: '#55A6EC',
-  tertiary:  '#28285F',
-  bg:        '#0d1318',
-  glow:      'rgba(255,132,75,0.15)',
+export const metadata: Metadata = {
+  title: "MyTown — Student Relocation Service & App",
+  description:
+    "Service and product design case study by Garv Malik. MyTown helps international students untangle their first weeks in Finland through sequenced checklists, peer knowledge, and a full Figma design system.",
+  alternates: { canonical: "https://garvmalik.lol/projects/mytown" },
+  openGraph: {
+    title: "MyTown — Garv Malik",
+    description:
+      "Co-created relocation service and mobile app for international students arriving in Finland.",
+    url: "https://garvmalik.lol/projects/mytown",
+    type: "article",
+  },
 }
 
-// Light-theme variant — same hues, darkened for contrast on the cream background
-const MYTOWN_BRAND_LIGHT = {
-  primary: '#ad5a33',
-  secondary: '#3a71a0',
-  tertiary: '#1b1b41',
-  bg: '#0d1318',
-  glow: 'rgba(255,132,75,0.15)',
-}
-
-export default function MyTownPage() {
-  const container = useRef<HTMLDivElement>(null)
-  const { theme, toggle } = useTheme()
-  const c = T[theme]
-  const tr = 'transition-colors duration-300'
-
-  const brand = theme === 'dark' ? MYTOWN_BRAND : MYTOWN_BRAND_LIGHT
-
-  useGSAP(() => {
-    const reduced = typeof window !== 'undefined'
-      && window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduced) {
-      gsap.set(['.project-hero-title span', '.project-fade-in', '.section-block'], { clearProps: 'all' })
-      return
-    }
-    gsap.fromTo('.project-hero-title span',
-      { yPercent: 110 },
-      { yPercent: 0, duration: 1.2, stagger: 0.04, ease: 'power4.out', delay: 0.1 }
-    )
-    gsap.fromTo('.project-fade-in',
-      { opacity: 0, y: 24 },
-      { opacity: 1, y: 0, duration: 0.9, stagger: 0.1, ease: 'power3.out', delay: 0.5 }
-    )
-    gsap.utils.toArray<HTMLElement>('.section-block').forEach(el => {
-      gsap.fromTo(el,
-        { opacity: 0, y: 36 },
-        { opacity: 1, y: 0, duration: 0.75, ease: 'power3.out',
-          scrollTrigger: { trigger: el, start: 'top 82%' } }
-      )
-    })
-  }, { scope: container })
+export default function MyTownCaseStudy() {
+  const project = getProjectBySlug("mytown")
 
   return (
-    <main
-      ref={container}
-      className={`min-h-screen overflow-x-hidden selection:text-black ${tr}`}
-      style={{ background: c.bg, color: c.text, '--accent-hover': c.accentText } as React.CSSProperties}
-    >
-      <SkipLink />
-      <h1 className="sr-only">MyTown Relocation — service design for international students in Finland. Case study by Garv Malik.</h1>
-      <SiteNav c={c} projectName="MyTown" />
-      <ThemeToggle theme={theme} toggle={toggle} c={c} />
+    <article data-project="mytown">
+      <CaseHero
+        project={project}
+        kicker="Service & Product Design · Co-Creation"
+        headline={
+          <>
+            Putting an international student&apos;s{" "}
+            <span className="font-serif-editorial italic font-normal">
+              first four weeks in Finland
+            </span>{" "}
+            into a sequence that actually makes sense.
+          </>
+        }
+        intro="Moving abroad rarely fails for lack of information — there are dozens of PDFs, portals, and group chats. It fails because tasks silently depend on each other. MyTown turns scattered bureaucracy into an ordered roadmap backed by local events and peer support."
+        meta={[
+          { label: "Role", value: "Product & Service Designer" },
+          { label: "Timeline", value: "Oct – Dec 2025" },
+          { label: "Methods", value: "Interviews, Co-Creation, Walkthroughs" },
+          { label: "Deliverables", value: "Service Architecture, Figma Design System" },
+        ]}
+      />
 
-      {/* ── HERO ── */}
-      <section
-        id="main-content"
-        className={`relative min-h-[70vh] flex flex-col justify-end px-6 md:px-16 pb-16 pt-28 border-b overflow-hidden ${tr}`}
-        style={{ borderColor: c.border, background: theme === 'dark' ? brand.bg : c.bg }}
-        aria-label="MyTown — project hero"
-      >
-        <div className="absolute inset-0 pointer-events-none" style={{ background: `radial-gradient(ellipse at 20% 60%, ${brand.glow} 0%, transparent 65%)` }} aria-hidden="true" />
-
-        <div className="project-fade-in mb-8 relative z-10">
-          <BackButton c={c} />
-        </div>
-
-        {/* Real MyTown logo */}
-        <div className="project-fade-in mb-6 relative z-10">
-          <Image
-            src="/mytown-logo.png"
-            alt="MyTown"
-            width={160}
-            height={100}
-            className="h-16 w-auto"
-            style={{ filter: theme === 'dark' ? 'brightness(1)' : 'none' }}
-          />
-        </div>
-
-        <div className="overflow-hidden mb-2 relative z-10">
-          <div className="project-hero-title flex flex-wrap" aria-hidden="true">
-            {'MYTOWN'.split('').map((char, i) => (
-              <span key={i} className="inline-block text-[14vw] md:text-[11vw] font-black uppercase leading-[0.85] tracking-tighter" style={{ color: brand.secondary }}>{char}</span>
-            ))}
-          </div>
-        </div>
-        <div className="overflow-hidden mb-8 relative z-10">
-          <div className="project-hero-title flex flex-wrap" aria-hidden="true">
-            {'RELOCATION'.split('').map((char, i) => (
-              <span key={i} className="inline-block text-[7vw] md:text-[5.5vw] font-black uppercase leading-[0.9] tracking-tighter" style={{ color: brand.primary }}>{char}</span>
-            ))}
-          </div>
-        </div>
-
-        <p className="project-fade-in font-mono text-sm max-w-xl leading-relaxed mb-6 relative z-10" style={{ color: c.textMuted }}>
-          A service concept and mobile app designed to support international students during their first weeks in Finland — centralizing practical guidance, local discovery, and peer support.
-        </p>
-        <div className="project-fade-in flex flex-wrap gap-2 relative z-10">
-          {['Product Design', 'Service Concept', 'Figma', 'UX Research', 'Co-creation'].map(tag => (
-            <Tag key={tag} label={tag} c={c} />
-          ))}
-        </div>
-      </section>
-
-      {/* ── META ── */}
-      <section className={`grid grid-cols-2 md:grid-cols-4 border-b ${tr}`} style={{ borderColor: c.border }}>
-        {[
-          { label: 'Role',     value: 'UI/UX Designer, Product Designer' },
-          { label: 'Timeline', value: 'Oct – Dec 2025' },
-          { label: 'Tools',    value: 'Figma, Whiteboard' },
-          { label: 'Type',     value: 'Group Project' },
-        ].map((s, i) => (
-          <div key={s.label} className={`px-6 md:px-12 ${tr} ${i < 3 ? 'border-r' : ''}`} style={{ borderColor: c.border }}>
-            <Stat label={s.label} value={s.value} c={c} />
-          </div>
-        ))}
-      </section>
-
-      <div className="px-6 md:px-16 py-20 max-w-7xl mx-auto space-y-28">
-
-        {/* ── APP SCREENS ── */}
-        <div className="section-block">
-          <SectionHeading num="00" title="App Screens" c={c} />
-          <p className="font-mono text-sm leading-relaxed max-w-2xl mb-10" style={{ color: c.textMuted }}>
-            Three core flows — the Home checklist for first-week tasks, the Events discovery screen, and the Support Hub with guides and FAQs — each designed to reduce friction during the settling-in process.
-          </p>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {[
-              { src: '/home.png',        label: 'Home — First Week Checklist' },
-              { src: '/events.png',      label: 'Events Discovery' },
-              { src: '/support-hub.png', label: 'Support Hub & FAQs' },
-            ].map(({ src, label }) => (
-              <div key={src} className="flex flex-col gap-3">
-                <LightboxImage src={src} alt={label} caption={label}>
-                  <div className="rounded-2xl overflow-hidden border" style={{ borderColor: c.border }}>
-                    <Image src={src} alt={label} width={500} height={900} className="w-full h-auto" />
+      {/* ── HERO VISUAL SPREAD ── */}
+      <Reveal>
+        <section className="py-12 md:py-16">
+          <div className="editorial-container space-y-6">
+            <div
+              className="rounded-2xl border p-6 sm:p-10 space-y-8"
+              style={{
+                backgroundColor: "var(--project-stage)",
+                borderColor: "var(--border)",
+              }}
+            >
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
+                {[
+                  {
+                    src: "/home.png",
+                    w: 3816,
+                    h: 7592,
+                    label: "Home & Sequenced SIM Task Guide",
+                  },
+                  {
+                    src: "/events.png",
+                    w: 5104,
+                    h: 4492,
+                    label: "Student Events & Multi-Faceted Filter",
+                  },
+                  {
+                    src: "/support-hub.png",
+                    w: 5096,
+                    h: 5668,
+                    label: "Support Hub, FAQs & Mentor Access",
+                  },
+                ].map((item, idx) => (
+                  <div key={item.src} className="space-y-2.5">
+                    <LightboxTrigger
+                      src={item.src}
+                      alt={`MyTown — ${item.label}`}
+                      caption={`MyTown · ${item.label}`}
+                    >
+                      <div
+                        className="aspect-[4/4.6] overflow-hidden rounded-xl border bg-white p-2"
+                        style={{
+                          borderColor: "var(--border)",
+                          boxShadow: "var(--shadow-soft)",
+                        }}
+                      >
+                        <Image
+                          src={item.src}
+                          alt={item.label}
+                          width={760}
+                          height={Math.round((760 * item.h) / item.w)}
+                          priority={idx === 0}
+                          className="w-full h-full object-contain preview-zoom"
+                        />
+                      </div>
+                    </LightboxTrigger>
+                    <p
+                      className="font-mono-meta text-[11px] text-center"
+                      style={{ color: "var(--ink-secondary)" }}
+                    >
+                      {item.label}
+                    </p>
                   </div>
-                </LightboxImage>
-                <p className="text-[9px] font-mono uppercase tracking-[0.25em] text-center" style={{ color: c.textFaint }}>{label}</p>
+                ))}
               </div>
-            ))}
+            </div>
+          </div>
+        </section>
+      </Reveal>
+
+      {/* ── 01 / THE PROBLEM ── */}
+      <EditorialSection
+        index="01"
+        label="The Bottleneck"
+        title="Everything is urgent at once, and half the forms are in Finnish."
+      >
+        <div className="space-y-5 text-base sm:text-[17px] leading-[1.7] prose-measure" style={{ color: "var(--ink-secondary)" }}>
+          <p>
+            When international students land in Tampere, administrative errands
+            pile up immediately: DVV municipality registration, a Finnish SIM
+            plan, a Police identity card, online bank strong authentication,
+            housing keys, and a Nysse transit pass. None of those agencies
+            explain how their steps block one another — for instance, why picking
+            a prepaid SIM on day one can complicate strong bank authentication a
+            month later.
+          </p>
+
+          <EditorialCallout quote="The stress wasn't missing links — it was not knowing what to do first, and feeling embarrassed to ask your student tutor for the tenth time." />
+
+          <p>
+            Information lives split across university intranets, official
+            government portals, old WhatsApp threads, and word of mouth, right
+            at the moment newcomers also feel most socially isolated.
+          </p>
+        </div>
+      </EditorialSection>
+
+      {/* ── 02 / CO-CREATION & SYNTHESIS ── */}
+      <EditorialSection
+        index="02"
+        label="Co-Creation"
+        title="Mapping the real first month with recently arrived students."
+      >
+        <div className="space-y-8">
+          <div className="space-y-4 text-base sm:text-[17px] leading-[1.7] prose-measure" style={{ color: "var(--ink-secondary)" }}>
+            <p>
+              Alongside semi-structured interviews, we ran an in-person
+              co-creation workshop with international students who had just gone
+              through relocation themselves. Instead of clustering sticky notes
+              behind closed doors afterward, participants mapped their own timeline
+              breakdowns and grouped themes with us live in the room.
+            </p>
+            <p>
+              One insight saved us months of misguided scope: when students talked
+              about Telegram and Google Maps, they weren&apos;t asking for a new
+              messaging client or map engine — they were looking for{" "}
+              <strong style={{ color: "var(--ink)" }} className="font-medium">
+                vetted, trustworthy peer context
+              </strong>{" "}
+              on which option to pick and which documents to carry.
+            </p>
+          </div>
+
+          {/* Dependency Strip */}
+          <div
+            className="rounded-xl border p-6 space-y-4"
+            style={{
+              borderColor: "var(--border)",
+              backgroundColor: "var(--surface)",
+            }}
+          >
+            <p
+              className="font-mono-meta text-xs uppercase tracking-[0.08em]"
+              style={{ color: "var(--project-accent)" }}
+            >
+              The Sequenced First-Week Chain
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
+              {[
+                {
+                  step: "01 · Arrival & SIM",
+                  detail: "Compare Elisa, Telia & DNA; prepaid vs postpaid tradeoffs for banking.",
+                },
+                {
+                  step: "02 · DVV Registration",
+                  detail: "Book appointment early and gather passport, study certificate & lease.",
+                },
+                {
+                  step: "03 · Police ID & Bank",
+                  detail: "Unlock Finnish strong electronic identification (Henkilökortti).",
+                },
+                {
+                  step: "04 · Campus & Community",
+                  detail: "Transit card, student guilds, and low-pressure campus events.",
+                },
+              ].map((s) => (
+                <div
+                  key={s.step}
+                  className="p-4 rounded-lg border space-y-1.5"
+                  style={{
+                    borderColor: "var(--border)",
+                    backgroundColor: "var(--bg-subtle)",
+                  }}
+                >
+                  <p className="font-mono-meta text-xs font-medium" style={{ color: "var(--ink)" }}>
+                    {s.step}
+                  </p>
+                  <p className="text-xs leading-relaxed" style={{ color: "var(--ink-secondary)" }}>
+                    {s.detail}
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
+      </EditorialSection>
 
-        {/* ── PROBLEM ── */}
-        <div className="section-block">
-          <SectionHeading num="01" title="The Problem" c={c} />
-          <div className="grid md:grid-cols-2 gap-10">
-            <div>
-              <p className="text-xl md:text-2xl font-black uppercase leading-tight tracking-tight mb-5" style={{ color: c.text }}>
-                Not a lack of information — a lack of clarity, order, and emotional support.
+      {/* ── 03 / INFORMATION ARCHITECTURE ── */}
+      <EditorialSection
+        index="03"
+        label="Architecture"
+        title="Four service pillars organised around settling in."
+      >
+        <div className="space-y-6">
+          <p
+            className="text-base sm:text-[17px] leading-[1.7] prose-measure"
+            style={{ color: "var(--ink-secondary)" }}
+          >
+            We structured the service into four connected areas —{" "}
+            <strong style={{ color: "var(--ink)" }} className="font-medium">
+              Roadmaps, Discovery Map, Student Life &amp; Events, and Support Hub
+            </strong>
+            — then evaluated the prototype via heuristic review and cognitive
+            walkthroughs to simplify onboarding and checklist ordering.
+          </p>
+
+          <LightboxTrigger
+            src="/sitemap.png"
+            alt="MyTown full service sitemap across four core pillars"
+            caption="MyTown — Information Architecture & Sitemap"
+          >
+            <div
+              className="rounded-xl overflow-hidden border bg-white p-3 sm:p-5"
+              style={{ borderColor: "var(--border)" }}
+            >
+              <Image
+                src="/sitemap.png"
+                alt="MyTown Sitemap diagram"
+                width={1400}
+                height={716}
+                className="w-full h-auto block"
+              />
+            </div>
+          </LightboxTrigger>
+        </div>
+      </EditorialSection>
+
+      {/* ── 04 / DESIGN SYSTEM ── */}
+      <EditorialSection
+        index="04"
+        label="Design System"
+        title="Component tokens, button states, and form controls."
+      >
+        <div className="space-y-6">
+          <p
+            className="text-base sm:text-[17px] leading-[1.7] prose-measure"
+            style={{ color: "var(--ink-secondary)" }}
+          >
+            Because several group members were building flows in parallel, we
+            established a shared Figma component system early — semantic colour
+            scales, button hierarchies across interactive states, and accessible
+            input and checklist controls.
+          </p>
+
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-stretch">
+            <div className="md:col-span-5 space-y-2">
+              <LightboxTrigger
+                src="/Colors.png"
+                alt="MyTown Figma color token palette"
+                caption="MyTown — Semantic Color Tokens"
+              >
+                <div
+                  className="rounded-xl overflow-hidden border bg-white p-3 h-full flex items-center"
+                  style={{ borderColor: "var(--border)" }}
+                >
+                  <Image
+                    src="/Colors.png"
+                    alt="MyTown Color Tokens"
+                    width={800}
+                    height={965}
+                    className="w-full h-auto block"
+                  />
+                </div>
+              </LightboxTrigger>
+              <p className="font-mono-meta text-[11px]" style={{ color: "var(--ink-muted)" }}>
+                Color token hierarchy
               </p>
-              <blockquote className="border-l-2 pl-4 mt-6" style={{ borderColor: brand.primary }}>
-                <p className="font-mono text-sm italic" style={{ color: c.textMuted }}>
-                  "Students rely heavily on peers and tutors, creating stress during their first weeks."
+            </div>
+
+            <div className="md:col-span-7 flex flex-col justify-between gap-5">
+              <div className="space-y-2">
+                <LightboxTrigger
+                  src="/Button_System.png"
+                  alt="MyTown button variants and interactive states"
+                  caption="MyTown — Button Variants & States"
+                >
+                  <div
+                    className="rounded-xl overflow-hidden border bg-white p-3"
+                    style={{ borderColor: "var(--border)" }}
+                  >
+                    <Image
+                      src="/Button_System.png"
+                      alt="MyTown Button System"
+                      width={960}
+                      height={676}
+                      className="w-full h-auto block"
+                    />
+                  </div>
+                </LightboxTrigger>
+                <p className="font-mono-meta text-[11px]" style={{ color: "var(--ink-muted)" }}>
+                  Button system &amp; state matrix
                 </p>
-              </blockquote>
-            </div>
-            <div className="space-y-4">
-              <p className="font-mono text-sm leading-relaxed" style={{ color: c.textMuted }}>
-                International students moving to Finland face a complex and fragmented settling-in process. Essential tasks — university registration, DVV appointments, bank account setup, transportation, housing — all happen at the same time, with limited step-by-step guidance.
-              </p>
-              <p className="font-mono text-sm leading-relaxed" style={{ color: c.textMuted }}>
-                Most information is scattered across university websites, emails, social media groups, and word-of-mouth.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* ── RESEARCH ── */}
-        <div className="section-block">
-          <SectionHeading num="02" title="Research & Synthesis" c={c} />
-          <div className="mb-8 space-y-4">
-            <p className="font-mono text-sm leading-relaxed max-w-2xl" style={{ color: c.textMuted }}>
-              Research used a qualitative, user-centered approach. Semi-structured interviews explored early settling-in experiences, practical challenges, emotional stress, and how students currently find support. A co-creation workshop was organised with recently arrived international students.
-            </p>
-          </div>
-          <div className="grid md:grid-cols-2 gap-4">
-            {[
-              'Bureaucracy overload — multiple official tasks (DVV, banking, SIM) happen simultaneously with no clear order.',
-              'Finnish-only documents and interfaces create confusion for non-Finnish speakers.',
-              'Social isolation hits hardest in the first weeks — students feel disconnected before they find their community.',
-              'Information is scattered — students switch between university portals, WhatsApp groups, and tutors to get answers.',
-            ].map((text, i) => (
-              <Card key={i} c={c} accentBorder={brand.primary}>
-                <p className="font-mono text-sm leading-relaxed" style={{ color: c.textMuted }}>{text}</p>
-              </Card>
-            ))}
-          </div>
-        </div>
-
-        {/* ── SITEMAP ── */}
-        <div className="section-block">
-          <SectionHeading num="03" title="Information Architecture" c={c} />
-          <p className="font-mono text-sm leading-relaxed max-w-2xl mb-8" style={{ color: c.textMuted }}>
-            The sitemap maps the four core pillars of MyTown — Discover, Student Life & Events, Help, and Support Hub — organised around the user's natural settling-in journey.
-          </p>
-          <LightboxImage src="/sitemap.png" alt="MyTown Sitemap" caption="Information architecture — four core pillars">
-            <div className="rounded-xl overflow-hidden border" style={{ borderColor: c.border }}>
-              <Image src="/sitemap.png" alt="MyTown Sitemap" width={1400} height={800} className="w-full h-auto" />
-            </div>
-          </LightboxImage>
-        </div>
-
-        {/* ── DESIGN PROCESS ── */}
-        <div className="section-block">
-          <SectionHeading num="04" title="Design Process" c={c} />
-          <div className="space-y-8">
-            {[
-              { step: '01 — Co-creation Workshop', body: 'We co-hosted a workshop with recently arrived international students. Participants individually documented challenges, successes, and unmet needs — then collaboratively performed affinity mapping within the session itself.' },
-              { step: '02 — Defining the Service Concept', body: 'Four pillars emerged from research: The Roadmaps (step-by-step task guides), Discovery Map (essentials around campus), Student Life (events and clubs), and Support Hub (mentor chat, AI FAQ, emergency info).' },
-              { step: '03 — Wireframes to High-Fidelity', body: 'We moved from low-fidelity flows to a complete design system in Figma — including a full color token library, button system, form controls, and component states.' },
-              { step: '04 — Heuristic Evaluation', body: 'The prototype was reviewed using heuristic evaluation and cognitive walkthroughs. This helped simplify the onboarding flow and clarify the first-week checklist priority order.' },
-            ].map(p => (
-              <ProcessStep key={p.step} step={p.step} body={p.body} c={c} accentBorder={brand.primary} />
-            ))}
-          </div>
-        </div>
-
-        {/* ── DESIGN SYSTEM ── */}
-        <div className="section-block">
-          <SectionHeading num="05" title="Design System" c={c} />
-          <p className="font-mono text-sm leading-relaxed max-w-2xl mb-10" style={{ color: c.textMuted }}>
-            A complete design system was built in Figma — color tokens, button variants, form controls, and icon libraries — ensuring consistency across all screens and states.
-          </p>
-
-          {/* Color system */}
-          <div className="mb-6">
-            <p className="text-[9px] uppercase font-mono tracking-[0.3em] mb-4" style={{ color: brand.primary }}>Color System</p>
-            <LightboxImage src="/Colors.png" alt="MyTown Color System" caption="Color tokens">
-              <div className="rounded-xl overflow-hidden border" style={{ borderColor: c.border }}>
-                <Image src="/Colors.png" alt="MyTown Color System" width={1200} height={700} className="w-full h-auto" />
               </div>
-            </LightboxImage>
-          </div>
 
-          {/* Button + Form side by side */}
-          <div className="grid md:grid-cols-2 gap-6">
-            <div>
-              <p className="text-[9px] uppercase font-mono tracking-[0.3em] mb-4" style={{ color: brand.primary }}>Button System</p>
-              <LightboxImage src="/Button_System.png" alt="MyTown Button System" caption="Button variants & states">
-                <div className="rounded-xl overflow-hidden border" style={{ borderColor: c.border }}>
-                  <Image src="/Button_System.png" alt="MyTown Button System" width={800} height={600} className="w-full h-auto" />
-                </div>
-              </LightboxImage>
+              <div className="space-y-2">
+                <LightboxTrigger
+                  src="/Form_Controls.png"
+                  alt="MyTown form inputs, checkboxes, and selection controls"
+                  caption="MyTown — Form Controls & Inputs"
+                >
+                  <div
+                    className="rounded-xl overflow-hidden border bg-white p-3"
+                    style={{ borderColor: "var(--border)" }}
+                  >
+                    <Image
+                      src="/Form_Controls.png"
+                      alt="MyTown Form Controls"
+                      width={960}
+                      height={369}
+                      className="w-full h-auto block"
+                    />
+                  </div>
+                </LightboxTrigger>
+                <p className="font-mono-meta text-[11px]" style={{ color: "var(--ink-muted)" }}>
+                  Checklist &amp; input controls
+                </p>
+              </div>
             </div>
-            <div>
-              <p className="text-[9px] uppercase font-mono tracking-[0.3em] mb-4" style={{ color: brand.primary }}>Form Controls</p>
-              <LightboxImage src="/Form_Controls.png" alt="MyTown Form Controls" caption="Form controls & inputs">
-                <div className="rounded-xl overflow-hidden border" style={{ borderColor: c.border }}>
-                  <Image src="/Form_Controls.png" alt="MyTown Form Controls" width={800} height={600} className="w-full h-auto" />
-                </div>
-              </LightboxImage>
-            </div>
           </div>
         </div>
+      </EditorialSection>
 
-        {/* ── FOUR PILLARS ── */}
-        <div className="section-block">
-          <SectionHeading num="06" title="The Four Pillars" c={c} />
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {[
-              { name: 'The Roadmaps',  desc: 'Step-by-step task guides: Arrival → DVV → Bank → SIM' },
-              { name: 'Discovery Map', desc: 'University, groceries, student lunch, essentials nearby' },
-              { name: 'Student Life',  desc: 'Events, clubs, community connections' },
-              { name: 'Support Hub',   desc: 'Mentor chat, AI FAQ, settling guides, emergency info' },
-            ].map(p => (
-              <Card key={p.name} c={c} accentBorder={brand.primary}>
-                <p className="text-[10px] uppercase font-mono tracking-widest mb-2" style={{ color: brand.primary }}>{p.name}</p>
-                <p className="text-[10px] font-mono leading-relaxed" style={{ color: c.textMuted }}>{p.desc}</p>
-              </Card>
-            ))}
-          </div>
+      {/* ── 05 / REFLECTION ── */}
+      <EditorialSection
+        index="05"
+        label="Reflection"
+        title="Unlearning the instinct to jump straight to features."
+      >
+        <div className="space-y-4 text-base sm:text-[17px] leading-[1.7] prose-measure" style={{ color: "var(--ink-secondary)" }}>
+          <p>
+            Coming out of a Computer Science degree, my reflex was to treat every
+            problem as a missing software feature. Sitting in a room with newly
+            arrived students slowed me down in the best way: what they needed
+            most was calm sequencing, plain-English explanations of what a
+            Finnish form was actually asking for, and reassurance that they
+            weren&apos;t behind.
+          </p>
         </div>
+      </EditorialSection>
 
-        {/* ── REFLECTION ── */}
-        <div className="section-block border-t pt-14" style={{ borderColor: c.border }}>
-          <SectionHeading num="07" title="Reflection" c={c} />
-          <div className="max-w-2xl space-y-4">
-            <p className="font-mono text-sm leading-relaxed" style={{ color: c.textMuted }}>
-              This project changed how I think about design beyond interfaces. Coming from a computer science background, I naturally reached for a solution-first mindset. This course taught me to slow down — to understand why students were struggling before deciding what to build.
-            </p>
-            <p className="font-mono text-sm leading-relaxed" style={{ color: c.textMuted }}>
-              The best lesson came from pushing one question further than felt necessary. Students mentioned Google Maps and Telegram, but the real story underneath was about trust and peer recommendations, not the tools themselves — which saved us from designing replacements nobody actually needed.
-            </p>
-          </div>
-        </div>
-
-        <ProjectNav
-          prev={{ label: 'CityLoop', href: '/projects/cityloop' }}
-          next={{ label: 'PlayPal',  href: '/projects/playpal'  }}
-          c={c}
-        />
-      </div>
-    </main>
+      <NextProjectNav currentSlug="mytown" />
+    </article>
   )
 }
