@@ -6,9 +6,12 @@ import { EXPERIENCE } from "@/data/projects"
 
 export default function HomePage() {
   return (
-    <div>
+    <div className="relative">
+      {/* Subtle atmospheric sky glow driven by TampereHorizon solar phase */}
+      <div className="hero-sky-glow" aria-hidden="true" />
+
       {/* ── EXPRESSIVE EDITORIAL OPENING (Projects start right below on the first screen) ── */}
-      <section aria-label="Introduction" className="pt-8 pb-10 md:pt-14 md:pb-14">
+      <section aria-label="Introduction" className="relative pt-8 pb-10 md:pt-12 md:pb-14">
         <div className="site-frame">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end">
             <div className="lg:col-span-8 space-y-5">
@@ -28,7 +31,7 @@ export default function HomePage() {
               </p>
             </div>
 
-            <div className="lg:col-span-4 lg:pb-1">
+            <div className="lg:col-span-4 lg:flex lg:justify-end">
               <TampereHorizon />
             </div>
           </div>
@@ -38,39 +41,50 @@ export default function HomePage() {
       {/* ── WORK SHOWCASE ── */}
       <ProjectShowcase />
 
-      {/* ── ABOUT & EXPERIENCE (Direct, mature, zero decorative labels) ── */}
+      {/* ── ABOUT & EXPERIENCE (Sticky editorial portrait + chronological ledger) ── */}
       <Reveal>
         <section
           id="about"
           aria-labelledby="about-heading"
-          className="pt-20 pb-8 md:pt-28 border-t"
+          className="pt-20 pb-10 md:pt-28 border-t"
           style={{ borderColor: "var(--border)" }}
         >
           <div className="site-frame grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
-            {/* Left column: Portrait + Personal Story */}
-            <div className="lg:col-span-6 space-y-6">
+            {/* Left column: Sticky Portrait + Personal Story */}
+            <div className="lg:col-span-6 lg:sticky lg:top-28 space-y-6">
               <div className="flex items-center gap-5">
                 <div
-                  className="w-20 h-20 rounded-full overflow-hidden flex-shrink-0 border"
+                  className="w-24 h-24 rounded-2xl overflow-hidden flex-shrink-0 border shadow-sm"
                   style={{ borderColor: "var(--border)" }}
                 >
                   <Image
                     src="/garv_face.jpg"
                     alt="Garv Malik"
-                    width={160}
-                    height={160}
-                    className="w-full h-full object-cover grayscale-[15%]"
+                    width={192}
+                    height={192}
+                    sizes="96px"
+                    className="w-full h-full object-cover"
                   />
                 </div>
-                <div>
+                <div className="space-y-1.5">
                   <h2
                     id="about-heading"
                     className="font-display text-3xl sm:text-4xl tracking-[-0.02em] leading-none"
                   >
                     Garv Malik
                   </h2>
-                  <p className="text-sm mt-1.5" style={{ color: "var(--ink-muted)" }}>
+                  <p className="text-sm" style={{ color: "var(--ink-muted)" }}>
                     Tampere, Finland · B.Tech CS, M.Sc. HTI
+                  </p>
+                  <p
+                    className="inline-flex items-center gap-2 text-xs font-medium"
+                    style={{ color: "var(--ink-secondary)" }}
+                  >
+                    <span
+                      className="w-2 h-2 rounded-full bg-[#16A34A] motion-safe:animate-pulse"
+                      aria-hidden="true"
+                    />
+                    <span>Open for UX/UI &amp; Product Design internships</span>
                   </p>
                 </div>
               </div>

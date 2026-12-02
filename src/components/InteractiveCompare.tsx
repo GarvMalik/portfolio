@@ -2,7 +2,9 @@
 
 import { useId, useRef, useState } from "react"
 import Image from "next/image"
+import { AnimatePresence, m } from "motion/react"
 import { LightboxTrigger } from "./Lightbox"
+import { EASE_OUT, SPRING_SNAPPY } from "@/lib/motion"
 
 export interface CompareSlide {
   id: string
@@ -17,12 +19,14 @@ export interface CompareSlide {
 
 export function InteractiveCompare({ slides }: { slides: CompareSlide[] }) {
   const [activeIdx, setActiveIdx] = useState(0)
+  const [direction, setDirection] = useState(1)
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([])
   const baseId = useId()
   const current = slides[activeIdx] ?? slides[0]
 
   const selectTab = (nextIdx: number, focus = false) => {
     const wrapped = (nextIdx + slides.length) % slides.length
+    setDirection(wrapped >= activeIdx ? 1 : -1)
     setActiveIdx(wrapped)
     if (focus) {
       tabRefs.current[wrapped]?.focus()
@@ -32,9 +36,12 @@ export function InteractiveCompare({ slides }: { slides: CompareSlide[] }) {
   return (
     <figure className="space-y-3">
       <div
-        className="rounded-2xl p-4 sm:p-8 space-y-5 transition-colors duration-300"
+        className="rounded-2xl p-4 sm:p-8 space-y-5 transition-colors duration-300 border"
         style={{
           backgroundColor: current.darkCanvas ? "#090C12" : "var(--bg-alt)",
+          borderColor: current.darkCanvas
+            ? "rgba(243,244,246,0.12)"
+            : "var(--border)",
         }}
       >
         <div
@@ -74,12 +81,12 @@ export function InteractiveCompare({ slides }: { slides: CompareSlide[] }) {
                     selectTab(slides.length - 1, true)
                   }
                 }}
-                className="px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer"
+                className="relative px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer"
                 style={
                   current.darkCanvas
                     ? {
                         backgroundColor: selected
-                          ? "#F3F4F6"
+                          ? "transparent"
                           : "rgba(255,255,255,0.09)",
                         color: selected
                           ? "#090C12"
@@ -90,7 +97,7 @@ export function InteractiveCompare({ slides }: { slides: CompareSlide[] }) {
                       }
                     : {
                         backgroundColor: selected
-                          ? "var(--ink)"
+                          ? "transparent"
                           : "var(--surface)",
                         color: selected ? "var(--bg)" : "var(--ink-secondary)",
                         border: selected
@@ -99,7 +106,20 @@ export function InteractiveCompare({ slides }: { slides: CompareSlide[] }) {
                       }
                 }
               >
-                {s.label}
+                {selected && (
+                  <m.span
+                    layoutId={`${baseId}-pill`}
+                    transition={SPRING_SNAPPY}
+                    aria-hidden="true"
+                    className="absolute inset-0 rounded-full"
+                    style={{
+                      backgroundColor: current.darkCanvas
+                        ? "#F3F4F6"
+                        : "var(--ink)",
+                    }}
+                  />
+                )}
+                <span className="relative z-10">{s.label}</span>
               </button>
             )
           })}
@@ -110,24 +130,33 @@ export function InteractiveCompare({ slides }: { slides: CompareSlide[] }) {
           role="tabpanel"
           aria-labelledby={`${baseId}-tab-${current.id}`}
         >
-          <LightboxTrigger
-            src={current.src}
-            alt={current.alt}
-            caption={current.caption}
-          >
-            <div className="rounded-xl overflow-hidden shadow-2xl border border-black/10 dark:border-white/10">
-              <Image
-                key={current.src}
+          <AnimatePresence mode="wait" initial={false}>
+            <m.div
+              key={current.id}
+              initial={{ opacity: 0, x: direction * 12 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: direction * -12 }}
+              transition={{ duration: 0.2, ease: EASE_OUT }}
+            >
+              <LightboxTrigger
                 src={current.src}
                 alt={current.alt}
-                width={current.width}
-                height={current.height}
-                sizes="(max-width: 1024px) 100vw, 1100px"
-                priority={activeIdx === 0}
-                className="w-full h-auto block"
-              />
-            </div>
-          </LightboxTrigger>
+                caption={current.caption}
+              >
+                <div className="rounded-xl overflow-hidden shadow-2xl border border-black/10 dark:border-white/10">
+                  <Image
+                    src={current.src}
+                    alt={current.alt}
+                    width={current.width}
+                    height={current.height}
+                    sizes="(max-width: 1024px) 100vw, 1100px"
+                    priority={activeIdx === 0}
+                    className="w-full h-auto block"
+                  />
+                </div>
+              </LightboxTrigger>
+            </m.div>
+          </AnimatePresence>
         </div>
       </div>
 

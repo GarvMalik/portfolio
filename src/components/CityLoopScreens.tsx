@@ -2,39 +2,41 @@
 
 import { useId, useRef, useState } from "react"
 import Image from "next/image"
+import { AnimatePresence, m } from "motion/react"
 import { LightboxTrigger } from "./Lightbox"
+import { EASE_OUT, SPRING_SNAPPY } from "@/lib/motion"
 
 const SCREENS = [
   {
     id: "moodcast",
     label: "Moodcast Home",
     src: "/home-moodcast.png",
-    width: 1648,
-    height: 9440,
+    width: 880,
+    height: 5041,
     note: "Leads with 12°C and a Tampere rain alert, surfacing indoor spots like Rauhaniemi Folk Spa and Museokeskus Vapriikki alongside small local markets.",
   },
   {
     id: "dining",
     label: "Dining",
     src: "/dining.png",
-    width: 1648,
-    height: 10048,
+    width: 880,
+    height: 5365,
     note: "Shows crowd levels, walking distance, and atmosphere upfront instead of hiding places behind nested cuisine dropdowns.",
   },
   {
     id: "events",
     label: "Events",
     src: "/event.png",
-    width: 1648,
-    height: 10540,
+    width: 880,
+    height: 5628,
     note: "Pairs student-friendly gigs and neighbourhood exhibitions with live weather suitability cues.",
   },
   {
     id: "movies",
     label: "Movies",
     src: "/movies.png",
-    width: 1648,
-    height: 6888,
+    width: 880,
+    height: 3678,
     note: "Surfaces nearby evening screenings when sleet or rain rules out outdoor plans.",
   },
 ]
@@ -56,7 +58,7 @@ export function CityLoopScreens() {
   return (
     <div className="space-y-8">
       <div
-        className="rounded-2xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center text-[#F3F4F6]"
+        className="rounded-2xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center text-[#F3F4F6] border border-white/10"
         style={{ backgroundColor: "#14100E" }}
       >
         <div className="lg:col-span-5 space-y-5">
@@ -99,16 +101,27 @@ export function CityLoopScreens() {
                       selectTab(SCREENS.length - 1, true)
                     }
                   }}
-                  className="px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer"
+                  className="relative px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer"
                   style={{
-                    backgroundColor: selected ? "#B5451B" : "rgba(255,255,255,0.10)",
+                    backgroundColor: selected
+                      ? "transparent"
+                      : "rgba(255,255,255,0.10)",
                     color: selected ? "#FFFFFF" : "rgba(255,255,255,0.82)",
                     border: selected
                       ? "1px solid transparent"
                       : "1px solid rgba(255,255,255,0.14)",
                   }}
                 >
-                  {s.label}
+                  {selected && (
+                    <m.span
+                      layoutId={`${baseId}-pill`}
+                      transition={SPRING_SNAPPY}
+                      aria-hidden="true"
+                      className="absolute inset-0 rounded-full"
+                      style={{ backgroundColor: "#B5451B" }}
+                    />
+                  )}
+                  <span className="relative z-10">{s.label}</span>
                 </button>
               )
             })}
@@ -127,22 +140,28 @@ export function CityLoopScreens() {
           className="lg:col-span-7 flex justify-center"
         >
           <div className="w-full max-w-[330px] rounded-[28px] p-2.5 bg-[#0A0A0A] border border-white/15 shadow-2xl">
-            <div
-              key={active.id}
-              tabIndex={0}
-              aria-label={`Scrollable preview of ${active.label}`}
-              className="h-[520px] overflow-y-auto rounded-[20px] bg-[#101110]"
-            >
-              <Image
-                src={active.src}
-                alt={`CityLoop ${active.label} screen`}
-                width={660}
-                height={Math.round((660 * active.height) / active.width)}
-                sizes="320px"
-                priority={activeIdx === 0}
-                className="w-full h-auto block"
-              />
-            </div>
+            <AnimatePresence mode="wait" initial={false}>
+              <m.div
+                key={active.id}
+                tabIndex={0}
+                aria-label={`Scrollable preview of ${active.label}`}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.18, ease: EASE_OUT }}
+                className="h-[520px] overflow-y-auto rounded-[20px] bg-[#101110]"
+              >
+                <Image
+                  src={active.src}
+                  alt={`CityLoop ${active.label} screen`}
+                  width={660}
+                  height={Math.round((660 * active.height) / active.width)}
+                  sizes="320px"
+                  priority={activeIdx === 0}
+                  className="w-full h-auto block"
+                />
+              </m.div>
+            </AnimatePresence>
           </div>
         </div>
       </div>

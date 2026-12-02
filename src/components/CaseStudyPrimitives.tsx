@@ -104,7 +104,7 @@ export function StoryBlock({
   children: ReactNode
 }) {
   return (
-    <section id={id} className="scroll-mt-28 space-y-6">
+    <section id={id} className="space-y-6">
       <h2 className="text-2xl sm:text-[1.85rem] font-medium leading-[1.22] tracking-[-0.024em] max-w-[34ch]">
         {heading}
       </h2>
@@ -154,9 +154,21 @@ export function NextProjectNav({
       style={{ borderColor: "var(--border)" }}
     >
       <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-8 sm:gap-12">
-        <TransitionLink href={prev.href} className="group space-y-1.5">
-          <span className="text-xs block" style={{ color: "var(--ink-muted)" }}>
-            ← Previous
+        <TransitionLink
+          href={prev.href}
+          className="group space-y-1.5 rounded-xl p-4 -m-4 transition-colors hover:bg-[var(--bg-alt)]"
+        >
+          <span
+            className="text-xs inline-flex items-center gap-1.5"
+            style={{ color: "var(--ink-muted)" }}
+          >
+            <span
+              aria-hidden="true"
+              className="inline-block transition-transform duration-300 group-hover:-translate-x-1"
+            >
+              ←
+            </span>
+            <span>Previous</span>
           </span>
           <p className="font-display text-2xl sm:text-3xl tracking-tight group-hover:text-[var(--accent)] transition-colors">
             {prev.title}
@@ -171,10 +183,19 @@ export function NextProjectNav({
 
         <TransitionLink
           href={next.href}
-          className="group space-y-1.5 sm:text-right"
+          className="group space-y-1.5 sm:text-right rounded-xl p-4 -m-4 transition-colors hover:bg-[var(--bg-alt)]"
         >
-          <span className="text-xs block" style={{ color: "var(--ink-muted)" }}>
-            Next project →
+          <span
+            className="text-xs inline-flex items-center gap-1.5 sm:justify-end"
+            style={{ color: "var(--ink-muted)" }}
+          >
+            <span>Next project</span>
+            <span
+              aria-hidden="true"
+              className="inline-block transition-transform duration-300 group-hover:translate-x-1"
+            >
+              →
+            </span>
           </span>
           <p className="font-display text-2xl sm:text-3xl tracking-tight group-hover:text-[var(--accent)] transition-colors">
             {next.title}

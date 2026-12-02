@@ -14,10 +14,17 @@ export interface SkyBand {
   flex: number
 }
 
+export interface ElevationSample {
+  hour: number
+  elevation: number
+  phaseId: SkyPhaseId
+}
+
 export interface TampereSolarSchedule {
   dateKey: string
   utcOffsetHours: number
   bands: SkyBand[]
+  elevationSamples: ElevationSample[]
   dayHour: number
   nightHour: number
 }
@@ -94,6 +101,25 @@ export function getHelsinkiDateKey(now: Date = new Date()): string {
   }
   const iso = now.toISOString().slice(0, 10)
   return iso
+}
+
+/**
+ * Returns the current local fractional hour (0..23.98) in Europe/Helsinki.
+ */
+export function getHelsinkiNowHour(now: Date = new Date()): number {
+  try {
+    const parts = new Intl.DateTimeFormat("en-GB", {
+      timeZone: TAMPERE_TIMEZONE,
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+    }).formatToParts(now)
+    const h = Number(parts.find((p) => p.type === "hour")?.value ?? "12") % 24
+    const m = Number(parts.find((p) => p.type === "minute")?.value ?? "0")
+    return Math.max(0, Math.min(23.98, h + m / 60))
+  } catch {
+    return 12.25
+  }
 }
 
 /**
@@ -225,13 +251,39 @@ export function buildTampereSolarSchedule(dateKey: string): TampereSolarSchedule
     }
   }
 
+  const elevationSamples: ElevationSample[] = []
+  for (let i = 0; i <= 48; i++) {
+    const hour = i * 0.5
+    const sampleUtc = new Date(midnightUtcMs + hour * 3600000)
+    const elevation = computeSolarElevationDeg(sampleUtc)
+    elevationSamples.push({
+      hour,
+      elevation,
+      phaseId: classifyElevation(elevation),
+    })
+  }
+
   return {
     dateKey,
     utcOffsetHours,
     bands,
+    elevationSamples,
     dayHour,
     nightHour,
   }
+}
+
+export function getElevationAtHour(
+  schedule: TampereSolarSchedule,
+  hourFloat: number
+): number {
+  const clamped = Math.max(0, Math.min(24, hourFloat))
+  const samples = schedule.elevationSamples
+  const idx = Math.min(samples.length - 2, Math.floor(clamped * 2))
+  const a = samples[idx]
+  const b = samples[idx + 1]
+  const t = clamped * 2 - idx
+  return a.elevation + (b.elevation - a.elevation) * t
 }
 
 export function describeTampereHour(

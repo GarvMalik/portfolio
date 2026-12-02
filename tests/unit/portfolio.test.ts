@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest"
 import {
   buildTampereSolarSchedule,
   describeTampereHour,
+  getElevationAtHour,
 } from "@/lib/solar"
 import { buildCaseStudyMetadata } from "@/lib/metadata"
 import { PROJECTS } from "@/data/projects"
@@ -62,6 +63,20 @@ describe("Tampere solar horizon math (61.5° N)", () => {
     expect(sunAboveHorizonHours).toBeGreaterThanOrEqual(4.5)
     expect(sunAboveHorizonHours).toBeLessThanOrEqual(6.0)
     expect(winter.utcOffsetHours).toBe(2)
+  })
+
+  it("samples 49 finite solar elevation points across solstices and equinoxes", () => {
+    for (const dateKey of DATES) {
+      const schedule = buildTampereSolarSchedule(dateKey)
+      expect(schedule.elevationSamples.length).toBe(49)
+      for (const sample of schedule.elevationSamples) {
+        expect(Number.isFinite(sample.elevation)).toBe(true)
+        expect(sample.elevation).toBeGreaterThanOrEqual(-90)
+        expect(sample.elevation).toBeLessThanOrEqual(90)
+      }
+      const noonElev = getElevationAtHour(schedule, 12.25)
+      expect(Number.isFinite(noonElev)).toBe(true)
+    }
   })
 })
 

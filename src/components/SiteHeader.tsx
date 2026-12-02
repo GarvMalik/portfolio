@@ -146,9 +146,14 @@ export function SiteHeader() {
 
             <button
               type="button"
-              onClick={() => toggleTheme()}
+              onClick={(e) => {
+                const rect = e.currentTarget.getBoundingClientRect()
+                const x = e.clientX || rect.left + rect.width / 2
+                const y = e.clientY || rect.top + rect.height / 2
+                toggleTheme({ x, y })
+              }}
               aria-label={`Switch to ${theme === "light" ? "night" : "daylight"} mode`}
-              className="w-9 h-9 rounded-full flex items-center justify-center transition-colors cursor-pointer hover:bg-black/5 dark:hover:bg-white/10"
+              className="w-9 h-9 rounded-full flex items-center justify-center transition-colors cursor-pointer hover:bg-black/5 dark:hover:bg-white/10 active:scale-95"
               style={{ color: "var(--ink-secondary)" }}
             >
               {theme === "dark" ? (
@@ -208,15 +213,18 @@ export function SiteHeader() {
             </button>
           </div>
         </div>
+        {currentProject && (
+          <div className="reading-progress" aria-hidden="true" />
+        )}
       </header>
 
       {/* Mobile Navigation Drawer */}
       <div
         id="mobile-nav-drawer"
         ref={drawerRef}
-        role="dialog"
-        aria-modal="true"
-        aria-label="Site navigation"
+        role={menuOpen ? "dialog" : undefined}
+        aria-modal={menuOpen ? true : undefined}
+        aria-label={menuOpen ? "Site navigation" : undefined}
         aria-hidden={!menuOpen}
         inert={!menuOpen}
         className="md:hidden fixed inset-0 z-[60] pb-8 px-6 flex flex-col justify-between overflow-y-auto transition-opacity duration-200"

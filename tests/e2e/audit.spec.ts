@@ -54,14 +54,30 @@ test.describe("Homepage UX, TampereHorizon, and ProjectShowcase", () => {
     const valueTextNight = await slider.getAttribute("aria-valuetext")
     expect(valueTextNight?.toLowerCase()).not.toContain("polar night")
 
-    // Toggle theme via SiteHeader back to daylight -> slider must reconcile to a daylight hour
+    // Toggle theme via SiteHeader back to daylight -> slider reconciles to daytime (Daylight or Golden hour)
     await page.getByRole("button", { name: /switch to daylight mode/i }).click()
     await expect(page.locator("html")).toHaveAttribute("data-theme", "light")
     const valueTextDay = await slider.getAttribute("aria-valuetext")
-    expect(valueTextDay).toContain("Daylight")
+    expect(valueTextDay).toMatch(/Daylight|Golden hour/)
   })
 
-  test("Work filter bar has zero vertical scrollbar, 1 link per card, and clean filtered framing", async ({
+  test("TampereHorizon works accurately on winter solstice (Dec 21)", async ({ page }) => {
+    await page.clock.install({ time: new Date("2026-12-21T10:30:00Z") })
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto("/")
+
+    const slider = page.getByRole("slider")
+    await slider.focus()
+    await page.keyboard.press("Home")
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark")
+
+    await page.getByRole("button", { name: /switch to daylight mode/i }).click()
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "light")
+    const valueText = await slider.getAttribute("aria-valuetext")
+    expect(valueText).toMatch(/Daylight|Golden hour/)
+  })
+
+  test("Work filter bar has zero vertical scrollbar, 1 link per card, and handles rapid switching", async ({
     page,
   }) => {
     for (const vp of [
@@ -87,15 +103,81 @@ test.describe("Homepage UX, TampereHorizon, and ProjectShowcase", () => {
     await page.goto("/")
     expect(await page.locator("#work article a").count()).toBe(8)
 
-    // Toggle Kajo Red vision without navigating and check aspect ratio
+    // Rapid filter switching never gets stuck
+    await page.getByRole("button", { name: /Live software/i }).click()
+    await page.getByRole("button", { name: /Design systems/i }).click()
+    await page.getByRole("button", { name: /^All/i }).click()
+    await expect(page.locator("#work article a")).toHaveCount(8)
+
+    // Toggle Kajo Red vision without navigating
     await page.getByRole("button", { name: "Red vision" }).click()
     await expect(page).toHaveURL(/\/$/)
-    const redImg = page.locator('img[alt*="red night-vision mode"]')
-    await expect(redImg).toBeVisible()
+    await expect(page.locator('img[alt*="red night-vision mode"]')).toBeVisible()
   })
 })
 
-test.describe("Interactive tabs, ChapterRail, Mobile Drawer & Lightbox", () => {
+test.describe("Retina Lightbox, ChapterRail, Interactive Tabs & Mobile Drawer", () => {
+  test("Retina Lightbox scales images large, marks main inert, mounts single dialog, and causes zero >=400 responses", async ({
+    browser,
+  }) => {
+    const context = await browser.newContext({
+      viewport: { width: 1440, height: 900 },
+      deviceScaleFactor: 2,
+    })
+    const page = await context.newPage()
+    const badResponses: string[] = []
+    page.on("response", (res) => {
+      if (res.status() >= 400) badResponses.push(`${res.status()} ${res.url()}`)
+    })
+
+    await page.goto("/projects/valo")
+    // Reading progress bar present on case studies
+    await expect(page.locator(".reading-progress")).toHaveCount(1)
+
+    const inlineTrigger = page.getByRole("button", {
+      name: /Inspect larger image: Valo day view for Tampere in light theme/i,
+    })
+    await inlineTrigger.click()
+
+    const dialog = page.getByRole("dialog")
+    await expect(dialog).toBeVisible()
+    expect(await page.locator('[role="dialog"]').count()).toBe(1)
+    await expect(page.locator("#main-content")).toHaveAttribute("inert", "")
+
+    const img = dialog.locator("img")
+    await expect(img).toBeVisible()
+    await expect.poll(async () => img.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0)
+    const box = await img.boundingBox()
+    expect(box).not.toBeNull()
+    expect(box!.width).toBeGreaterThanOrEqual(800)
+
+    await page.keyboard.press("Escape")
+    await expect(page.locator("#main-content")).not.toHaveAttribute("inert", "")
+    expect(badResponses).toEqual([])
+    await context.close()
+  })
+
+  test("ChapterRail anchor clicks keep the clicked chapter active after smooth scroll settles", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto("/projects/talos")
+
+    const handoffLink = page
+      .getByRole("navigation", { name: "Case study sections" })
+      .getByRole("link", { name: "The QR handoff pivot" })
+    await handoffLink.click()
+    await page.waitForTimeout(800)
+    await expect(handoffLink).toHaveAttribute("aria-current", "location")
+
+    const lessonsLink = page
+      .getByRole("navigation", { name: "Case study sections" })
+      .getByRole("link", { name: /What broke/i })
+    await lessonsLink.click()
+    await page.waitForTimeout(800)
+    await expect(lessonsLink).toHaveAttribute("aria-current", "location")
+  })
+
   test("InteractiveCompare supports WAI-ARIA arrow keys and tabpanel linkage", async ({
     page,
   }) => {
@@ -112,11 +194,12 @@ test.describe("Interactive tabs, ChapterRail, Mobile Drawer & Lightbox", () => {
     await expect(page.getByRole("tabpanel")).toBeVisible()
   })
 
-  test("Mobile navigation drawer exposes dialog role, reachable Close button, inert main, and focus restoration", async ({
+  test("Mobile navigation drawer exposes dialog role only when open, reachable Close button, inert main, and focus restoration", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 375, height: 812 })
     await page.goto("/")
+    expect(await page.locator('[role="dialog"]').count()).toBe(0)
 
     const openBtn = page.getByRole("button", { name: "Open menu" })
     await openBtn.click()
@@ -126,13 +209,13 @@ test.describe("Interactive tabs, ChapterRail, Mobile Drawer & Lightbox", () => {
     await expect(dialog).toHaveAttribute("aria-modal", "true")
     await expect(page.locator("#main-content")).toHaveAttribute("inert", "")
 
-    // Close button inside drawer is focused immediately as first focusable element
     const closeBtn = dialog.getByRole("button", { name: "Close menu" })
     await expect(closeBtn).toBeFocused()
 
     await page.keyboard.press("Escape")
     await expect(page.locator("#main-content")).not.toHaveAttribute("inert", "")
     await expect(openBtn).toBeFocused()
+    expect(await page.locator('[role="dialog"]').count()).toBe(0)
   })
 
   test("CityLoop tallScroll lightbox is keyboard focusable and closes on Escape", async ({
@@ -156,6 +239,7 @@ test.describe("WCAG 2.2 AA axe-core sweep (Light & Dark)", () => {
     test(`${route} has zero axe-core WCAG 2.2 AA violations in light and dark mode`, async ({
       page,
     }) => {
+      await page.emulateMedia({ reducedMotion: "reduce" })
       await page.setViewportSize({ width: 1440, height: 900 })
       await page.goto(route)
 
