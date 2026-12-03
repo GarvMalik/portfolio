@@ -1,343 +1,482 @@
-import type { Metadata } from "next"
-import Image from "next/image"
+"use client"
+import { useRef } from 'react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/dist/ScrollTrigger'
+import { useGSAP } from '@gsap/react'
 import {
-  CaseStudyBody,
-  CaseStudyHeader,
-  NextProjectNav,
-  PullInsight,
-  StoryBlock,
-} from "@/components/CaseStudyPrimitives"
-import { InteractiveCompare } from "@/components/InteractiveCompare"
-import { LightboxTrigger } from "@/components/Lightbox"
+  useTheme, T,
+  ThemeToggle, SiteNav, BackButton, ProjectNav,
+  Stat, SectionHeading, ProcessStep, Card, Tag, SkipLink, ScreenStrip, Figure,
+} from '../_shared'
 
-import { buildCaseStudyMetadata } from "@/lib/metadata"
+if (typeof window !== 'undefined') gsap.registerPlugin(ScrollTrigger)
 
-export const metadata: Metadata = buildCaseStudyMetadata("kajo", {
-  title: "Kajo, Northern Lights Outlook for Finland",
-  description:
-    "Case study by Garv Malik. Kajo answers whether it is worth going outside to see the aurora tonight in Finland, combining backtested multi-model cloud cover, a five-step outlook, and a red night-vision system.",
-  ogDescription:
-    "An honest Northern Lights and sky-visibility outlook for Finland, built for gloved hands and dark-adapted eyes.",
-})
+// Kajo brand tokens (from the app's tokens.css)
+const KAJO_BRAND = {
+  aurora:  '#72E3B4',   // aurora green — outlook levels, positive states
+  ice:     '#92C9EF',   // icy blue
+  red:     '#FF8A7D',   // night-vision text
+  bg:      '#070b14',
+  glow:    'rgba(114,227,180,0.14)',
+}
+// Light theme: darker variants that keep ≥ 4.5:1 on the cream page background
+const KAJO_BRAND_LIGHT = {
+  aurora:  '#1D6B4B',
+  ice:     '#24597F',
+  red:     '#A8321F',
+  bg:      '#070b14',
+  glow:    'rgba(114,227,180,0.14)',
+}
 
-const MOBILE_SCREENS = [
-  { src: "/kajo/tonight-night-mobile.jpg", label: "Tonight verdict" },
-  { src: "/kajo/tonight-nightvision-mobile.jpg", label: "Red night vision" },
-  { src: "/kajo/forecast-night-mobile.jpg", label: "Hourly timeline" },
-  { src: "/kajo/weather-night-mobile.jpg", label: "Cloud agreement" },
-  { src: "/kajo/map-night-mobile.jpg", label: "Aurora oval map" },
-  { src: "/kajo/compare-night-mobile.jpg", label: "Compare locations" },
-]
+export default function Kajo() {
+  const container = useRef<HTMLDivElement>(null)
+  const { theme, toggle } = useTheme()
+  const c = T[theme]
+  const tr = 'transition-colors duration-300'
+  const brand = theme === 'dark' ? KAJO_BRAND : KAJO_BRAND_LIGHT
 
-export default function KajoCaseStudy() {
+  useGSAP(() => {
+    ScrollTrigger.getAll().forEach(t => t.kill())
+    const td = typeof window !== 'undefined' && window.__ptActive ? 0.75 : 0
+    const reduced = typeof window !== 'undefined'
+      && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (reduced) {
+      gsap.set(['.project-hero-title span', '.project-fade-in', '.section-block'], { clearProps: 'all' })
+      return
+    }
+    gsap.fromTo('.project-hero-title span',
+      { yPercent: 110 },
+      { yPercent: 0, duration: 1.2, stagger: 0.04, ease: 'power4.out', delay: td + 0.1 }
+    )
+    gsap.fromTo('.project-fade-in',
+      { opacity: 0, y: 24 },
+      { opacity: 1, y: 0, duration: 0.9, stagger: 0.1, ease: 'power3.out', delay: td + 0.5 }
+    )
+    gsap.utils.toArray<HTMLElement>('.section-block').forEach(el => {
+      gsap.fromTo(el,
+        { opacity: 0, y: 36 },
+        { opacity: 1, y: 0, duration: 0.75, ease: 'power3.out',
+          scrollTrigger: { trigger: el, start: 'top 82%' } }
+      )
+    })
+  }, { scope: container })
+
   return (
-    <article>
-      <CaseStudyHeader
-        title={
-          <>
-            Answering &ldquo;Is it worth standing in the snow tonight?&rdquo;{" "}
-            <span className="italic">without making up a percentage</span>
-          </>
-        }
-        summary="Kajo is a Northern Lights and viewing-weather outlook built for Finland. It checks geomagnetic activity, multi-model cloud cover, and sky darkness separately, protects dark-adapted eyes with a one-switch red Night-Vision palette, and blocks numerical percentages until full-season calibration earns them."
-        meta={[
-          { label: "Role", value: "Solo product design, system & front-end" },
-          { label: "Timeline", value: "Nov to Dec 2026" },
-          { label: "Stack", value: "Figma, React 19, TypeScript, Cloudflare" },
-        ]}
-        links={[
-          {
-            label: "Figma system",
-            href: "https://www.figma.com/design/WWlCwzVc9l3vmAXdhkktKU/Kajo-Design-System?node-id=2-7",
-          },
-          { label: "GitHub", href: "https://github.com/GarvMalik/kajo-aurora" },
-        ]}
-      />
+    <main
+      ref={container}
+      className={`min-h-screen overflow-x-hidden ${tr}`}
+      style={{ background: c.bg, color: c.text, '--accent-hover': c.accentText, '--brand-hover': brand.aurora } as React.CSSProperties}
+    >
+      <SkipLink />
+      <h1 className="sr-only">Kajo — an honest Northern Lights and viewing-weather outlook for Finland. Case study by Garv Malik.</h1>
+      <SiteNav c={c} projectName="Kajo" />
+      <ThemeToggle theme={theme} toggle={toggle} c={c} />
 
-      {/* Full-width interactive dark sky stage */}
-      <div className="site-frame max-w-6xl pb-10">
-        <InteractiveCompare
-          slides={[
-            {
-              id: "tonight-night",
-              label: "Tonight (Night)",
-              src: "/kajo/tonight-night-desktop.jpg",
-              alt: "Kajo Tonight screen for Rovaniemi on a 98% overcast evening",
-              caption:
-                "Live Rovaniemi data on 1 December 2026: geomagnetic activity was moderate, yet 98% cloud cover blocked the sky, so Kajo led with a plain 'Not favourable tonight' verdict.",
-              width: 1280,
-              height: 860,
-              darkCanvas: true,
-            },
-            {
-              id: "tonight-red",
-              label: "Red Night-Vision",
-              src: "/kajo/tonight-nightvision-desktop.jpg",
-              alt: "Kajo Tonight screen switched to red Night-Vision palette",
-              caption:
-                "One toggle removes every blue, green, and white pixel across surfaces, text, icons, and shadows so outdoor users keep their dark adaptation.",
-              width: 1280,
-              height: 860,
-              darkCanvas: true,
-            },
-            {
-              id: "weather",
-              label: "4-model cloud check",
-              src: "/kajo/weather-night-desktop.jpg",
-              alt: "Kajo Weather view comparing four cloud forecast models",
-              caption:
-                "Comparing MET Norway MEPS, MET Nordic, ECMWF, and ICON alongside nearest FMI ground station observations.",
-              width: 1280,
-              height: 860,
-              darkCanvas: true,
-            },
-            {
-              id: "forecast",
-              label: "Hourly forecast",
-              src: "/kajo/forecast-night-desktop.jpg",
-              alt: "Kajo hour-by-hour outlook timeline and NOAA Kp chart",
-              caption:
-                "Hour-by-hour breakdown of outlook, aurora activity, cloud cover, darkness, and lunar illumination.",
-              width: 1280,
-              height: 860,
-              darkCanvas: true,
-            },
-          ]}
+      {/* ── HERO ── */}
+      <section
+        id="main-content"
+        className={`relative min-h-[70vh] flex flex-col justify-end px-6 md:px-16 pb-16 pt-28 border-b overflow-hidden ${tr}`}
+        style={{ borderColor: c.border, background: theme === 'dark' ? brand.bg : c.bg }}
+        aria-label="Kajo — project hero"
+      >
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{ background: `radial-gradient(ellipse at 30% 40%, ${brand.glow} 0%, transparent 62%)` }}
+          aria-hidden="true"
         />
+
+        {/* Decorative aurora ribbon — echoes the Kajo cover */}
+        <svg className="absolute inset-x-0 top-16 w-full h-[45%] pointer-events-none z-0" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 330 C 300 140, 620 130, 900 190 S 1300 120, 1440 30 L 1440 110 C 1300 190, 1100 260, 900 250 S 320 230, 0 400 Z"
+            fill={KAJO_BRAND.aurora} opacity={theme === 'dark' ? 0.16 : 0.22} />
+          <path d="M0 400 C 320 230, 620 240, 900 250 S 1300 190, 1440 110"
+            fill="none" stroke={KAJO_BRAND.aurora} strokeWidth="2" opacity={theme === 'dark' ? 0.55 : 0.7} />
+          <path d="M1210 60 l7 18 18 7 -18 7 -7 18 -7 -18 -18 -7 18 -7z" fill={theme === 'dark' ? '#eaf0f8' : '#24597F'} opacity="0.7" />
+        </svg>
+
+        <div className="project-fade-in mb-8 relative z-10">
+          <BackButton c={c} />
+        </div>
+
+        <p className="project-fade-in mb-4 relative z-10 text-[9px] uppercase font-mono tracking-[0.3em]" style={{ color: brand.aurora }}>
+          Personal project · Solo design &amp; build · Nov – Dec 2026
+        </p>
+
+        <div className="overflow-hidden mb-8 relative z-10">
+          <div className="project-hero-title flex flex-wrap" aria-hidden="true">
+            {'KAJO'.split('').map((char, i) => (
+              <span key={i} className="inline-block text-[22vw] md:text-[13vw] font-black uppercase leading-[0.85] tracking-tighter"
+                style={{ color: i === 0 ? brand.aurora : c.text }}>{char}</span>
+            ))}
+          </div>
+        </div>
+
+        <p className="project-fade-in font-mono text-sm max-w-xl leading-relaxed mb-6 relative z-10" style={{ color: c.textMuted }}>
+          <span style={{ color: c.text }}>Is it worth going outside tonight?</span> Kajo is a Northern Lights and viewing-weather outlook for Finland. It gives one clear answer, keeps the evidence one tap away, and never pretends to know more than the data does.
+        </p>
+        <div className="project-fade-in flex flex-wrap gap-2 mb-8 relative z-10">
+          {['Product Design', 'Design System', 'Data Visualisation', 'Accessibility', 'React', 'TypeScript'].map(tag => (
+            <Tag key={tag} label={tag} c={c} />
+          ))}
+        </div>
+
+        <div className="project-fade-in flex flex-wrap gap-3 relative z-10">
+          <a
+            href="https://www.figma.com/design/WWlCwzVc9l3vmAXdhkktKU/Kajo-Design-System?node-id=2-7"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-3 px-5 py-2.5 text-[10px] font-mono uppercase tracking-[0.2em] transition-opacity duration-200 hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 rounded-sm"
+            style={{ background: brand.aurora, color: theme === 'dark' ? '#070b14' : '#fff' }}
+            aria-label="Open the Kajo design system in Figma (opens in a new tab)"
+          >
+            Design System in Figma ↗
+          </a>
+          <a
+            href="https://github.com/GarvMalik/kajo-aurora"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-3 px-5 py-2.5 border text-[10px] font-mono uppercase tracking-[0.2em] hover-brand hover-brand-border transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 rounded-sm"
+            style={{ borderColor: c.border, color: c.textMuted }}
+            aria-label="View Kajo source code on GitHub (opens in a new tab)"
+          >
+            GitHub →
+          </a>
+        </div>
+      </section>
+
+      {/* ── META ── */}
+      <section className={`grid grid-cols-2 md:grid-cols-4 border-b ${tr}`} style={{ borderColor: c.border }}>
+        {[
+          { label: 'Role',     value: 'Solo: product design, design system & front-end' },
+          { label: 'Timeline', value: '27 Nov – 1 Dec 2026' },
+          { label: 'Platform', value: 'Phone-first web app · installable PWA' },
+          { label: 'Tools',    value: 'Figma · React 19 · TypeScript · Cloudflare' },
+        ].map((s, i) => (
+          <div key={s.label} className={`px-6 md:px-12 ${tr} ${i % 2 === 0 ? 'border-r' : ''} ${i === 1 ? 'md:border-r' : ''}`}
+            style={{ borderColor: c.border }}>
+            <Stat label={s.label} value={s.value} c={c} />
+          </div>
+        ))}
+      </section>
+
+      {/* ── COVER ── */}
+      <div className={`border-b px-6 md:px-16 py-12 ${tr}`} style={{ borderColor: c.border }}>
+        <div className="max-w-6xl mx-auto">
+          <Figure
+            src="/kajo/cover.jpg"
+            alt="Kajo Design System cover: a green aurora ribbon across a dark night sky above the Kajo logo and title"
+            caption="Cover of the Kajo design system in Figma."
+            width={1920} height={1080} c={c}
+          />
+        </div>
       </div>
 
-      <CaseStudyBody
-        chapters={[
-          { id: "problem", label: "Field reality" },
-          { id: "gates", label: "Three separate gates" },
-          { id: "night-vision", label: "Red night vision" },
-          { id: "backtest", label: "1,420-hour backtest" },
-          { id: "system", label: "217-variable parity" },
-        ]}
-      >
-        <StoryBlock
-          id="problem"
-          heading="'40% chance of aurora' sounds scientific until you step out under solid cloud"
-        >
-          <div
-            className="space-y-4 text-base sm:text-[17px] leading-[1.7] max-w-[63ch]"
-            style={{ color: "var(--ink-secondary)" }}
-          >
-            <p>
-              Most aurora apps convert the planetary Kp index into a bold
-              percentage. That number is not calibrated against real sightings,
-              ignores whether the local sky is overcast or bright with twilight,
-              and hides how stale the upstream sensor reading is.
+      {/* ── APP SCREENS ── */}
+      <div className={`border-b ${tr}`} style={{ borderColor: c.border }}>
+        <div className="px-6 md:px-16 pt-12 pb-14 space-y-10">
+          <div>
+            <p className="text-[8px] uppercase font-mono tracking-[0.3em] mb-1" style={{ color: brand.aurora }}>Phone</p>
+            <p className="font-mono text-[10px] mb-6" style={{ color: c.textFaint }}>
+              Live data from Rovaniemi, 1 Dec 2026 (a cloudy night, so the honest answer was “not favourable”). Scroll sideways, click to enlarge.
             </p>
-            <p>
-              The physical environment is just as unforgiving: people check the
-              forecast outside at 23:00 in sub-zero wind, wearing gloves, with
-              eyes that just spent twenty minutes adapting to the dark. Opening
-              a bright screen ruins their night vision in a second.
-            </p>
+            <ScreenStrip c={c} width={175} height={379} screens={[
+              { src: '/kajo/tonight-night-mobile.jpg',       label: 'Tonight' },
+              { src: '/kajo/tonight-nightvision-mobile.jpg', label: 'Tonight — night vision' },
+              { src: '/kajo/forecast-night-mobile.jpg',      label: 'Forecast' },
+              { src: '/kajo/weather-night-mobile.jpg',       label: 'Weather' },
+              { src: '/kajo/map-night-mobile.jpg',           label: 'Map' },
+              { src: '/kajo/compare-night-mobile.jpg',       label: 'Compare places' },
+            ]} />
           </div>
-
-          <PullInsight>
-            In Finland, the deciding factor on most winter nights is local cloud
-            cover rather than space weather.
-          </PullInsight>
-        </StoryBlock>
-
-        <StoryBlock
-          id="gates"
-          heading="Answering three independent questions so strong Kp never masks an overcast sky"
-        >
-          <div
-            className="space-y-4 text-base sm:text-[17px] leading-[1.7] max-w-[63ch]"
-            style={{ color: "var(--ink-secondary)" }}
-          >
-            <p>
-              Before showing a five-step outlook (from <em>Very low</em> to{" "}
-              <em>Highly promising</em>), Kajo scores three independent gates:
-              geomagnetic activity at your latitude (OVATION, Kp, and FMI
-              magnetometers), cloud cover across four weather models, and
-              astronomical darkness. An overcast sky caps the final verdict no
-              matter how active the solar wind looks.
-            </p>
-            <p>
-              When local clouds block the view, a cloud-gap finder checks within
-              a 120 km radius and suggests driving only if all four weather
-              models agree on a clear pocket, paired with winter road-safety
-              reminders.
-            </p>
+          <div>
+            <p className="text-[8px] uppercase font-mono tracking-[0.3em] mb-6" style={{ color: brand.aurora }}>Desktop</p>
+            <ScreenStrip c={c} width={400} height={269} screens={[
+              { src: '/kajo/tonight-night-desktop.jpg',       label: 'Tonight' },
+              { src: '/kajo/tonight-nightvision-desktop.jpg', label: 'Tonight — night vision' },
+              { src: '/kajo/forecast-night-desktop.jpg',      label: 'Forecast timeline' },
+              { src: '/kajo/weather-night-desktop.jpg',       label: 'Multi-model weather' },
+              { src: '/kajo/map-night-desktop.jpg',           label: 'Aurora oval map' },
+              { src: '/kajo/science-night-desktop.jpg',       label: 'Science' },
+            ]} />
           </div>
+        </div>
+      </div>
 
-          <div className="pt-3 flex gap-4 overflow-x-auto pb-3 snap-x snap-mandatory">
-            {MOBILE_SCREENS.map((s) => (
-              <div
-                key={s.src}
-                className="flex-shrink-0 w-[175px] sm:w-[195px] snap-start space-y-2"
-              >
-                <LightboxTrigger
-                  src={s.src}
-                  alt={`Kajo mobile: ${s.label}`}
-                  caption={`Kajo phone interface · ${s.label}`}
-                >
-                  <div className="aspect-[9/19.5] rounded-[18px] overflow-hidden border border-white/15 bg-[#070B14]">
-                    <Image
-                      src={s.src}
-                      alt={s.label}
-                      width={390}
-                      height={844}
-                      sizes="195px"
-                      className="w-full h-full object-cover object-top block"
-                    />
-                  </div>
-                </LightboxTrigger>
-                <p className="text-xs" style={{ color: "var(--ink-muted)" }}>
-                  {s.label}
+      <div className="px-6 md:px-16 py-20 max-w-7xl mx-auto space-y-28">
+
+        {/* ── THE PROBLEM ── */}
+        <div className="section-block">
+          <SectionHeading num="01" title="The Problem" c={c} />
+          <div className="grid md:grid-cols-2 gap-10">
+            <div>
+              <p className="text-xl md:text-2xl font-black uppercase leading-tight tracking-tight mb-5" style={{ color: c.text }}>
+                “40 % chance of aurora” sounds precise. It isn’t.
+              </p>
+              <blockquote className="border-l-2 pl-4 mt-6" style={{ borderColor: brand.aurora }}>
+                <p className="font-mono text-sm italic" style={{ color: c.textMuted }}>
+                  In Finland, the deciding factor is often the clouds, not the space weather.
                 </p>
-              </div>
-            ))}
+              </blockquote>
+            </div>
+            <div className="space-y-4">
+              <p className="font-mono text-sm leading-relaxed" style={{ color: c.textMuted }}>
+                Most aurora apps show a single percentage built from the global Kp index. That number is not calibrated, it ignores whether the sky is cloudy or dark enough, and it says nothing about how reliable it is.
+              </p>
+              <p className="font-mono text-sm leading-relaxed" style={{ color: c.textMuted }}>
+                And the context of use is harsh: people check the app outdoors, at night, in the cold, wearing gloves, with eyes that have just adjusted to the dark. A bright white screen ruins that in a second.
+              </p>
+            </div>
           </div>
-        </StoryBlock>
+        </div>
 
-        <StoryBlock
-          id="night-vision"
-          heading="One switch turns every surface, stroke, and shadow red"
-        >
-          <div
-            className="space-y-4 text-base sm:text-[17px] leading-[1.7] max-w-[63ch]"
-            style={{ color: "var(--ink-secondary)" }}
-          >
-            <p>
-              Long-wavelength red light preserves rhodopsin in dark-adapted
-              eyes. Because every fill, border, text hierarchy, and elevation
-              shadow in Kajo is bound to semantic tokens, switching the color
-              mode flips the entire product in both React and Figma without a
-              single per-component override. Touch targets stay at 44 px minimum
-              for gloved hands, and red-on-obsidian contrast was verified at
-              8.3:1 for primary text, 6.4:1 for secondary text, and 4.9:1 for
-              tertiary labels.
-            </p>
-          </div>
-
-          <div className="max-w-2xl pt-2">
-            <LightboxTrigger
-              src="/kajo/night-vision-preview.jpg"
-              alt="Figma side-by-side comparison of Night mode and red Night-Vision mode"
-              caption="Identical Figma component instances switching automatically when the variable mode changes to Night-Vision."
-            >
-              <div className="rounded-xl overflow-hidden border border-black/10 dark:border-white/15 bg-[#070B14]">
-                <Image
-                  src="/kajo/night-vision-preview.jpg"
-                  alt="Night vs Night-Vision mode in Figma"
-                  width={1000}
-                  height={1271}
-                  sizes="(max-width: 768px) 100vw, 672px"
-                  className="w-full h-auto block"
-                />
-              </div>
-            </LightboxTrigger>
-          </div>
-        </StoryBlock>
-
-        <StoryBlock
-          id="backtest"
-          heading="Backtesting 1,420 Finnish dark hours before trusting the cloud blend"
-        >
-          <div
-            className="space-y-4 text-base sm:text-[17px] leading-[1.7] max-w-[63ch]"
-            style={{ color: "var(--ink-secondary)" }}
-          >
-            <p>
-              To test whether combining weather models actually beats picking
-              one provider, I backtested 24-hour-ahead cloud forecasts across
-              five Finnish sites and 1,420 dark hours against ground
-              observations. The multi-model ensemble beat every single model:
-            </p>
-          </div>
-
-          <dl
-            className="py-5 border-y grid grid-cols-2 sm:grid-cols-4 gap-6 max-w-3xl"
-            style={{ borderColor: "var(--border)" }}
-          >
+        {/* ── PRINCIPLES ── */}
+        <div className="section-block">
+          <SectionHeading num="02" title="Design Principles" c={c} />
+          <div className="grid md:grid-cols-2 gap-4">
             {[
-              { k: "0.093", v: "Brier score (lower is better)" },
-              { k: "+0.50", v: "Skill vs climatology baseline" },
-              { k: "0.043", v: "Expected calibration error" },
-              { k: "0.92", v: "ROC AUC (clear vs cloudy)" },
-            ].map((m) => (
-              <div key={m.v} className="flex flex-col-reverse gap-1">
-                <dt className="text-xs leading-snug" style={{ color: "var(--ink-muted)" }}>
-                  {m.v}
-                </dt>
-                <dd className="font-display text-3xl tracking-tight">{m.k}</dd>
+              { t: 'Honest before impressive',  d: 'The outlook is a five-step scale from “Very low” to “Highly promising”, not a percentage. A calibration gate blocks percentages until historical accuracy is proven. Confidence is shown separately, and every number shows its source and age.' },
+              { t: 'Three independent questions', d: 'Is there aurora activity at your latitude? Can you see the sky? Is it dark enough? Each is answered on its own before they are combined, so a strong aurora can never override an overcast sky.' },
+              { t: 'Answer first, detail on demand', d: 'Tonight opens with one plain-English verdict and at most two next steps. Space weather and sources sit in one-line disclosures for people who want them.' },
+              { t: 'Built for the cold and the dark', d: 'A red Night-vision mode with no blue, green or white light. 44 px targets for gloved hands, press feedback that does not rely on hover, and no motion under reduced-motion settings.' },
+            ].map((p, i) => (
+              <Card key={p.t} c={c} accentBorder={brand.aurora}>
+                <p className="font-mono text-[10px] mb-2" style={{ color: c.textFaint }}>0{i + 1}</p>
+                <p className="text-[9px] uppercase font-mono tracking-widest mb-2" style={{ color: brand.aurora }}>{p.t}</p>
+                <p className="font-mono text-xs leading-relaxed" style={{ color: c.textMuted }}>{p.d}</p>
+              </Card>
+            ))}
+          </div>
+        </div>
+
+        {/* ── DESIGNING THE ANSWER ── */}
+        <div className="section-block">
+          <SectionHeading num="03" title="Designing the Answer" c={c} />
+          <div className="grid md:grid-cols-[1fr_1.1fr] gap-10 items-start">
+            <div className="space-y-6">
+              <p className="font-mono text-sm leading-relaxed" style={{ color: c.textMuted }}>
+                The Tonight screen had to work as a single glance. The verdict comes first in large type, then the viewing outlook as a five-segment meter, then a separate confidence signal. The three dimension cards underneath (activity, sky, darkness) each link to their own detail page.
+              </p>
+              <div className="flex gap-3">
+                {/* Outlook meter, rebuilt from the component */}
+                <div className="border p-4 flex-1" style={{ borderColor: c.border, background: c.cardBg }}>
+                  <p className="text-[8px] uppercase font-mono tracking-[0.25em] mb-3" style={{ color: c.textFaint }}>Viewing outlook</p>
+                  <div className="flex gap-1 mb-2" role="img" aria-label="Outlook meter: 4 of 5 segments filled, Promising">
+                    {[0, 1, 2, 3, 4].map(n => (
+                      <div key={n} className="h-1.5 flex-1 rounded-full" style={{ background: n < 4 ? brand.aurora : 'transparent', border: `1px solid ${n < 4 ? brand.aurora : c.border}` }} />
+                    ))}
+                  </div>
+                  <p className="font-mono text-xs" style={{ color: c.text }}>Promising</p>
+                </div>
+                <div className="border p-4 flex-1" style={{ borderColor: c.border, background: c.cardBg }}>
+                  <p className="text-[8px] uppercase font-mono tracking-[0.25em] mb-3" style={{ color: c.textFaint }}>Confidence</p>
+                  <div className="flex items-end gap-0.5 mb-2 h-3" aria-hidden="true">
+                    {[5, 8, 11].map((h, n) => <div key={n} className="w-1.5" style={{ height: h, background: c.text }} />)}
+                  </div>
+                  <p className="font-mono text-xs" style={{ color: c.text }}>High confidence</p>
+                </div>
+              </div>
+              <div className="space-y-6">
+                {[
+                  { f: 'Forecast', d: 'An hour-by-hour timeline with outlook, activity, cloud, darkness and Moon rows, a “jump to peak” button and the NOAA 3-hour Kp chart.' },
+                  { f: 'Weather', d: 'Four cloud models (MET Norway MEPS, MET Nordic, ECMWF, ICON) with an agreement chart, plus the nearest FMI station observation.' },
+                  { f: 'Cloud-gap finder', d: 'Suggests a clearer place within 120 km only when every model agrees, with road-safety notes.' },
+                  { f: 'Local-first privacy', d: 'No account. Settings stay in the browser, location is rounded on the device, and notifications are checked on the device with quiet hours.' },
+                ].map(x => <ProcessStep key={x.f} step={x.f} body={x.d} c={c} accentBorder={brand.aurora} />)}
+              </div>
+            </div>
+            <Figure
+              src="/kajo/tonight-night-desktop.jpg"
+              alt="Kajo Tonight page on desktop: verdict card reading Not favourable tonight with a viewing outlook meter, forecast confidence and the most promising window, above three dimension cards"
+              caption="Tonight on desktop. On a cloudy night the app says so plainly, even though aurora activity was moderate."
+              width={1280} height={860} c={c}
+            />
+          </div>
+        </div>
+
+        {/* ── NIGHT VISION ── */}
+        <div className="section-block">
+          <SectionHeading num="04" title="Night Vision" c={c} />
+          <div className="grid md:grid-cols-2 gap-10 items-start">
+            <div>
+              <p className="text-xl md:text-2xl font-black uppercase leading-tight tracking-tight mb-5" style={{ color: brand.red }}>
+                One switch turns the whole interface red.
+              </p>
+              <p className="font-mono text-sm leading-relaxed mb-4" style={{ color: c.textMuted }}>
+                Red light preserves dark adaptation, so Night-vision mode removes every blue, green and white pixel. Because every fill, stroke, text colour and shadow is bound to a semantic token, the same components switch with no manual recolouring, in code and in Figma.
+              </p>
+              <p className="font-mono text-sm leading-relaxed mb-8" style={{ color: c.textMuted }}>
+                The hard part was keeping it readable. Contrast was checked for every text level on every surface in both modes.
+              </p>
+              <div className="grid grid-cols-3 gap-3">
+                {[
+                  { k: '8.3:1', v: 'Primary text' },
+                  { k: '6.4:1', v: 'Secondary text' },
+                  { k: '4.9:1', v: 'Tertiary text' },
+                ].map(s => (
+                  <div key={s.v} className="border p-3" style={{ borderColor: c.border, background: c.cardBg }}>
+                    <p className="text-xl font-black" style={{ color: brand.red }}>{s.k}</p>
+                    <p className="font-mono text-[10px] leading-snug" style={{ color: c.textMuted }}>{s.v}, night vision</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <Figure
+              src="/kajo/night-vision-preview.jpg"
+              alt="Figma live preview: identical Kajo component instances in two frames, the left in the Night palette and the right switched to the red Night-vision palette"
+              caption="Live preview in Figma: the same instances, with only the Color mode switched on the right."
+              width={1000} height={1271} c={c}
+            />
+          </div>
+        </div>
+
+        {/* ── EVIDENCE ── */}
+        <div className="section-block">
+          <SectionHeading num="05" title="Evidence, Not Vibes" c={c} />
+          <p className="font-mono text-sm leading-relaxed max-w-2xl mb-8" style={{ color: c.textMuted }}>
+            Since clouds decide most nights, I backtested the cloud forecast before trusting it: 5 Finnish sites, 1,420 dark hours, forecasts issued 24 hours ahead. Combining the models beat every single model.
+          </p>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+            {[
+              { s: '0.093', l: 'Brier score', d: 'Lower is better' },
+              { s: '+0.50', l: 'Skill vs climatology', d: 'Half the error of guessing from averages' },
+              { s: '0.043', l: 'Calibration error', d: 'Stated chances match outcomes' },
+              { s: '0.92',  l: 'ROC AUC', d: 'Separates clear from cloudy hours' },
+            ].map(o => (
+              <Card key={o.l} c={c} accentBorder={brand.aurora}>
+                <p className="text-2xl md:text-3xl font-black mb-1" style={{ color: brand.aurora }}>{o.s}</p>
+                <p className="text-[9px] uppercase font-mono tracking-widest mb-2" style={{ color: c.text }}>{o.l}</p>
+                <p className="font-mono text-[10px] leading-relaxed" style={{ color: c.textMuted }}>{o.d}</p>
+              </Card>
+            ))}
+          </div>
+          <div className="border-l-2 pl-4 py-1 mb-10" style={{ borderColor: brand.ice }}>
+            <p className="font-mono text-xs leading-relaxed" style={{ color: c.textMuted }}>
+              <span className="font-bold" style={{ color: brand.ice }}>Caveat — </span>
+              one month, five sites and hours that are not independent of each other. That is why the app shows an outlook scale and not a percentage: the data is promising, but not yet enough to put a number on it.
+            </p>
+          </div>
+          <Figure
+            src="/kajo/weather-night-desktop.jpg"
+            alt="Kajo Weather page on desktop showing the cloud forecast from several weather models with an agreement chart"
+            caption="Weather page: cloud layers from several models, with a chart of how closely they agree."
+            width={1280} height={860} c={c}
+          />
+        </div>
+
+        {/* ── DESIGN SYSTEM ── */}
+        <div className="section-block">
+          <SectionHeading num="06" title="Design System" c={c} />
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
+            {[
+              { k: '217', v: 'variables in 6 collections' },
+              { k: '29',  v: 'component sets, 132 variants' },
+              { k: '42',  v: 'icons from the app’s own SVGs' },
+              { k: '0',   v: 'unbound paints or unstyled text' },
+            ].map(s => (
+              <div key={s.v} className="border p-4" style={{ borderColor: c.border, background: c.cardBg }}>
+                <p className="text-3xl font-black" style={{ color: brand.aurora }}>{s.k}</p>
+                <p className="font-mono text-[10px] leading-snug" style={{ color: c.textMuted }}>{s.v}</p>
               </div>
             ))}
-          </dl>
-
-          <p
-            className="text-sm leading-relaxed max-w-[63ch]"
-            style={{ color: "var(--ink-secondary)" }}
-          >
-            Caveat stated openly inside the product: one month across five
-            stations contains serially correlated hours. That limitation is the
-            exact reason Kajo enforces a calibration gate, showing a five-step
-            verbal scale rather than a percentage until a full winter season of
-            independent nights is logged.
-          </p>
-        </StoryBlock>
-
-        <StoryBlock
-          id="system"
-          heading="Solving CSS color-mix() parity across 217 Figma variables and five audit rounds"
-        >
-          <div
-            className="space-y-4 text-base sm:text-[17px] leading-[1.7] max-w-[63ch]"
-            style={{ color: "var(--ink-secondary)" }}
-          >
-            <p>
-              In code, soft status fills used CSS{" "}
-              <code className="font-tabular text-sm">color-mix()</code>, but
-              Figma drops partial opacity on variable-bound fills inside
-              component instances. Adding explicit alpha primitives and semantic
-              soft tokens across all 217 variables (29 component sets, 132
-              variants, 42 custom icons) brought unbound solid paints and
-              unstyled text layers down to zero.
-            </p>
-            <p>
-              Across five structured audit-and-fix passes covering data
-              integrity, accessibility, flow reduction, and narrow 320 px
-              viewports, Kajo reached 124 unit and integration tests and 162
-              Playwright plus{" "}
-              <code className="font-tabular text-sm">axe-core</code> checks
-              across both colour modes.
-            </p>
           </div>
-
-          <div className="max-w-2xl pt-2">
-            <LightboxTrigger
+          <div className="grid md:grid-cols-[1.1fr_1fr] gap-10 items-start">
+            <Figure
               src="/kajo/compositions.jpg"
-              alt="Kajo Figma component compositions"
-              caption="Kajo Figma compositions assembled strictly from token-bound component instances."
-            >
-              <div className="rounded-xl overflow-hidden border border-black/10 dark:border-white/15 bg-[#070B14]">
-                <Image
-                  src="/kajo/compositions.jpg"
-                  alt="Kajo Figma compositions"
-                  width={1000}
-                  height={1237}
-                  className="w-full h-auto block"
-                />
-              </div>
-            </LightboxTrigger>
+              alt="Kajo compositions in Figma: Tonight hero variants, aurora activity, sky visibility and darkness dimension cards, and place comparison tiles"
+              caption="Compositions built only from component instances."
+              width={1552} height={1920} c={c}
+            />
+            <div className="space-y-8">
+              {[
+                { step: 'Built from the code, not beside it', body: 'Every non-primitive variable has CSS code syntax matching the app’s tokens.css, and each has an explicit scope. The Tonight template is assembled only from component instances at 1280 px and 390 px.' },
+                { step: 'A decision worth telling', body: 'The code makes soft tints with CSS color-mix(), but Figma drops partial opacity on variable-bound fills inside instances. So I added alpha primitives and semantic “soft” tokens, such as status/positive-soft, that resolve correctly in both modes.' },
+                { step: 'Shadows change mode too', body: 'Both elevation styles bind their shadow colour to variables, so even shadows change with Night vision.' },
+                { step: 'Audited to zero', body: 'Zero unbound solid paints, unstyled text layers, duplicate names or missing descriptions. The 21 gradients (logo, hero glow, skeleton) are a documented exception.' },
+              ].map(p => <ProcessStep key={p.step} step={p.step} body={p.body} c={c} accentBorder={brand.aurora} />)}
+            </div>
           </div>
+        </div>
 
-          <p className="text-xs pt-2" style={{ color: "var(--ink-muted)" }}>
-            Data sources: NOAA SWPC, Finnish Meteorological Institute (CC BY
-            4.0), MET Norway, Open-Meteo.com (CC BY 4.0), GeoNames, and
-            OpenStreetMap contributors.
+        {/* ── QUALITY ── */}
+        <div className="section-block">
+          <SectionHeading num="07" title="Iterating With Audits" c={c} />
+          <div className="grid md:grid-cols-2 gap-10">
+            <div className="space-y-4">
+              <p className="font-mono text-sm leading-relaxed" style={{ color: c.textMuted }}>
+                I ran five structured audit rounds: data integrity, accessibility, feedback, flow simplification, visual polish, and a combined design, usability and technical review. Each round was fixed and re-verified with linting, type checks, unit tests and end-to-end tests before the next began.
+              </p>
+              <p className="font-mono text-sm leading-relaxed" style={{ color: c.textMuted }}>
+                axe-core runs WCAG 2.2 AA checks on 8 of the 9 routes in both themes, plus the dialogs in red mode; the map is the one route left out. Layouts are checked for overflow at 320 px and 375 px.
+              </p>
+            </div>
+            <div className="grid grid-cols-2 gap-4">
+              {[
+                { s: '124', l: 'Unit & integration tests' },
+                { s: '162', l: 'Playwright runs (desktop + Pixel 7)' },
+                { s: '5',   l: 'Audit-and-fix rounds' },
+                { s: '2',   l: 'Themes scanned with axe' },
+              ].map(o => (
+                <Card key={o.l} c={c} accentBorder={brand.aurora}>
+                  <p className="text-3xl font-black mb-1" style={{ color: brand.aurora }}>{o.s}</p>
+                  <p className="text-[9px] uppercase font-mono tracking-widest" style={{ color: c.text }}>{o.l}</p>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* ── ARCHITECTURE ── */}
+        <div className="section-block">
+          <SectionHeading num="08" title="How It's Built" c={c} />
+          <div className="grid md:grid-cols-3 gap-4">
+            {[
+              { layer: 'Engine', value: 'Pure TypeScript', detail: 'Night window and darkness, aurora activity models (OVATION, Kp, FMI magnetometers), multi-model cloud estimate, confidence logic and the cloud-gap finder. No network or DOM code, so it is fully unit-tested.' },
+              { layer: 'Worker', value: 'Cloudflare Workers + zod', detail: 'Proxies and validates NOAA SWPC, FMI, MET Norway and Open-Meteo. Layered caching with stale-if-error, rate limiting and API-key redaction.' },
+              { layer: 'Client', value: 'React 19 · TanStack Query', detail: 'Local-first store, a service worker for offline use (clearly labelled “not a live forecast”), token-based CSS and a lazy-loaded MapLibre map.' },
+            ].map(s => (
+              <Card key={s.layer} c={c}>
+                <p className="text-[8px] uppercase font-mono tracking-[0.3em] mb-1" style={{ color: brand.aurora }}>{s.layer}</p>
+                <p className="font-mono text-sm font-bold mb-2" style={{ color: c.text }}>{s.value}</p>
+                <p className="font-mono text-xs leading-relaxed" style={{ color: c.textMuted }}>{s.detail}</p>
+              </Card>
+            ))}
+          </div>
+        </div>
+
+        {/* ── REFLECTION ── */}
+        <div className="section-block border-t pt-14" style={{ borderColor: c.border }}>
+          <SectionHeading num="09" title="Reflection & Next Steps" c={c} />
+          <div className="max-w-2xl space-y-4 mb-10">
+            <p className="font-mono text-sm leading-relaxed" style={{ color: c.textMuted }}>
+              The most useful thing Kajo does is say “not tonight” clearly. On the night these screenshots were taken, aurora activity was moderate, the kind of reading a Kp-based percentage can make look encouraging. The sky over Rovaniemi was 98 % cloud, and Kajo said so first.
+            </p>
+            <p className="font-mono text-sm leading-relaxed" style={{ color: c.textMuted }}>
+              Designing for the actual moment of use (dark, cold, gloves on) shaped more decisions than any visual trend did. Night vision, large targets and the answer-first layout all came from picturing someone standing in a snowy field at 23:00.
+            </p>
+          </div>
+          <div className="grid md:grid-cols-3 gap-4">
+            {[
+              { l: 'Public deployment', d: 'Ship to Cloudflare Workers so it can be used for real this winter.' },
+              { l: 'Server push alerts', d: 'Notify people when tonight’s outlook improves, without the app being open.' },
+              { l: 'More calibration data', d: 'A full season across more sites, before any percentage is allowed on screen.' },
+            ].map(x => (
+              <div key={x.l} className="border p-5" style={{ borderColor: c.border, background: c.cardBg }}>
+                <p className="text-[8px] uppercase font-mono tracking-widest mb-1" style={{ color: brand.aurora }}>Next</p>
+                <p className="font-mono text-xs font-bold mb-1" style={{ color: c.text }}>{x.l}</p>
+                <p className="font-mono text-xs leading-relaxed" style={{ color: c.textMuted }}>{x.d}</p>
+              </div>
+            ))}
+          </div>
+          <p className="font-mono mt-10" style={{ fontSize: '10px', color: c.textFaint }}>
+            Data: NOAA Space Weather Prediction Center; Finnish Meteorological Institute open data (CC BY 4.0); MET Norway; Open-Meteo.com (CC BY 4.0); GeoNames (CC BY 4.0). Map © OpenFreeMap, OpenMapTiles and OpenStreetMap contributors.
           </p>
-        </StoryBlock>
-      </CaseStudyBody>
+        </div>
 
-      <NextProjectNav currentSlug="kajo" />
-    </article>
+        <ProjectNav
+          prev={{ label: 'Valo', href: '/projects/valo' }}
+          c={c}
+        />
+      </div>
+    </main>
   )
 }

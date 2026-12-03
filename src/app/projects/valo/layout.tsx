@@ -1,0 +1,23 @@
+import type { Metadata } from 'next'
+
+export const metadata: Metadata = {
+  title: 'Valo — Light & Weather Planning for Photographers',
+  description:
+    'Case study by Garv Malik. Valo puts the sun, moon and forecast sky on one accessible timeline for photographers, with every value labelled by how certain it is. Solo research, UX/UI, design system and development.',
+  alternates: { canonical: 'https://garvmalik.lol/projects/valo' },
+  openGraph: {
+    title: 'Valo — Garv Malik',
+    description:
+      'Light and weather planning for photographers. Information first, honest about uncertainty, built to WCAG 2.2 AA.',
+    url: 'https://garvmalik.lol/projects/valo',
+    images: [{ url: '/valo/cover.jpg', width: 1920, height: 1080 }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Valo — Garv Malik',
+  },
+}
+
+export default function ValoLayout({ children }: { children: React.ReactNode }) {
+  return <>{children}</>
+}

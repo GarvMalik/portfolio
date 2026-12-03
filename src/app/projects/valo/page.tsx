@@ -1,429 +1,461 @@
-import type { Metadata } from "next"
-import Image from "next/image"
+"use client"
+import { useRef } from 'react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/dist/ScrollTrigger'
+import { useGSAP } from '@gsap/react'
 import {
-  CaseStudyBody,
-  CaseStudyHeader,
-  NextProjectNav,
-  PullInsight,
-  StoryBlock,
-} from "@/components/CaseStudyPrimitives"
-import { InteractiveCompare } from "@/components/InteractiveCompare"
-import { LightboxTrigger } from "@/components/Lightbox"
+  useTheme, T,
+  ThemeToggle, SiteNav, BackButton, ProjectNav,
+  Stat, SectionHeading, ProcessStep, Card, Tag, SkipLink, ScreenStrip, Figure,
+} from '../_shared'
 
-import { buildCaseStudyMetadata } from "@/lib/metadata"
+if (typeof window !== 'undefined') gsap.registerPlugin(ScrollTrigger)
 
-export const metadata: Metadata = buildCaseStudyMetadata("valo", {
-  title: "Valo, Light & Weather Planning for Photographers",
-  description:
-    "Case study by Garv Malik. Valo aligns sun, moon, twilight phases, and forecast cloud layers on one accessible timeline for photographers, labelling every value by how certain it is.",
-  ogDescription:
-    "Light and weather planning for photographers. Information first, honest about uncertainty, built to WCAG 2.2 AA.",
-})
+// Valo brand tokens (from the app's tokens.css). Fjord blue is the interaction
+// accent; amber is reserved for sunlight, exactly as in the product.
+const VALO_BRAND = {
+  primary: '#8CC3CF',   // fjord, dark-mode value
+  sun:     '#E2A33D',   // sunlight amber
+  ink:     '#EBE8E1',
+  bg:      '#0c0f0e',
+  glow:    'rgba(226,163,61,0.16)',
+}
+// Light theme: darker variants that keep ≥ 4.5:1 on the cream page background
+const VALO_BRAND_LIGHT = {
+  primary: '#22505D',
+  sun:     '#8A5A12',
+  ink:     '#1B1E1D',
+  bg:      '#0c0f0e',
+  glow:    'rgba(226,163,61,0.16)',
+}
 
+// The seven light phases that drive Valo's day timeline, night → day → night
 const PHASES = [
-  { w: 227, c: "#1d2131" },
-  { w: 68, c: "#2d3352" },
-  { w: 68, c: "#414a7a" },
-  { w: 68, c: "#7c8bbf" },
-  { w: 68, c: "#4b62a3" },
-  { w: 182, c: "#e5b052" },
-  { w: 318, c: "#efe6d0" },
-  { w: 182, c: "#e5b052" },
-  { w: 68, c: "#4b62a3" },
-  { w: 68, c: "#7c8bbf" },
-  { w: 68, c: "#414a7a" },
-  { w: 68, c: "#2d3352" },
-  { w: 227, c: "#1d2131" },
+  { w: 227, c: '#1d2131' }, { w: 68, c: '#2d3352' }, { w: 68, c: '#414a7a' },
+  { w: 68, c: '#7c8bbf' }, { w: 68, c: '#4b62a3' }, { w: 182, c: '#e5b052' },
+  { w: 318, c: '#efe6d0' }, { w: 182, c: '#e5b052' }, { w: 68, c: '#4b62a3' },
+  { w: 68, c: '#7c8bbf' }, { w: 68, c: '#414a7a' }, { w: 68, c: '#2d3352' },
+  { w: 227, c: '#1d2131' },
 ]
 
-const MOBILE_SCREENS = [
-  { src: "/valo/day-light-mobile.jpg", label: "Daylight view" },
-  { src: "/valo/day-dark-mobile.jpg", label: "Dark view" },
-  { src: "/valo/map-light-mobile.jpg", label: "Light & shadow map" },
-  { src: "/valo/outlook-light-mobile.jpg", label: "10-day outlook" },
-  { src: "/valo/settings-light-mobile.jpg", label: "Profiles & settings" },
-]
+export default function Valo() {
+  const container = useRef<HTMLDivElement>(null)
+  const { theme, toggle } = useTheme()
+  const c = T[theme]
+  const tr = 'transition-colors duration-300'
+  const brand = theme === 'dark' ? VALO_BRAND : VALO_BRAND_LIGHT
 
-export default function ValoCaseStudy() {
+  useGSAP(() => {
+    ScrollTrigger.getAll().forEach(t => t.kill())
+    const td = typeof window !== 'undefined' && window.__ptActive ? 0.75 : 0
+    const reduced = typeof window !== 'undefined'
+      && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (reduced) {
+      gsap.set(['.project-hero-title span', '.project-fade-in', '.section-block'], { clearProps: 'all' })
+      return
+    }
+    gsap.fromTo('.project-hero-title span',
+      { yPercent: 110 },
+      { yPercent: 0, duration: 1.2, stagger: 0.04, ease: 'power4.out', delay: td + 0.1 }
+    )
+    gsap.fromTo('.project-fade-in',
+      { opacity: 0, y: 24 },
+      { opacity: 1, y: 0, duration: 0.9, stagger: 0.1, ease: 'power3.out', delay: td + 0.5 }
+    )
+    gsap.utils.toArray<HTMLElement>('.section-block').forEach(el => {
+      gsap.fromTo(el,
+        { opacity: 0, y: 36 },
+        { opacity: 1, y: 0, duration: 0.75, ease: 'power3.out',
+          scrollTrigger: { trigger: el, start: 'top 82%' } }
+      )
+    })
+  }, { scope: container })
+
   return (
-    <article>
-      <CaseStudyHeader
-        title={
-          <>
-            Putting the sun, moon, and forecast sky on{" "}
-            <span className="italic">one honest timeline</span> for
-            photographers
-          </>
-        }
-        summary="Valo (Finnish for light) replaces juggling three separate planning apps with one keyboard-operable almanac. Instead of compressing the sky into an opaque photo score, every figure carries a tag showing whether it is calculated astronomy, a weather forecast, or an estimate."
-        meta={[
-          { label: "Role", value: "Solo research, UX/UI, system & code" },
-          { label: "Timeline", value: "November 2026" },
-          { label: "Stack", value: "Figma, React 19, TypeScript, MapLibre" },
-        ]}
-        links={[
-          { label: "Live app", href: "https://valo.garv-malik.workers.dev" },
-          {
-            label: "Figma system",
-            href: "https://www.figma.com/design/nEayVKui7mi2kyMDu7CS86/Valo-Design-System?node-id=0-1",
-          },
-          { label: "GitHub", href: "https://github.com/GarvMalik/Valo" },
-        ]}
-      />
+    <main
+      ref={container}
+      className={`min-h-screen overflow-x-hidden ${tr}`}
+      style={{ background: c.bg, color: c.text, '--accent-hover': c.accentText, '--brand-hover': brand.primary } as React.CSSProperties}
+    >
+      <SkipLink />
+      <h1 className="sr-only">Valo — light and weather planning for photographers. Case study by Garv Malik.</h1>
+      <SiteNav c={c} projectName="Valo" />
+      <ThemeToggle theme={theme} toggle={toggle} c={c} />
 
-      {/* Full-width interactive product stage */}
-      <div className="site-frame max-w-6xl pb-10">
-        <InteractiveCompare
-          slides={[
-            {
-              id: "day-light",
-              label: "Day timeline (Light)",
-              src: "/valo/day-light-desktop.jpg",
-              alt: "Valo day view for Tampere in light theme",
-              caption:
-                "Real Tampere forecast data on 1 December 2026. Provenance tags sit next to each heading, and every colour in the legend is paired with plain words.",
-              width: 1280,
-              height: 900,
-              darkCanvas: false,
-            },
-            {
-              id: "day-dark",
-              label: "Day timeline (Dark)",
-              src: "/valo/day-dark-desktop.jpg",
-              alt: "Valo day view for Tampere in dark theme",
-              caption:
-                "Dark mode uses the exact same semantic token structure, with all 72 colour pairs verified against WCAG 2.2 AA.",
-              width: 1280,
-              height: 900,
-              darkCanvas: true,
-            },
-            {
-              id: "map",
-              label: "Terrain light map",
-              src: "/valo/map-light-desktop.jpg",
-              alt: "Valo light map showing sunrise, sunset, and terrain shadow bearings",
-              caption:
-                "Lazy-loaded MapLibre view showing sun and shadow bearings alongside terrain elevation estimates for local hills.",
-              width: 1280,
-              height: 900,
-              darkCanvas: false,
-            },
-            {
-              id: "outlook",
-              label: "10-day outlook",
-              src: "/valo/outlook-light-desktop.jpg",
-              alt: "Valo 10-day side-by-side photography outlook",
-              caption:
-                "Side-by-side ten-day comparison for picking a shooting window ahead of time.",
-              width: 1280,
-              height: 900,
-              darkCanvas: false,
-            },
-          ]}
+      {/* ── HERO ── */}
+      <section
+        id="main-content"
+        className={`relative min-h-[70vh] flex flex-col justify-end px-6 md:px-16 pb-16 pt-28 border-b overflow-hidden ${tr}`}
+        style={{ borderColor: c.border, background: theme === 'dark' ? brand.bg : c.bg }}
+        aria-label="Valo — project hero"
+      >
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{ background: `radial-gradient(ellipse at 78% 30%, ${brand.glow} 0%, transparent 60%)` }}
+          aria-hidden="true"
         />
+
+        {/* Decorative half sun on a horizon — Valo's mark */}
+        <div className="absolute right-6 md:right-16 top-24 md:top-28 pointer-events-none opacity-60 z-0" aria-hidden="true">
+          <svg width="200" height="120" viewBox="0 0 200 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M40 90 A60 60 0 0 1 160 90 Z" fill={VALO_BRAND.sun} opacity="0.85" />
+            <line x1="10" y1="92" x2="190" y2="92" stroke={brand.ink} strokeWidth="6" strokeLinecap="round" />
+            <line x1="40" y1="110" x2="150" y2="110" stroke={brand.ink} strokeWidth="5" strokeLinecap="round" opacity="0.55" />
+          </svg>
+        </div>
+
+        <div className="project-fade-in mb-8 relative z-10">
+          <BackButton c={c} />
+        </div>
+
+        <p className="project-fade-in mb-4 relative z-10 text-[9px] uppercase font-mono tracking-[0.3em]" style={{ color: brand.primary }}>
+          Personal project · Solo design &amp; build · Nov 2026
+        </p>
+
+        <div className="overflow-hidden mb-8 relative z-10">
+          <div className="project-hero-title flex flex-wrap" aria-hidden="true">
+            {'VALO'.split('').map((char, i) => (
+              <span key={i} className="inline-block text-[22vw] md:text-[13vw] font-black uppercase leading-[0.85] tracking-tighter"
+                style={{ color: i === 0 ? brand.sun : c.text }}>{char}</span>
+            ))}
+          </div>
+        </div>
+
+        <p className="project-fade-in font-mono text-sm max-w-xl leading-relaxed mb-6 relative z-10" style={{ color: c.textMuted }}>
+          <span style={{ color: c.text }}>When will the light be right?</span> Valo puts the sun and moon next to the forecast sky on one timeline, and explains what that means for your kind of photography, without hiding the data behind a score. <em>Valo</em> is Finnish for &ldquo;light&rdquo;.
+        </p>
+        <div className="project-fade-in flex flex-wrap gap-2 mb-8 relative z-10">
+          {['Product Design', 'UX Research', 'Design System', 'Accessibility', 'React', 'TypeScript'].map(tag => (
+            <Tag key={tag} label={tag} c={c} />
+          ))}
+        </div>
+
+        <div className="project-fade-in flex flex-wrap gap-3 relative z-10">
+          <a
+            href="https://valo.garv-malik.workers.dev"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-3 px-5 py-2.5 text-[10px] font-mono uppercase tracking-[0.2em] transition-opacity duration-200 hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 rounded-sm"
+            style={{ background: brand.primary, color: theme === 'dark' ? '#0c0f0e' : '#fff' }}
+            aria-label="Open the Valo live app (opens in a new tab)"
+          >
+            View Live App ↗
+          </a>
+          <a
+            href="https://github.com/GarvMalik/Valo"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-3 px-5 py-2.5 border text-[10px] font-mono uppercase tracking-[0.2em] hover-brand hover-brand-border transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 rounded-sm"
+            style={{ borderColor: c.border, color: c.textMuted }}
+            aria-label="View Valo source code on GitHub (opens in a new tab)"
+          >
+            GitHub →
+          </a>
+          <a
+            href="https://www.figma.com/design/nEayVKui7mi2kyMDu7CS86/Valo-Design-System?node-id=0-1"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-3 px-5 py-2.5 border text-[10px] font-mono uppercase tracking-[0.2em] hover-brand hover-brand-border transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 rounded-sm"
+            style={{ borderColor: c.border, color: c.textMuted }}
+            aria-label="Open the Valo design system in Figma (opens in a new tab)"
+          >
+            Figma →
+          </a>
+        </div>
+      </section>
+
+      {/* ── META ── */}
+      <section className={`grid grid-cols-2 md:grid-cols-4 border-b ${tr}`} style={{ borderColor: c.border }}>
+        {[
+          { label: 'Role',     value: 'Solo: research, UX/UI, design system & development' },
+          { label: 'Timeline', value: 'Nov 2026 · first release 28 Nov' },
+          { label: 'Platform', value: 'Responsive web app · installable PWA' },
+          { label: 'Tools',    value: 'Figma · React 19 · TypeScript · MapLibre' },
+        ].map((s, i) => (
+          <div key={s.label} className={`px-6 md:px-12 ${tr} ${i % 2 === 0 ? 'border-r' : ''} ${i === 1 ? 'md:border-r' : ''}`}
+            style={{ borderColor: c.border }}>
+            <Stat label={s.label} value={s.value} c={c} />
+          </div>
+        ))}
+      </section>
+
+      {/* ── COVER ── */}
+      <div className={`border-b px-6 md:px-16 py-12 ${tr}`} style={{ borderColor: c.border }}>
+        <div className="max-w-6xl mx-auto">
+          <Figure
+            src="/valo/cover.jpg"
+            alt="Valo Design System cover: the Valo half-sun logo, the title, and a horizontal band of the seven light-phase colours from night through golden hour to day"
+            caption="Cover of the Valo design system in Figma. The band is the day's light phases, the same colours that drive the app's timeline."
+            width={1920} height={1080} c={c}
+          />
+        </div>
       </div>
 
-      <CaseStudyBody
-        chapters={[
-          { id: "problem", label: "Why scores fail" },
-          { id: "timeline", label: "The shared axis" },
-          { id: "system", label: "Provenance & tokens" },
-          { id: "engineering", label: "Accessibility & 69.6° N" },
-          { id: "reflection", label: "Reflection" },
-        ]}
-      >
-        <StoryBlock
-          id="problem"
-          heading="Photographers juggle three apps, then get handed a score that hides its reasoning"
-        >
-          <div
-            className="space-y-4 text-base sm:text-[17px] leading-[1.7] max-w-[63ch]"
-            style={{ color: "var(--ink-secondary)" }}
-          >
-            <p>
-              Planning an outdoor shoot usually means checking one app for
-              sunrise and golden hour, a second for cloud cover and wind, and a
-              third for moonrise. Tools that combine them typically mash those
-              inputs into a single percentage &ldquo;photo score.&rdquo;
+      {/* ── APP SCREENS ── */}
+      <div className={`border-b ${tr}`} style={{ borderColor: c.border }}>
+        <div className="px-6 md:px-16 pt-12 pb-14 space-y-10">
+          <div>
+            <p className="text-[8px] uppercase font-mono tracking-[0.3em] mb-1" style={{ color: brand.primary }}>Desktop</p>
+            <p className="font-mono text-[10px] mb-6" style={{ color: c.textFaint }}>
+              Real Tampere data from the running app, 1 Dec 2026. Scroll sideways, click to enlarge.
             </p>
-            <p>
-              A single score hides why an hour looks promising, sounds far more
-              confident than a multi-day weather model deserves, and assumes
-              every photographer wants the same sky.
-            </p>
+            <ScreenStrip c={c} width={400} height={281} screens={[
+              { src: '/valo/day-light-desktop.jpg',        label: 'Day view — light' },
+              { src: '/valo/day-dark-desktop.jpg',         label: 'Day view — dark' },
+              { src: '/valo/map-light-desktop.jpg',        label: 'Light map' },
+              { src: '/valo/map-dark-desktop.jpg',         label: 'Light map — dark' },
+              { src: '/valo/outlook-light-desktop.jpg',    label: '10-day outlook' },
+              { src: '/valo/dialog-light-desktop.jpg',     label: 'Place search' },
+              { src: '/valo/onboarding-light-desktop.jpg', label: 'Onboarding' },
+              { src: '/valo/settings-light-desktop.jpg',   label: 'Settings' },
+            ]} />
           </div>
-
-          <PullInsight>
-            Overcast light is bad news for a wide landscape and ideal for an
-            outdoor portrait. There is no universal good weather.
-          </PullInsight>
-
-          <div className="pt-2 space-y-3 max-w-[63ch]">
-            <h3 className="text-lg font-medium">
-              Rules written before drawing a single screen
-            </h3>
-            <ol
-              className="list-decimal pl-5 space-y-2.5 text-[15.5px] leading-[1.65]"
-              style={{ color: "var(--ink-secondary)" }}
-            >
-              <li>
-                <strong style={{ color: "var(--ink)" }} className="font-medium">
-                  Evidence before suggestions.
-                </strong>{" "}
-                Every input used by a shooting recommendation stays visible on
-                its own. Valo works completely with suggestions switched off.
-              </li>
-              <li>
-                <strong style={{ color: "var(--ink)" }} className="font-medium">
-                  Interpret the sky through what you shoot.
-                </strong>{" "}
-                Nine photography profiles reinterpret the exact same sky
-                differently rather than enforcing one score.
-              </li>
-              <li>
-                <strong style={{ color: "var(--ink)" }} className="font-medium">
-                  Never draw missing data as zero.
-                </strong>{" "}
-                When a provider omits a field, the interface states why it is
-                missing instead of plotting a misleading flat line.
-              </li>
-              <li>
-                <strong style={{ color: "var(--ink)" }} className="font-medium">
-                  Colour never works alone.
-                </strong>{" "}
-                Twilight bands carry text labels, ratings pair pips with words,
-                and cautions always open with &ldquo;Caution:&rdquo;.
-              </li>
-            </ol>
+          <div>
+            <p className="text-[8px] uppercase font-mono tracking-[0.3em] mb-6" style={{ color: brand.primary }}>Phone</p>
+            <ScreenStrip c={c} width={175} height={379} screens={[
+              { src: '/valo/day-light-mobile.jpg',      label: 'Day' },
+              { src: '/valo/day-dark-mobile.jpg',       label: 'Day — dark' },
+              { src: '/valo/map-light-mobile.jpg',      label: 'Map' },
+              { src: '/valo/outlook-light-mobile.jpg',  label: 'Outlook' },
+              { src: '/valo/settings-light-mobile.jpg', label: 'Settings' },
+            ]} />
           </div>
-        </StoryBlock>
+        </div>
+      </div>
 
-        <StoryBlock
-          id="timeline"
-          heading="One keyboard-operable axis from astronomical night to low cloud"
-        >
-          <div
-            className="space-y-4 text-base sm:text-[17px] leading-[1.7] max-w-[63ch]"
-            style={{ color: "var(--ink-secondary)" }}
-          >
-            <p>
-              The core of Valo is a shared 24-hour axis. Twilight phases, sun
-              and moon elevation curves, cloud cover split across high, mid, and
-              low altitudes, precipitation, wind, and temperature all line up
-              vertically so you read straight down a single column.
-            </p>
-            <p>
-              Timeline charts are usually where keyboard accessibility falls
-              apart, so I built the scrubber as a real{" "}
-              <code className="font-tabular text-sm">role=&quot;slider&quot;</code>{" "}
-              control with Arrow, Page Up/Down, Home/End, and{" "}
-              <code className="font-tabular text-sm">N</code> (jump to now)
-              shortcuts, backed by an hourly HTML table directly below.
-              Beginner mode adds plain-English explanations beside astronomical
-              terms, while Pro mode keeps the layout dense.
-            </p>
-          </div>
+      <div className="px-6 md:px-16 py-20 max-w-7xl mx-auto space-y-28">
 
-          {/* Mobile strip */}
-          <div className="pt-4">
-            <div className="flex gap-4 overflow-x-auto pb-3 snap-x snap-mandatory">
-              {MOBILE_SCREENS.map((s) => (
-                <div
-                  key={s.src}
-                  className="flex-shrink-0 w-[180px] sm:w-[200px] snap-start space-y-2"
-                >
-                  <LightboxTrigger
-                    src={s.src}
-                    alt={`Valo mobile: ${s.label}`}
-                    caption={`Valo on mobile · ${s.label}`}
-                  >
-                    <div className="rounded-[18px] overflow-hidden border border-black/10 dark:border-white/15">
-                      <Image
-                        src={s.src}
-                        alt={s.label}
-                        width={380}
-                        height={822}
-                        className="w-full h-auto block"
-                      />
-                    </div>
-                  </LightboxTrigger>
-                  <p className="text-xs" style={{ color: "var(--ink-muted)" }}>
-                    {s.label}
-                  </p>
-                </div>
-              ))}
+        {/* ── THE PROBLEM ── */}
+        <div className="section-block">
+          <SectionHeading num="01" title="The Problem" c={c} />
+          <div className="grid md:grid-cols-2 gap-10">
+            <div>
+              <p className="text-xl md:text-2xl font-black uppercase leading-tight tracking-tight mb-5" style={{ color: c.text }}>
+                Photographers juggle three apps, then trust a score that hides its reasoning.
+              </p>
+              <blockquote className="border-l-2 pl-4 mt-6" style={{ borderColor: brand.sun }}>
+                <p className="font-mono text-sm italic" style={{ color: c.textMuted }}>
+                  Overcast is bad news for a landscape and perfect for a portrait. There is no universal &ldquo;good weather&rdquo;.
+                </p>
+              </blockquote>
+            </div>
+            <div className="space-y-4">
+              <p className="font-mono text-sm leading-relaxed" style={{ color: c.textMuted }}>
+                Planning a shoot usually means one app for sunrise and golden hour, another for the weather and a third for the moon. The tools that combine them tend to squeeze everything into a single &ldquo;photo score&rdquo;.
+              </p>
+              <p className="font-mono text-sm leading-relaxed" style={{ color: c.textMuted }}>
+                That score hides <em>why</em> a time is good, and it sounds more certain than any forecast can be. It also assumes everyone wants the same light. I wanted a tool that shows the evidence and lets the photographer decide.
+              </p>
             </div>
           </div>
-        </StoryBlock>
+        </div>
 
-        <StoryBlock
-          id="system"
-          heading="A field almanac where epistemic certainty is a design token"
-        >
-          <div
-            className="space-y-4 text-base sm:text-[17px] leading-[1.7] max-w-[63ch]"
-            style={{ color: "var(--ink-secondary)" }}
-          >
-            <p>
-              Valo pairs warm paper surfaces and hairlines with tabular sans
-              figures for weather data and Newsreader for place names and
-              timestamps. Cold fjord blue marks interactive controls, and amber
-              is reserved strictly for sunlight. After shipping the CSS tokens,
-              I built the matching Figma library so design and production code
-              share one vocabulary.
-            </p>
+        {/* ── PRINCIPLES ── */}
+        <div className="section-block">
+          <SectionHeading num="02" title="Design Principles" c={c} />
+          <p className="font-mono text-sm leading-relaxed max-w-2xl mb-8" style={{ color: c.textMuted }}>
+            I wrote these into the product requirements before designing a single screen, and used them to settle every argument later.
+          </p>
+          <div className="grid md:grid-cols-3 gap-4">
+            {[
+              { t: 'Information first',            d: 'Everything a suggestion uses is visible on its own. Valo works fully with suggestions turned off.' },
+              { t: 'No universal “good weather”', d: 'The reading depends on what you shoot. Nine photography profiles change how the same sky is interpreted.' },
+              { t: 'Suggestions stay optional',    d: 'They sit below the data, can be hidden with one click, and never dominate the layout.' },
+              { t: 'Honest about uncertainty',     d: 'Every value is labelled Calculated, Forecast, Estimate, Interpretation or Your setting.' },
+              { t: 'Never make data up',           d: 'A missing value says why it is missing. Null is never drawn as zero.' },
+              { t: 'Colour never works alone',     d: 'Phase bands have text labels, ratings use pips plus words, and cautions start with “Caution:”.' },
+            ].map(p => (
+              <Card key={p.t} c={c} accentBorder={brand.primary}>
+                <div className="w-6 h-[2px] mb-4" style={{ background: brand.sun }} aria-hidden="true" />
+                <p className="text-[9px] uppercase font-mono tracking-widest mb-2" style={{ color: brand.primary }}>{p.t}</p>
+                <p className="font-mono text-xs leading-relaxed" style={{ color: c.textMuted }}>{p.d}</p>
+              </Card>
+            ))}
           </div>
+        </div>
 
-          <div className="space-y-6 pt-2 max-w-3xl">
-            <div className="space-y-2">
-              <p className="text-sm font-medium">
-                24-hour light-phase spectrum
+        {/* ── KEY FEATURES ── */}
+        <div className="section-block">
+          <SectionHeading num="03" title="Designing the Answer" c={c} />
+          <p className="font-mono text-sm leading-relaxed max-w-2xl mb-10" style={{ color: c.textMuted }}>
+            The heart of Valo is one keyboard-operable timeline. Light phases, sun and moon elevation, cloud at three heights, rain, wind and temperature all share the same time axis, so you can read across instead of switching apps.
+          </p>
+          <div className="mb-12">
+            <Figure
+              src="/valo/day-light-desktop.jpg"
+              alt="Valo day view for Tampere: a timeline with light phases (night, nautical, golden, day), sun and moon elevation curves, cloud cover at three heights, precipitation, wind and temperature, with a marker at the current time"
+              caption="Day view. Provenance tags (Calculated, Forecast) sit next to each heading, and the legend backs every colour with a word."
+              width={1280} height={900} c={c}
+            />
+          </div>
+          <div className="grid md:grid-cols-2 gap-5">
+            {[
+              { f: 'Day timeline',            d: 'A real slider: arrows, Page Up/Down, Home/End and “N” for now. Below it: conditions at the selected time, a sun compass, daylight events, moon and night, and an hourly table.' },
+              { f: 'Light map',               d: 'Shows where the light comes from, with sunrise, sunset and shadow directions. Drag the pin, compare with your camera heading, and check when the sun actually clears the hills using elevation data.' },
+              { f: 'Photography opportunities', d: 'Optional, rule-based windows such as golden hour, dark sky or soft light. Each one lists its reasons and a forecast-confidence label, so you can disagree with it.' },
+              { f: 'Outlook, places & plans', d: 'Up to 10 days side by side to pick the best one. Saved places and plans use undo instead of confirmation dialogs.' },
+              { f: 'Beginner → Pro modes',    d: 'Beginners get plain-English guide notes next to the data; Pro keeps the interface dense for people who already know what “nautical twilight” means.' },
+              { f: 'Private, installable',    d: 'An installable PWA that works offline with the last forecast. No account, no cookies, no analytics.' },
+            ].map(x => (
+              <Card key={x.f} c={c} accentBorder={brand.primary}>
+                <p className="text-[9px] uppercase font-mono tracking-widest mb-2" style={{ color: brand.primary }}>{x.f}</p>
+                <p className="font-mono text-xs leading-relaxed" style={{ color: c.textMuted }}>{x.d}</p>
+              </Card>
+            ))}
+          </div>
+        </div>
+
+        {/* ── DESIGN SYSTEM ── */}
+        <div className="section-block">
+          <SectionHeading num="04" title="Design System" c={c} />
+          <div className="grid md:grid-cols-2 gap-10 mb-10">
+            <div>
+              <p className="text-xl md:text-2xl font-black uppercase leading-tight tracking-tight mb-5" style={{ color: c.text }}>
+                A calm field almanac.
               </p>
-              <div
-                className="flex h-6 w-full rounded overflow-hidden"
-                role="img"
-                aria-label="Seven light phases from astronomical night through blue and golden hour to daylight"
-              >
-                {PHASES.map((p, i) => (
-                  <div key={i} style={{ flexGrow: p.w, backgroundColor: p.c }} />
-                ))}
-              </div>
-              <div
-                className="flex justify-between text-xs font-tabular"
-                style={{ color: "var(--ink-muted)" }}
-              >
-                <span>Night</span>
-                <span>Blue</span>
-                <span>Golden</span>
-                <span>Day</span>
-                <span>Golden</span>
-                <span>Blue</span>
-                <span>Night</span>
-              </div>
+              <p className="font-mono text-sm leading-relaxed mb-4" style={{ color: c.textMuted }}>
+                Warm paper, graphite ink and hairlines instead of boxes. A cold fjord blue marks anything you can interact with, and amber is reserved for sunlight only. No gradients, no pill shapes, no decoration.
+              </p>
+              <p className="font-mono text-sm leading-relaxed" style={{ color: c.textMuted }}>
+                Instrument Sans with tabular figures carries the data; Newsreader, a serif, sets place names, times and headlines, which gives the app its almanac feel. After shipping, I reverse-engineered the production CSS tokens into a Figma library so design and code share one source of truth.
+              </p>
             </div>
+            <div>
+              {/* Light-phase band, rebuilt from the tokens */}
+              <p className="text-[8px] uppercase font-mono tracking-[0.3em] mb-3" style={{ color: c.textFaint }}>Light phases</p>
+              <div className="flex h-6 w-full mb-2 overflow-hidden" role="img" aria-label="Light phase colours across a day: night, nautical twilight, civil twilight, blue hour, golden hour, day, then back again">
+                {PHASES.map((p, i) => <div key={i} style={{ flexGrow: p.w, background: p.c }} />)}
+              </div>
+              <div className="flex justify-between font-mono mb-8" style={{ fontSize: '9px', color: c.textFaint }}>
+                <span>Night</span><span>Blue</span><span>Golden</span><span>Day</span><span>Golden</span><span>Blue</span><span>Night</span>
+              </div>
 
-            <div className="space-y-2.5">
-              <p className="text-sm font-medium">
-                Provenance tags attached to every reading
-              </p>
-              <div className="flex flex-wrap gap-2">
+              {/* Provenance tags — the system's signature component */}
+              <p className="text-[8px] uppercase font-mono tracking-[0.3em] mb-3" style={{ color: c.textFaint }}>Provenance tags</p>
+              <div className="flex flex-wrap gap-2 mb-8">
                 {[
-                  { l: "Calculated", bg: "#e6e2f3", fg: "#3b3466", italic: false },
-                  { l: "Forecast", bg: "#dcebef", fg: "#22505d", italic: false },
-                  { l: "Estimate", bg: "#dcebef", fg: "#22505d", italic: true },
-                  { l: "Interpretation", bg: "#f3e5cc", fg: "#6b4510", italic: false },
-                  { l: "Your setting", bg: "#e4e8e1", fg: "#2f3a2c", italic: false },
-                ].map((t) => (
-                  <span
-                    key={t.l}
-                    className="px-2.5 py-1 text-xs font-semibold rounded-sm"
-                    style={{
-                      backgroundColor: t.bg,
-                      color: t.fg,
-                      fontStyle: t.italic ? "italic" : "normal",
-                    }}
-                  >
-                    {t.l}
-                  </span>
+                  { l: 'Calculated',     bg: '#e6e2f3', fg: '#3b3466' },
+                  { l: 'Forecast',       bg: '#dcebef', fg: '#22505d' },
+                  { l: 'Estimate',       bg: '#dcebef', fg: '#22505d', i: true },
+                  { l: 'Interpretation', bg: '#f3e5cc', fg: '#6b4510' },
+                  { l: 'Your setting',   bg: '#e4e8e1', fg: '#2f3a2c' },
+                ].map(t => (
+                  <span key={t.l} className="px-2 py-1 text-[11px] font-semibold" style={{ background: t.bg, color: t.fg, borderRadius: 2, fontStyle: t.i ? 'italic' : 'normal' }}>{t.l}</span>
+                ))}
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                {[
+                  { k: '201',   v: 'variables in 6 collections' },
+                  { k: '27',    v: 'component sets, 158 variants' },
+                  { k: '35',    v: 'icons, instance-swappable' },
+                  { k: '72/72', v: 'contrast pairs pass AA' },
+                ].map(s => (
+                  <div key={s.v} className="border p-3" style={{ borderColor: c.border, background: c.cardBg }}>
+                    <p className="text-2xl font-black" style={{ color: brand.sun }}>{s.k}</p>
+                    <p className="font-mono text-[10px] leading-snug" style={{ color: c.textMuted }}>{s.v}</p>
+                  </div>
                 ))}
               </div>
             </div>
+          </div>
 
-            <dl
-              className="pt-4 border-t grid grid-cols-2 sm:grid-cols-4 gap-6"
-              style={{ borderColor: "var(--border)" }}
-            >
-              {[
-                { k: "201", v: "Figma variables across 6 collections" },
-                { k: "27", v: "Component sets (158 variants)" },
-                { k: "72 / 72", v: "Token contrast pairs passing AA" },
-                { k: "< 1 min", v: "Solar timing delta vs NASA JPL" },
-              ].map((s) => (
-                <div key={s.v} className="flex flex-col-reverse gap-1">
-                  <dt className="text-xs leading-snug" style={{ color: "var(--ink-muted)" }}>
-                    {s.v}
-                  </dt>
-                  <dd className="font-display text-3xl tracking-tight">
-                    {s.k}
-                  </dd>
-                </div>
-              ))}
-            </dl>
+          <div className="grid md:grid-cols-2 gap-4">
+            <Figure src="/valo/day-light-desktop.jpg" alt="Valo day view in the light theme" caption="Light theme" width={1280} height={900} c={c} />
+            <Figure src="/valo/day-dark-desktop.jpg" alt="The same Valo day view in the dark theme" caption="Dark theme: same tokens, every pair re-checked for contrast" width={1280} height={900} c={c} />
+          </div>
+        </div>
 
-            <LightboxTrigger
-              src="/valo/cover.jpg"
-              alt="Valo Design System cover frame in Figma"
-              caption="Valo Design System cover in Figma."
-            >
-              <div className="rounded-xl overflow-hidden border border-black/10 dark:border-white/10">
-                <Image
-                  src="/valo/cover.jpg"
-                  alt="Valo Design System cover"
-                  width={1280}
-                  height={720}
-                  sizes="(max-width: 1024px) 100vw, 880px"
-                  className="w-full h-auto block"
-                />
+        {/* ── ACCESSIBILITY & QUALITY ── */}
+        <div className="section-block">
+          <SectionHeading num="05" title="Accessibility & Quality" c={c} />
+          <p className="font-mono text-sm leading-relaxed max-w-2xl mb-8" style={{ color: c.textMuted }}>
+            Built to WCAG 2.2 AA from the start rather than audited at the end. A timeline chart is usually where accessibility breaks, so it got the most attention.
+          </p>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
+            {[
+              { s: '~180',   l: 'Unit & integration tests' },
+              { s: '77',     l: 'End-to-end tests' },
+              { s: '< 1 min', l: 'Sun times vs NASA JPL' },
+              { s: '< 250 KB', l: 'First JS load (gzip)' },
+            ].map(o => (
+              <Card key={o.l} c={c} accentBorder={brand.primary}>
+                <p className="text-2xl md:text-3xl font-black mb-1" style={{ color: brand.primary }}>{o.s}</p>
+                <p className="text-[9px] uppercase font-mono tracking-widest" style={{ color: c.text }}>{o.l}</p>
+              </Card>
+            ))}
+          </div>
+          <div className="space-y-8">
+            {[
+              { step: 'The timeline is a real slider', body: 'It uses role="slider" with arrow, Page, Home/End and “N for now” keys, and an hourly table underneath as a text alternative to the chart.' },
+              { step: 'Screen readers hear words, not symbols', body: 'Every value has spoken text, so “−3°” is read as “minus 3 degrees Celsius”. Focus returns to the trigger when a dialog closes, and targets are at least 24 px.' },
+              { step: 'Automated checks in both themes', body: 'axe-core scans every page in light and dark mode, and a contrast script checks all 72 colour-token pairs; every one passes.' },
+              { step: 'Tested at the edges of the planet', body: 'Polar night, midnight sun and daylight-saving days are tested at 69.6° N, where most sun calculators quietly break.' },
+            ].map(p => <ProcessStep key={p.step} step={p.step} body={p.body} c={c} accentBorder={brand.primary} />)}
+          </div>
+        </div>
+
+        {/* ── ARCHITECTURE ── */}
+        <div className="section-block">
+          <SectionHeading num="06" title="How It's Built" c={c} />
+          <div className="grid md:grid-cols-3 gap-4">
+            {[
+              { layer: 'Interface',     value: 'React 19 · TypeScript · Vite', detail: 'Radix UI primitives for accessible dialogs and menus, TanStack Query for data, zustand for state.' },
+              { layer: 'Domain',        value: 'Pure TypeScript',              detail: 'Astronomy, time zones and interpretation rules with no UI or network code, so they are fully unit-tested.' },
+              { layer: 'Sun & moon',    value: 'Astronomy Engine',             detail: 'Runs on the device, so light calculations are instant and work offline.' },
+              { layer: 'Map',           value: 'MapLibre GL + OpenFreeMap',    detail: 'Loaded only when you open the map, which keeps the first load small.' },
+              { layer: 'API proxy',     value: 'Cloudflare Worker',            detail: 'Weather from Open-Meteo with MET Norway as fallback. Adds caching, validation and rate limiting, and keeps users’ IPs from the providers.' },
+              { layer: 'Testing',       value: 'Vitest · Playwright · axe-core', detail: 'Separate suites for unit, integration, end-to-end and accessibility testing.' },
+            ].map(s => (
+              <Card key={s.layer} c={c}>
+                <p className="text-[8px] uppercase font-mono tracking-[0.3em] mb-1" style={{ color: brand.primary }}>{s.layer}</p>
+                <p className="font-mono text-sm font-bold mb-2" style={{ color: c.text }}>{s.value}</p>
+                <p className="font-mono text-xs leading-relaxed" style={{ color: c.textMuted }}>{s.detail}</p>
+              </Card>
+            ))}
+          </div>
+        </div>
+
+        {/* ── WHAT'S NEXT ── */}
+        <div className="section-block">
+          <SectionHeading num="07" title="What's Next" c={c} />
+          <div className="grid md:grid-cols-3 gap-4">
+            {[
+              { l: 'Compare places',       d: 'Put two or three locations side by side for the same evening.' },
+              { l: 'Opportunity calendar', d: 'See the best upcoming windows for your profile across the whole outlook.' },
+              { l: 'Photo calculators',    d: 'Depth of field, exposure and star-trail helpers that use the same conditions.' },
+            ].map(x => (
+              <div key={x.l} className="border p-5" style={{ borderColor: c.border, background: c.cardBg }}>
+                <p className="text-[8px] uppercase font-mono tracking-widest mb-1" style={{ color: brand.primary }}>Planned</p>
+                <p className="font-mono text-xs font-bold mb-1" style={{ color: c.text }}>{x.l}</p>
+                <p className="font-mono text-xs leading-relaxed" style={{ color: c.textMuted }}>{x.d}</p>
               </div>
-            </LightboxTrigger>
+            ))}
           </div>
-        </StoryBlock>
+        </div>
 
-        <StoryBlock
-          id="engineering"
-          heading="Tested at 69.6° N, where polar night and midnight sun break naive sun math"
-        >
-          <div
-            className="space-y-4 text-base sm:text-[17px] leading-[1.7] max-w-[63ch]"
-            style={{ color: "var(--ink-secondary)" }}
-          >
-            <p>
-              Solar and lunar geometry runs on-device in pure TypeScript via
-              Astronomy Engine so light phases work offline. Weather forecasts
-              pass through a Cloudflare Worker that queries Open-Meteo with MET
-              Norway fallback, validates payloads, caches responses, and keeps
-              visitor IP addresses private.
+        {/* ── REFLECTION ── */}
+        <div className="section-block border-t pt-14" style={{ borderColor: c.border }}>
+          <SectionHeading num="08" title="Reflection" c={c} />
+          <div className="max-w-2xl space-y-4">
+            <p className="font-mono text-sm leading-relaxed" style={{ color: c.textMuted }}>
+              The hardest design decision was the one I kept saying no to: a single score. It would have made the app look simpler and the screenshots more exciting. Leaving it out meant the layout itself had to do the explaining, which is where the provenance tags and the shared time axis came from.
             </p>
-            <p>
-              Screen readers hear spoken phrases rather than raw symbols (so{" "}
-              <code className="font-tabular text-sm">-3°</code> reads as
-              &ldquo;minus 3 degrees Celsius&rdquo;). The codebase ships under
-              250 KB gzipped on first load and is covered by roughly 180 Vitest
-              unit and integration tests, 77 Playwright end-to-end runs,{" "}
-              <code className="font-tabular text-sm">axe-core</code> checks in
-              both themes, and edge tests for northern Lapland latitudes where
-              the sun does not rise in December or set in June.
+            <p className="font-mono text-sm leading-relaxed" style={{ color: c.textMuted }}>
+              Being the designer and the developer also changed how I designed. When I could see exactly where a forecast value came from, labelling its certainty stopped feeling like a nice extra and became the core of the interface.
             </p>
           </div>
-        </StoryBlock>
+          <p className="font-mono mt-10" style={{ fontSize: '10px', color: c.textFaint }}>
+            Weather data by Open-Meteo.com (CC BY 4.0) and MET Norway. Map © OpenFreeMap, OpenMapTiles and OpenStreetMap contributors. Astronomy by Astronomy Engine (MIT).
+          </p>
+        </div>
 
-        <StoryBlock
-          id="reflection"
-          heading="Saying no to a single headline number forced the layout to explain itself"
-        >
-          <div
-            className="space-y-4 text-base sm:text-[17px] leading-[1.7] max-w-[63ch]"
-            style={{ color: "var(--ink-secondary)" }}
-          >
-            <p>
-              Leaving out a headline photo score would have been easy to reverse
-              at any point: a big badge always makes marketing screenshots look
-              flashier. Keeping it out forced the shared time axis and
-              provenance tags to carry the clarity instead. Writing both the
-              astronomy rules and the UI myself changed how I think about
-              interface honesty: once you see where a forecast value comes from,
-              pretending all numbers share the same certainty stops feeling
-              acceptable.
-            </p>
-            <p className="text-xs pt-2" style={{ color: "var(--ink-muted)" }}>
-              Data sources: Open-Meteo.com (CC BY 4.0), MET Norway, OpenFreeMap,
-              OpenMapTiles, OpenStreetMap contributors, and Astronomy Engine.
-            </p>
-          </div>
-        </StoryBlock>
-      </CaseStudyBody>
-
-      <NextProjectNav currentSlug="valo" />
-    </article>
+        <ProjectNav
+          prev={{ label: 'EEG ADHD Thesis', href: '/projects/eeg-adhd' }}
+          next={{ label: 'Kajo', href: '/projects/kajo' }}
+          c={c}
+        />
+      </div>
+    </main>
   )
 }
