@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 export const metadata: Metadata = {
   title: 'Talos Care — Conversational AI Pre-Screening',
   description:
-    'UX engineering case study by Garv Malik. Talos Care is a multimodal conversational AI agent for sensitive health pre-screening, built with Groq API, Web Speech API, and browser-side storage. HTI.560, Tampere University.',
+    'Case study by Garv Malik. Talos Care is a chat and voice assistant that asks sensitive health questions before the appointment. The patient approves the summary, then shares it with the doctor by QR code.',
   alternates: { canonical: 'https://garvmalik.lol/projects/talos' },
   openGraph: {
     title: 'Talos Care — Garv Malik',

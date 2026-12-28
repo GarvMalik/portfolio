@@ -1,13 +1,13 @@
 "use client"
 import { useRef } from 'react'
-import Image from 'next/image'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/dist/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 import {
   useTheme, T,
   ThemeToggle, SiteNav, BackButton, ProjectNav,
-  Stat, SectionHeading, ProcessStep, Card, Tag, SkipLink, LightboxImage,
+  Stat, SectionHeading, Card, Tag, SkipLink,
+  Glance, Decision, PhoneShot, ScreenStrip, Figure,
 } from '../_shared'
 
 if (typeof window !== 'undefined') gsap.registerPlugin(ScrollTrigger)
@@ -34,6 +34,12 @@ const TALOS_BRAND_LIGHT = {
   glow: 'rgba(56,102,65,0.22)',
 }
 
+// The doctor's view in the live app, filled with made-up sample data. The whole
+// summary sits in the URL fragment, so this link needs no backend or API key.
+const SAMPLE_SUMMARY = 'https://garvmalik.github.io/talos-app/html/view-summary.html#N4IglgJiBcIAoBUC0BlAggWTgGQKIgBoQIBDAFwFMYQUSBbABwBsKACUskwkMsMl6ijIAnCgGcxSAEoUm5ChFYoWFBqzjCA9gCMWdMdwB2mygegBteOTAVDZVqIabhZMaxGaArrrYAzEkxMYIYA5qwkYipqmoasdJpi9oZgIQAWrqy+zuHaXvZkqaJsAO4UFADWYgSsQYblCu6arImiEjl5rMXO5QB03HDWtvYQ4gDGwmDa4u5gohCG4m4QnhOh7qlspACe4YaKTJqlwqyjMaNDwtYx1ZeUihFxmiO3FH1EA7xDrMam4c10ARYxxIDAYFF4lHWJFinjEngCu0UqQeo2h50CDTEmjobCxozACOY0LEbysnzsrGRbhENkUFAAbrZgmFigFKtViqkwKNUpTZNFYlicewSFsSf1BhSGKJfBRhHNviZGrsxEd1mwAI6ecS8GLtTz2AKnVKaJisWGvEAAXSIJBCVFgAGYACzcHEQblXQxmEAAORibEczjuIAAvkA'
+
+const link = 'underline underline-offset-4 hover:opacity-70 transition-opacity'
+
 export default function TalosCare() {
   const container = useRef<HTMLDivElement>(null)
   const { theme, toggle } = useTheme()
@@ -48,7 +54,7 @@ export default function TalosCare() {
     const reduced = typeof window !== 'undefined'
       && window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (reduced) {
-      gsap.set(['.project-hero-title span', '.project-fade-in', '.section-block'], { clearProps: 'all' })
+      gsap.set(['.project-hero-title span', '.project-fade-in', '.section-block'], { clearProps: 'transform,opacity' })
       return
     }
     gsap.fromTo('.project-hero-title span',
@@ -94,7 +100,7 @@ export default function TalosCare() {
         />
 
         {/* Decorative ECG / heartbeat line — visual nod to health/clinical context */}
-        <div className="absolute right-6 md:right-16 top-24 md:top-28 pointer-events-none opacity-25 z-0" aria-hidden="true">
+        <div className="hidden md:block absolute right-16 top-28 pointer-events-none opacity-25 z-0" aria-hidden="true">
           <svg width="280" height="80" viewBox="0 0 280 80" fill="none" xmlns="http://www.w3.org/2000/svg">
             <polyline
               points="0,40 30,40 45,40 55,10 65,70 75,20 85,55 95,40 130,40 160,40 175,40 185,15 195,65 205,25 215,50 225,40 280,40"
@@ -139,7 +145,7 @@ export default function TalosCare() {
           className="project-fade-in font-mono text-sm max-w-xl leading-relaxed mb-6 relative z-10"
           style={{ color: c.textMuted }}
         >
-          A multimodal conversational AI that helps patients disclose sensitive health information before a doctor's appointment — without the fear of human judgment.
+          <span style={{ color: c.text }}>Some symptoms are hard to say out loud.</span> Talos is a chat and voice assistant that asks sensitive health questions before the appointment. The patient reads and approves a summary, then shows it to the doctor as a QR code.
         </p>
         <div className="project-fade-in flex flex-wrap gap-2 mb-8 relative z-10">
           {['Conversational UX', 'Voice Design', 'AI Integration', 'Accessibility', 'Figma', 'JavaScript'].map(tag => (
@@ -170,110 +176,48 @@ export default function TalosCare() {
             GitHub →
           </a>
         </div>
+        <p className="project-fade-in font-mono text-xs leading-relaxed max-w-xl mt-5 relative z-10" style={{ color: c.textMuted }}>
+          The AI chat needs a free Groq key, which I don&apos;t publish. No key? <a href={SAMPLE_SUMMARY} target="_blank" rel="noopener noreferrer" className={link} style={{ color: brand.secondary }}>Open a sample of what the doctor sees</a>, or <a href="mailto:thegarvmalik@gmail.com" className={link} style={{ color: brand.secondary }}>ask me for a walkthrough</a>.
+        </p>
       </section>
 
       {/* ── META ── */}
       <section className={`grid grid-cols-2 md:grid-cols-4 border-b ${tr}`} style={{ borderColor: c.border }}>
         {[
-          { label: 'Role',     value: 'UX Engineer & System Architect' },
-          { label: 'Course',   value: 'HTI.560 · Jan – May 2026'       },
-          { label: 'Tools',    value: 'Figma · Groq API · Web Speech API · JavaScript' },
-          { label: 'Team',     value: 'Harshith Arava, Vishakha Thakur, Donya Davoodi' },
+          { label: 'Role',     value: 'UX engineer & system architect' },
+          { label: 'Team',     value: 'Four students, with Harshith Arava, Vishakha Thakur and Donya Davoodi' },
+          { label: 'Course',   value: 'HTI.560 Conversational AI · Jan – May 2026' },
+          { label: 'Tools',    value: 'Figma · JavaScript · Groq API · Web Speech API' },
         ].map((s, i) => (
-          <div key={s.label} className={`px-6 md:px-12 ${tr} ${i < 3 ? 'border-r' : ''}`}
+          <div key={s.label} className={`px-6 md:px-12 ${tr} ${i % 2 === 0 ? 'border-r' : ''} ${i === 1 ? 'md:border-r' : ''}`}
             style={{ borderColor: c.border }}>
             <Stat label={s.label} value={s.value} c={c} />
           </div>
         ))}
       </section>
 
-      {/* ── LIVE APP BANNER ── */}
-      <div
-        className={`flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 px-6 md:px-16 py-7 border-b ${tr}`}
-        style={{ borderColor: c.border, background: theme === 'dark' ? 'rgba(56,102,65,0.07)' : 'rgba(56,102,65,0.04)' }}
-      >
-        <div className="flex-1 min-w-0">
-          <p className="text-[8px] uppercase font-mono tracking-[0.3em] mb-2" style={{ color: brand.secondary }}>
-            Live Deployment · GitHub Pages
-          </p>
-          <p className="font-mono text-xs leading-relaxed max-w-lg" style={{ color: c.textMuted }}>
-            The app is hosted and fully navigable. The AI screening chat requires a{' '}
-            <span style={{ color: c.text }}>Groq API key</span> — not embedded for security reasons.
-            To try it: paste your key in the app's Settings, or{' '}
-            <a
-              href="mailto:thegarvmalik@gmail.com"
-              className="underline hover:opacity-70 transition-opacity"
-              style={{ color: brand.secondary }}
-            >
-              contact Garv
-            </a>{' '}
-            for a live walkthrough.
-          </p>
-        </div>
-        <a
-          href="https://garvmalik.github.io/talos-app/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex-shrink-0 font-mono text-xs uppercase tracking-[0.18em] px-5 py-2.5 border transition-colors hover:opacity-70"
-          style={{ borderColor: brand.secondary, color: brand.secondary }}
-        >
-          Open Live App ↗
-        </a>
-      </div>
+      {/* ── AT A GLANCE ── */}
+      <Glance c={c} accent={brand.secondary} items={[
+        { label: 'Problem', text: 'Patients hold back details about mental health, substance use or sex because they fear being judged. A short appointment leaves little time to build trust.' },
+        { label: 'My part', text: 'The system architecture, the AI integration, the prompts that shape the conversation, and deployment. After the course I kept building: QR handoff, ten languages and an accessibility pass.' },
+        { label: 'Result',  text: 'A working web app, demonstrated live to the course staff. It has not been tested with patients yet, and that is the next step.' },
+      ]} />
 
-      {/* ── APP SCREENSHOTS ── */}
-      <div className={`border-b ${tr}`} style={{ borderColor: c.border }}>
-        <div className="px-6 md:px-16 pt-12 pb-14">
-          <p className="text-[8px] uppercase font-mono tracking-[0.3em] mb-1" style={{ color: brand.secondary }}>
-            App Screens
-          </p>
-          <p className="font-mono text-[10px] mb-8" style={{ color: c.textFaint }}>
-            Real screens from the deployed application — scroll to explore
-          </p>
-
-          {/* Horizontal scroll strip */}
-          <div
-            className="flex gap-4 overflow-x-auto pb-2"
-            style={{ scrollSnapType: 'x mandatory', msOverflowStyle: 'none', scrollbarWidth: 'none' }}
-          >
-            {[
-              { file: 'home.png',              label: 'Home' },
-              { file: 'chat-welcome.png',      label: 'Chat — Start' },
-              { file: 'chat-typing.png',       label: 'Chat — Input' },
-              { file: 'voice-thinking.png',    label: 'Voice — Thinking' },
-              { file: 'voice-listening.png',   label: 'Voice — Listening' },
-              { file: 'chat-conversation.png', label: 'Mid Session' },
-              { file: 'chat-summary.png',      label: 'Review Summary' },
-              { file: 'emergency.png',         label: 'Emergency' },
-              { file: 'settings.png',          label: 'Settings' },
-              { file: 'past-summaries.png',    label: 'Past Summaries' },
-            ].map(screen => (
-              <div key={screen.file} className="flex-shrink-0 flex flex-col gap-2.5" style={{ scrollSnapAlign: 'start' }}>
-                <LightboxImage src={`/talos/${screen.file}`} alt={screen.label} caption={screen.label}>
-                  <div
-                    className="overflow-hidden border"
-                    style={{ width: 175, height: 380, borderColor: c.border }}
-                  >
-                    <Image
-                      src={`/talos/${screen.file}`}
-                      alt={screen.label}
-                      width={175}
-                      height={380}
-                      loading="lazy"
-                      style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top', display: 'block' }}
-                    />
-                  </div>
-                </LightboxImage>
-                <p
-                  className="font-mono uppercase"
-                  style={{ fontSize: '8px', letterSpacing: '0.12em', color: c.textFaint, width: 175 }}
-                >
-                  {screen.label}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
+      {/* ── APP SCREENS ── */}
+      <div className={`border-b px-6 md:px-16 pt-12 pb-14 ${tr}`} style={{ borderColor: c.border }}>
+        <p className="font-mono text-xs mb-6" style={{ color: c.textMuted }}>
+          Screens from the working app. Scroll sideways, click to enlarge.
+        </p>
+        <ScreenStrip c={c} width={190} height={412} screens={[
+          { src: '/talos/home.png',              label: 'Home' },
+          { src: '/talos/chat-welcome.png',      label: 'First question' },
+          { src: '/talos/chat-conversation.png', label: 'End of the chat' },
+          { src: '/talos/voice-listening.png',   label: 'Voice mode' },
+          { src: '/talos/chat-summary.png',      label: 'Review the summary' },
+          { src: '/talos/qr-handoff.jpg',        label: 'Show the doctor' },
+          { src: '/talos/emergency.png',         label: 'Emergency contacts' },
+          { src: '/talos/settings.png',          label: 'Settings' },
+        ]} />
       </div>
 
       <div className="px-6 md:px-16 py-20 max-w-7xl mx-auto space-y-28">
@@ -281,493 +225,165 @@ export default function TalosCare() {
         {/* ── THE PROBLEM ── */}
         <div className="section-block">
           <SectionHeading num="01" title="The Problem" c={c} />
-          <div className="grid md:grid-cols-2 gap-10">
-            <div>
-              <p className="text-xl md:text-2xl font-black uppercase leading-tight tracking-tight mb-5"
-                style={{ color: c.text }}>
-                Patients lie to their doctors. Not out of malice — out of shame.
-              </p>
-              <blockquote className="border-l-2 pl-4 mt-6" style={{ borderColor: brand.primary }}>
-                <p className="font-mono text-sm italic" style={{ color: c.textMuted }}>
-                  "Patients are often more willing to disclose stigmatized information to a machine because it lacks the capacity to judge socially." — Blease, The BMJ, 2024
-                </p>
-              </blockquote>
-            </div>
-            <div className="space-y-4">
-              <p className="font-mono text-sm leading-relaxed" style={{ color: c.textMuted }}>
-                Sensitive symptoms — substance use, sexual health, mental health struggles — are routinely withheld or downplayed during clinical appointments. Patients fear moral judgment from doctors. Clinical time is limited; a 15-minute slot rarely builds the trust needed for honest disclosure.
-              </p>
-              <p className="font-mono text-sm leading-relaxed" style={{ color: c.textMuted }}>
-                This information gap leads to inaccurate diagnoses and worse care outcomes. The question was: could a carefully designed AI agent, positioned before the appointment, fix this?
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* ── RESEARCH & INSIGHTS ── */}
-        <div className="section-block">
-          <SectionHeading num="02" title="Research & Key Insights" c={c} />
-          <p className="font-mono text-sm leading-relaxed max-w-2xl mb-8" style={{ color: c.textMuted }}>
-            We grounded every design decision in academic literature on the Automaton Effect, ethical AI in healthcare, and patient-chatbot interaction styles.
-          </p>
-          <div className="grid md:grid-cols-2 gap-4 mb-8">
-            {[
-              {
-                title: 'The Automaton Effect',
-                text: 'Research by Blease (2024) confirms patients disclose more sensitive information to machines than to clinicians, precisely because the machine cannot socially judge them.',
-              },
-              {
-                title: 'Fake Empathy Backfires',
-                text: 'CHI 2024 research by Lyu et al. showed that chatbots saying "I\'m so sorry for your pain" were perceived as creepy and insincere. Users preferred "Clinical Validation" — clear, task-focused acknowledgment.',
-              },
-              {
-                title: 'Autonomy is Non-Negotiable',
-                text: 'Ethical AI literature on mental health tools (JMIR 2025) found that explicit opt-out controls are critical — users need to feel in control, not interrogated.',
-              },
-              {
-                title: 'Users Are Emotionally Vulnerable',
-                text: 'Clinical environments involve anxiety, pain, and distraction. Interfaces must be high-contrast, forgiving of errors, and never force a yes/no binary on ambiguous symptoms.',
-              },
-            ].map((insight, i) => (
-              <Card key={i} c={c} accentBorder={brand.primary}>
-                <p className="text-[9px] uppercase font-mono tracking-widest mb-2" style={{ color: brand.secondary }}>{insight.title}</p>
-                <p className="font-mono text-sm leading-relaxed" style={{ color: c.textMuted }}>{insight.text}</p>
-              </Card>
-            ))}
-          </div>
-
-          {/* User personas */}
-          <div className="grid md:grid-cols-2 gap-4 mt-6">
-            {[
-              {
-                name: 'Anxious Alex',
-                age: '22',
-                context: 'Seeking advice on sexual health',
-                painPoints: ['Fear of moral judgment', 'Intimidated by authority figures'],
-                goals: ['Disclose symptoms accurately', 'Feel reassured of confidentiality'],
-              },
-              {
-                name: 'Private Patricia',
-                age: '65',
-                context: 'Experiencing early signs of cognitive decline',
-                painPoints: ['Deep embarrassment', 'Fear of losing independence'],
-                goals: ['Slow-paced, patient interaction', 'Explain symptoms in her own words'],
-              },
-            ].map((persona) => (
-              <div key={persona.name} className="border p-5 transition-colors duration-300" style={{ borderColor: c.border, background: c.cardBg }}>
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="w-8 h-8 rounded-full flex items-center justify-center text-xs font-black"
-                    style={{ background: brand.primary + '33', color: brand.secondary }}>
-                    {persona.name.charAt(0)}
-                  </div>
-                  <div>
-                    <p className="font-mono text-sm font-bold" style={{ color: c.text }}>{persona.name}</p>
-                    <p className="text-[9px] uppercase font-mono tracking-[0.25em]" style={{ color: c.textFaint }}>Age {persona.age} · {persona.context}</p>
-                  </div>
-                </div>
-                <div className="grid grid-cols-2 gap-4">
-                  <div>
-                    <p className="text-[8px] uppercase font-mono tracking-widest mb-2" style={{ color: brand.primaryText }}>Pain Points</p>
-                    {persona.painPoints.map(p => (
-                      <p key={p} className="font-mono text-xs leading-relaxed mb-1" style={{ color: c.textMuted }}>— {p}</p>
-                    ))}
-                  </div>
-                  <div>
-                    <p className="text-[8px] uppercase font-mono tracking-widest mb-2" style={{ color: brand.secondary }}>Goals</p>
-                    {persona.goals.map(g => (
-                      <p key={g} className="font-mono text-xs leading-relaxed mb-1" style={{ color: c.textMuted }}>— {g}</p>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* ── DESIGN PROCESS ── */}
-        <div className="section-block">
-          <SectionHeading num="03" title="Design Process" c={c} />
-          <div className="space-y-8">
-            {[
-              {
-                step: '01 — Literature Review & Concept',
-                body: 'Grounded the entire system in the Automaton Effect and established the ethical opt-out framework. Defined personas and scoped the system to pre-clinical screening — not diagnosis. The AI was never allowed to act like a doctor.',
-              },
-              {
-                step: '02 — Conversation Scripting',
-                body: 'Drafted dialogue trees for high-sensitivity conditions (anxiety, sexual health). Applied the "Clinical Validation" principle from CHI research — acknowledgment over fake empathy. Wrote the two-step closing protocol to ensure the AI always summarizes before ending.',
-              },
-              {
-                step: '03 — Interface Design in Figma',
-                body: 'Designed the full component library — the Voice Orb states, quick-reply button variants, the sticky action bar with persistent "Prefer not to answer" affordance, and the final PDF Review screen. High-contrast, forgiving, and mobile-first throughout.',
-              },
-              {
-                step: '04 — AI Integration & Prompt Engineering',
-                body: 'Connected the front-end to the Groq API (Llama-4-Scout) using strict JSON-mode prompting. This constrained the AI to ask exactly one question per turn, prevented unsolicited diagnoses, and reliably generated dynamic on-screen buttons alongside spoken responses.',
-              },
-              {
-                step: '05 — Voice UX & Error Handling',
-                body: 'Implemented the Web Speech API with custom pitch-shifting logic for three distinct voice personas. Designed multimodal fallback: if speech recognition confidence dropped below 60%, the system automatically switched to on-screen buttons, preventing dead ends.',
-              },
-              {
-                step: '06 — The Handoff Redesign',
-                body: 'The original plan emailed the summary to the doctor — until we asked one question: does any patient actually know their doctor\'s email address? Nobody does. We replaced the entire flow with a QR code: the summary is compressed into a link the doctor scans at the appointment, opening a clinical document on their own device. More realistic, and more private: the handoff itself uploads nothing.',
-              },
-            ].map(p => (
-              <ProcessStep key={p.step} step={p.step} body={p.body} c={c} accentBorder={brand.primary} />
-            ))}
-          </div>
-        </div>
-
-        {/* ── CONVERSATION DEMO ── */}
-        <div className="section-block">
-          <SectionHeading num="03.5" title="Sample Dialogue" c={c} />
-          <p className="font-mono text-sm leading-relaxed max-w-2xl mb-8" style={{ color: c.textMuted }}>
-            A real exchange from the anxiety pre-screening flow. Notice the agent never forces a yes/no — it always offers an escape hatch.
-          </p>
-          <div className="grid md:grid-cols-2 gap-6">
-            {/* Scenario 1 */}
-            <div className="border rounded-sm overflow-hidden" style={{ borderColor: c.border }}>
-              <div className="px-4 py-2 border-b flex items-center gap-2" style={{ borderColor: c.border, background: c.cardBg }}>
-                <div className="w-2 h-2 rounded-full" style={{ background: brand.primary }} />
-                <span className="font-mono text-[9px] uppercase tracking-[0.25em]" style={{ color: brand.secondary }}>
-                  Scenario 1 — Low Energy Screening
-                </span>
-              </div>
-              <div className="p-4 space-y-3">
-                {[
-                  { role: 'agent',  text: 'Have you felt significantly lower energy than usual in the past two weeks?' },
-                  { role: 'user',   text: 'I guess… maybe? I don\'t know if it\'s medical.' },
-                  { role: 'agent',  text: 'It can be hard to tell. Would you like to select "Unsure", or describe how it affects your daily routine?' },
-                  { role: 'user',   text: 'I\'ve just been sleeping more than usual.' },
-                  { role: 'agent',  text: 'I\'ve noted that. Thank you — that\'s helpful context for your doctor.' },
-                ].map((msg, i) => (
-                  <div key={i} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
-                    <div
-                      className="max-w-[80%] px-3 py-2 rounded-sm font-mono text-xs leading-relaxed"
-                      style={{
-                        background: msg.role === 'agent' ? `${brand.primary}18` : c.cardBg,
-                        color: c.textMuted,
-                        border: `1px solid ${msg.role === 'agent' ? brand.primary + '40' : c.border}`,
-                      }}
-                    >
-                      <span className="text-[8px] uppercase tracking-widest block mb-1"
-                        style={{ color: msg.role === 'agent' ? brand.secondary : c.textFaint }}>
-                        {msg.role === 'agent' ? 'Talos' : 'Patient'}
-                      </span>
-                      {msg.text}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Scenario 2 */}
-            <div className="border rounded-sm overflow-hidden" style={{ borderColor: c.border }}>
-              <div className="px-4 py-2 border-b flex items-center gap-2" style={{ borderColor: c.border, background: c.cardBg }}>
-                <div className="w-2 h-2 rounded-full" style={{ background: brand.secondary }} />
-                <span className="font-mono text-[9px] uppercase tracking-[0.25em]" style={{ color: brand.secondary }}>
-                  Scenario 2 — Mood & Social Withdrawal
-                </span>
-              </div>
-              <div className="p-4 space-y-3">
-                {[
-                  { role: 'agent', text: 'I need to ask a few questions about how your mood has been recently. You can skip any question if you prefer.' },
-                  { role: 'user',  text: 'Okay.' },
-                  { role: 'agent', text: 'Have you been avoiding social situations or daily activities more than usual?' },
-                  { role: 'user',  text: 'Maybe… I just feel tired all the time.' },
-                  { role: 'agent', text: 'That is okay. Would you like to describe what has felt difficult lately, or select "Unsure"?' },
-                  { role: 'user',  text: 'I think talking to people feels exhausting.' },
-                  { role: 'agent', text: 'I\'ve noted that. Your doctor will have this context before your appointment.' },
-                ].map((msg, i) => (
-                  <div key={i} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
-                    <div
-                      className="max-w-[80%] px-3 py-2 rounded-sm font-mono text-xs leading-relaxed"
-                      style={{
-                        background: msg.role === 'agent' ? `${brand.primary}18` : c.cardBg,
-                        color: c.textMuted,
-                        border: `1px solid ${msg.role === 'agent' ? brand.primary + '40' : c.border}`,
-                      }}
-                    >
-                      <span className="text-[8px] uppercase tracking-widest block mb-1"
-                        style={{ color: msg.role === 'agent' ? brand.secondary : c.textFaint }}>
-                        {msg.role === 'agent' ? 'Talos' : 'Patient'}
-                      </span>
-                      {msg.text}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* Design note */}
-          <div className="mt-6 border-l-2 pl-4 py-1" style={{ borderColor: brand.tertiary }}>
-            <p className="font-mono text-xs leading-relaxed" style={{ color: c.textMuted }}>
-              <span className="font-bold" style={{ color: brand.tertiary }}>Design note — </span>
-              The agent never says "I'm sorry you're going through this." It says "I've noted that." Clinical validation over performed empathy. CHI 2024 research showed the neutral bot was consistently rated more trustworthy.
+          <div className="grid md:grid-cols-2 gap-10 md:gap-16">
+            <p className="text-xl md:text-2xl font-black uppercase leading-tight tracking-tight" style={{ color: c.text }}>
+              People leave things out when they talk to a doctor. Often the reason is shame.
             </p>
+            <div className="space-y-4 font-mono text-sm leading-relaxed" style={{ color: c.textMuted }}>
+              <p>
+                People already tell AI tools things they find hard to say, and{' '}
+                <a href="https://doi.org/10.1136/bmj.s124" target="_blank" rel="noopener noreferrer" className={link} style={{ color: brand.secondary }}>an editorial in The BMJ</a>{' '}
+                argues that clinicians need to adapt.
+              </p>
+              <p>
+                We asked whether an assistant could collect those details before the appointment, without judging, without diagnosing, and with the patient in control of what the doctor sees.
+              </p>
+            </div>
           </div>
         </div>
 
-        {/* ── THE SOLUTION ── */}
+        {/* ── DECISIONS ── */}
         <div className="section-block">
-          <SectionHeading num="04" title="The Solution" c={c} />
-          <p className="font-mono text-sm leading-relaxed max-w-2xl mb-10" style={{ color: c.textMuted }}>
-            A multimodal conversational web app with no backend of its own. Every design decision was driven by one constraint: the patient must always feel in control, never interrogated.
-          </p>
+          <SectionHeading num="02" title="Four Decisions That Shaped It" c={c} />
+          <div className="space-y-20 md:space-y-24">
 
-          {/* Core principles */}
-          <div className="grid md:grid-cols-3 gap-4 mb-10">
-            {[
-              {
-                principle: 'Neutral-Supportive Persona',
-                desc: 'Clinical validation over fake empathy. The agent acknowledges inputs clearly without performing emotions it cannot actually have.',
-                accent: brand.primaryText,
-              },
-              {
-                principle: 'Explicit Autonomy',
-                desc: 'A persistent "Prefer not to answer" button is always visible. Every sensitive topic opens with a reminder that skipping is always an option.',
-                accent: brand.secondary,
-              },
-              {
-                principle: 'No Dead Ends',
-                desc: 'Speech recognition failure, hesitation, or ambiguity never ends the conversation — the system always offers a clear next step.',
-                accent: brand.tertiary,
-              },
-            ].map((p) => (
-              <Card key={p.principle} c={c} accentBorder={p.accent}>
-                <div className="w-6 h-[2px] mb-4" style={{ background: p.accent }} />
-                <p className="text-[9px] uppercase font-mono tracking-widest mb-2" style={{ color: p.accent }}>{p.principle}</p>
-                <p className="font-mono text-xs leading-relaxed" style={{ color: c.textMuted }}>{p.desc}</p>
-              </Card>
-            ))}
-          </div>
+            <Decision c={c} title="Acknowledge the answer. Don’t perform sympathy."
+              media={<PhoneShot c={c} src="/talos/voice-listening.png" width={658} height={1434}
+                alt="Talos voice mode. Talos says: Thanks for sharing. How long have you been experiencing this decrease in appetite?"
+                caption="Voice mode: a short acknowledgement, then the next question." />}>
+              <p>
+                In <a href="https://doi.org/10.1145/3613904.3641913" target="_blank" rel="noopener noreferrer" className={link} style={{ color: brand.secondary }}>a CHI 2024 study with 33 clinic patients</a>, an AI chatbot sometimes used so much empathetic language that it seemed insincere.
+              </p>
+              <p>
+                So Talos keeps it short. It says &ldquo;I understand&rdquo; or &ldquo;Thanks for sharing&rdquo;, and moves on. It doesn&apos;t claim feelings it can&apos;t have.
+              </p>
+            </Decision>
 
-          {/* Key features */}
-          <div className="grid md:grid-cols-2 gap-5">
-            {[
-              {
-                feature: 'Voice Orb with Silence Detection',
-                desc: 'A continuous listening interface with distinct visual states — idle, listening, processing. Silence detection automatically stops recording, removing the need to tap a button.',
-              },
-              {
-                feature: 'Dynamic Quick-Reply Buttons',
-                desc: 'The Groq LLM generates context-aware on-screen buttons for each question in real time via JSON prompting. Users can tap or speak — both inputs are equally first-class.',
-              },
-              {
-                feature: 'Two-Step Closing Protocol',
-                desc: 'Before any session ends, the AI is forced to produce a structured summary and ask for the patient\'s final confirmation. Nothing gets submitted without explicit patient approval.',
-              },
-              {
-                feature: 'QR Clinical Handoff',
-                desc: 'The summary is compressed into the URL fragment of a shareable link — the doctor scans a QR code and a clinical document opens on their own device. Browsers never send fragments to a server, so the handoff itself uploads nothing.',
-              },
-            ].map((f, i) => (
-              <Card key={i} c={c} accentBorder={brand.primary}>
-                <p className="text-[9px] uppercase font-mono tracking-widest mb-2" style={{ color: brand.secondary }}>{f.feature}</p>
-                <p className="font-mono text-xs leading-relaxed" style={{ color: c.textMuted }}>{f.desc}</p>
-              </Card>
-            ))}
+            <Decision c={c} flip title="Never force a yes or a no."
+              media={<PhoneShot c={c} src="/talos/chat-welcome.png" width={658} height={1434}
+                alt="First chat screen with suggested answers Anxiety, Feeling down, Sleep issues and Stress, and the buttons Prefer not to answer and Skip this question"
+                caption="Suggested answers above, two ways out below." />}>
+              <p>
+                &ldquo;I guess… maybe?&rdquo; is a normal answer to a health question. Every question comes with two to four suggested answers and a text field, so nobody has to find the right words first.
+              </p>
+              <p>
+                In the text chat, &ldquo;Prefer not to answer&rdquo; and &ldquo;Skip this question&rdquo; stay on screen the whole time. The first message also says that skipping is fine.
+              </p>
+            </Decision>
+
+            <Decision c={c} title="Talos asks. It doesn’t diagnose."
+              media={
+                <figure>
+                  <div className="border p-6 space-y-4" style={{ borderColor: c.border, background: c.cardBg }}>
+                    {[
+                      ['Single focus', 'Ask exactly ONE question at a time.'],
+                      ['Zero diagnosis', 'Do not label conditions. Focus on symptoms, feelings, and intensity.'],
+                      ['Crisis safety', 'If self-harm is mentioned, provide emergency contacts immediately, then continue.'],
+                      ['Handling refusals', 'If they skip, say “No problem, let’s move on” and ask the next point.'],
+                    ].map(([k, v]) => (
+                      <div key={k} className="border-l-2 pl-4" style={{ borderColor: brand.secondary }}>
+                        <p className="font-mono text-[11px] uppercase tracking-widest mb-1" style={{ color: brand.secondary }}>{k}</p>
+                        <p className="font-mono text-sm leading-relaxed" style={{ color: c.text }}>{v}</p>
+                      </div>
+                    ))}
+                  </div>
+                  <figcaption className="font-mono text-[11px] leading-relaxed mt-3" style={{ color: c.textMuted }}>Four of the rules in the prompt that runs the live app.</figcaption>
+                </figure>
+              }>
+              <p>
+                The hardest part was the line between collecting information and giving medical advice. I wrote that line into the prompt as rules, and revised them many times while we built the chat.
+              </p>
+              <p>
+                Complex medical questions are passed back to the professional. Emergency numbers have their own screen, one tap from home.
+              </p>
+            </Decision>
+
+            <Decision c={c} flip title="Nobody knows their doctor’s email."
+              media={<PhoneShot c={c} src="/talos/qr-handoff.jpg" width={786} height={1713}
+                alt="Handoff screen titled Show This To Your Doctor, with a QR code and options to share a link, copy it or download a PDF"
+                caption="The handoff screen, with sample data." />}>
+              <p>
+                Our plan was to email the summary to the doctor. Then we asked a simple question: which patient knows that address? So I replaced email with a QR code that the doctor scans at the appointment.
+              </p>
+              <p>
+                The whole summary is packed into the link, in a part of the address that browsers never send to a server. The handoff uploads nothing.
+              </p>
+              <p>
+                <a href={SAMPLE_SUMMARY} target="_blank" rel="noopener noreferrer" className={link} style={{ color: brand.secondary }}>Open the doctor&apos;s view with sample data ↗</a>
+              </p>
+            </Decision>
+
+            <Figure c={c} src="/talos/doctor-view.jpg" width={1400} height={922}
+              alt="The doctor's view: a one-page clinical document titled Stress-Related Sleep Problems, with patient ID, age, medications and five short notes"
+              caption="What the doctor sees after scanning: one page, ready to print. Sample data." />
           </div>
         </div>
 
-        {/* ── TECHNICAL STACK ── */}
+        {/* ── UNDER THE HOOD ── */}
         <div className="section-block">
-          <SectionHeading num="05" title="Technical Stack" c={c} />
+          <SectionHeading num="03" title="Under the Hood" c={c} />
           <div className="grid md:grid-cols-3 gap-4">
             {[
-              {
-                layer: 'AI Engine',
-                value: 'Groq API (Llama-4-Scout)',
-                detail: 'Strict JSON-mode prompting. Constrained to one question per turn. Prevented from diagnosing.',
-              },
-              {
-                layer: 'Voice Engine',
-                value: 'Web Speech API + ElevenLabs',
-                detail: 'Custom pitch-shifting logic for Male, Female, and Neutral voice personas. Multimodal fallback at <60% confidence.',
-              },
-              {
-                layer: 'Frontend',
-                value: 'HTML / CSS / Vanilla JS',
-                detail: 'Deployed live via GitHub Pages. No framework dependencies — fast load, zero build overhead.',
-              },
-              {
-                layer: 'Data & Privacy',
-                value: 'localStorage + jsPDF',
-                detail: 'Summaries are stored in the browser and auto-deleted after 30 days. The PDF is generated in-browser and there is no database. Chat text and voice recordings are sent to Groq for AI processing, and spoken replies to ElevenLabs if that voice is enabled.',
-              },
-              {
-                layer: 'Clinical Handoff',
-                value: 'QR + Web Share + lz-string',
-                detail: 'Summary compressed into a URL fragment — fragments never touch a server. The doctor scans a QR and gets a print-ready clinical document instantly.',
-              },
-              {
-                layer: 'Design',
-                value: 'Figma',
-                detail: 'Full component library covering all interface states — orb, buttons, summaries, error states.',
-              },
-            ].map((s) => (
-              <Card key={s.layer} c={c}>
-                <p className="text-[8px] uppercase font-mono tracking-[0.3em] mb-1" style={{ color: brand.secondary }}>{s.layer}</p>
-                <p className="font-mono text-sm font-bold mb-2" style={{ color: c.text }}>{s.value}</p>
-                <p className="font-mono text-xs leading-relaxed" style={{ color: c.textMuted }}>{s.detail}</p>
+              { t: 'Conversation', d: 'Llama 4 Scout on Groq asks 15 to 20 questions. It replies in a fixed JSON format, so each answer also brings the buttons for the next question.' },
+              { t: 'Voice',        d: 'Whisper turns speech into text, and ElevenLabs or the browser’s own voice reads replies aloud. Listening stops by itself after about two seconds of silence.' },
+              { t: 'Privacy',      d: 'There is no database. Summaries stay in the browser and are deleted after 30 days. Chat text and recordings do go to Groq, and spoken replies to ElevenLabs if that voice is on.' },
+            ].map(x => (
+              <Card key={x.t} c={c} accentBorder={brand.primary}>
+                <h3 className="text-[11px] font-bold uppercase tracking-widest mb-3" style={{ color: brand.secondary, fontFamily: 'inherit', fontWeight: 800 }}>{x.t}</h3>
+                <p className="font-mono text-sm leading-relaxed" style={{ color: c.textMuted }}>{x.d}</p>
               </Card>
             ))}
           </div>
         </div>
 
-        {/* ── MY CONTRIBUTION ── */}
+        {/* ── WHO DID WHAT ── */}
         <div className="section-block">
-          <SectionHeading num="06" title="My Contribution" c={c} />
-          <div className="grid md:grid-cols-2 gap-5">
-            <Card c={c} accentBorder={brand.primary}>
-              <p className="text-[9px] uppercase font-mono tracking-[0.3em] mb-4" style={{ color: brand.primaryText }}>UX Engineer & System Architect</p>
-              <div className="space-y-2">
-                {[
-                  'System architecture — browser-side storage, no backend of our own',
-                  'QR clinical handoff design (lz-string URL encoding)',
-                  'Groq API integration and JSON-mode prompt engineering',
-                  'Constraining LLM to clinical-safe behaviour (no diagnosis)',
-                  'Multimodal voice state machine (orb, silence detection)',
-                  'UI localization across 10 languages, synced with Whisper + LLM',
-                  'Error handling for API rate limits with animated fallback UI',
-                  'GitHub deployment pipeline and live app delivery',
-                  'Figma component library for interaction states',
-                ].map(item => (
-                  <div key={item} className="flex items-start gap-2">
-                    <div className="w-1 h-1 rounded-full mt-2 flex-shrink-0" style={{ background: brand.primary }} />
-                    <p className="font-mono text-xs" style={{ color: c.textMuted }}>{item}</p>
-                  </div>
-                ))}
-              </div>
-            </Card>
-            <Card c={c}>
-              <p className="text-[9px] uppercase font-mono tracking-[0.3em] mb-4" style={{ color: brand.secondary }}>What I Learned</p>
-              <div className="space-y-3">
-                <p className="font-mono text-xs leading-relaxed" style={{ color: c.textMuted }}>
-                  Bridging UI design and live AI constraints is its own discipline. Writing prompts that produce predictable, safe, one-question-at-a-time clinical dialogue required weeks of iteration — not minutes.
-                </p>
-                <p className="font-mono text-xs leading-relaxed" style={{ color: c.textMuted }}>
-                  We underestimated the complexity of voice-to-text mode switching. State management for overlapping audio streams had to be fully rewritten mid-project to fix an audio collision bug.
-                </p>
-                <p className="font-mono text-xs leading-relaxed" style={{ color: c.textMuted }}>
-                  Designing for vulnerable users sharpens every instinct. Error messages, loading states, and fallback paths cannot be afterthoughts when the user might be anxious, in pain, or distracted.
-                </p>
-              </div>
-            </Card>
+          <SectionHeading num="04" title="Who Did What" c={c} />
+          <div className="grid md:grid-cols-2 gap-10 md:gap-16">
+            <div>
+              <h3 className="text-xl font-black uppercase tracking-tight mb-4" style={{ color: c.text, fontFamily: 'inherit', fontWeight: 800 }}>Me</h3>
+              <ul className="space-y-3 font-mono text-sm leading-relaxed list-disc pl-5" style={{ color: c.textMuted }}>
+                <li>In the course: system architecture, AI integration, prompt design and deployment.</li>
+                <li>After the course: the QR handoff, the interface in ten languages, an optional intake form, automatic deletion after 30 days, and an accessibility pass.</li>
+              </ul>
+            </div>
+            <div>
+              <h3 className="text-xl font-black uppercase tracking-tight mb-4" style={{ color: c.text, fontFamily: 'inherit', fontWeight: 800 }}>The team</h3>
+              <ul className="space-y-3 font-mono text-sm leading-relaxed list-disc pl-5" style={{ color: c.textMuted }}>
+                <li>Harshith Arava: front-end development and responsive styling.</li>
+                <li>Vishakha Thakur: voice output and error recovery.</li>
+                <li>Donya Davoodi: local storage, privacy and evaluation measures.</li>
+              </ul>
+            </div>
           </div>
         </div>
 
-        {/* ── OUTCOME ── */}
+        {/* ── LIMITS & NEXT ── */}
         <div className="section-block">
-          <SectionHeading num="07" title="Outcomes" c={c} />
-          <div className="grid md:grid-cols-3 gap-5 mb-8">
+          <SectionHeading num="05" title="What It Doesn’t Prove Yet" c={c} />
+          <div className="grid md:grid-cols-3 gap-4">
             {[
-              { stat: '15–20',  label: 'Questions per session',  desc: 'Strict LLM prompting kept the screening focused and clinically efficient.' },
-              { stat: '10 min', label: 'Live demo validated',    desc: 'Fully functional prototype demonstrated in real time to course faculty.' },
-              { stat: '0',      label: 'Servers of our own', desc: 'Summaries live in the browser, not in a database. The AI itself runs on Groq, so real clinical use would need a data-processing agreement or an on-device model.' },
-            ].map((o, i) => (
-              <Card key={i} c={c} accentBorder={brand.primary}>
-                <p className="text-3xl font-black mb-1" style={{ color: brand.primaryText }}>{o.stat}</p>
-                <p className="text-[9px] uppercase font-mono tracking-widest mb-3" style={{ color: c.text }}>{o.label}</p>
-                <p className="font-mono text-xs leading-relaxed" style={{ color: c.textMuted }}>{o.desc}</p>
+              { t: 'No patient testing', d: 'We don’t know yet whether people really share more with Talos. The next step is to compare it with a standard intake form and measure how easy it feels to open up.' },
+              { t: 'Skipping by voice',  d: 'Voice mode has no visible skip button. The patient has to say it, which is the wrong moment to ask for extra effort.' },
+              { t: 'Outside services',   d: 'The AI runs on a third-party service. A real clinic would need a data-processing agreement, or a model that runs on its own systems.' },
+            ].map(x => (
+              <Card key={x.t} c={c} accentBorder={brand.primary}>
+                <h3 className="text-[11px] font-bold uppercase tracking-widest mb-3" style={{ color: brand.secondary, fontFamily: 'inherit', fontWeight: 800 }}>{x.t}</h3>
+                <p className="font-mono text-sm leading-relaxed" style={{ color: c.textMuted }}>{x.d}</p>
               </Card>
             ))}
           </div>
-
-          <div className="border-l-2 pl-6 py-2" style={{ borderColor: brand.primary }}>
-            <p className="font-mono text-sm leading-relaxed" style={{ color: c.text }}>
-              The most significant design outcome: the AI was successfully constrained to never act as a doctor. It asks. It records. It hands off. That boundary — between data collection and clinical judgement — was the hardest design problem and the most important one to get right.
-            </p>
-          </div>
         </div>
 
-        {/* ── ROADMAP ── */}
-        <div className="section-block">
-          <SectionHeading num="08" title="What's Next" c={c} />
-          <p className="font-mono text-sm leading-relaxed max-w-2xl mb-8" style={{ color: c.textMuted }}>
-            The app is live and functional. These are the concrete next milestones planned for the clinical handoff phase.
-          </p>
-          <div className="grid md:grid-cols-2 gap-4">
-            {[
-              {
-                phase: 'Platform',
-                label: 'Progressive Web App',
-                detail: 'Service worker + manifest so patients can install Talos directly to their phone home screen. Offline caching keeps the UI functional without internet.',
-                status: 'Shipped',
-              },
-              {
-                phase: 'Platform',
-                label: 'Multilingual Support',
-                detail: 'Expanded from 3 to 10 languages. Whisper voice transcription, LLM responses, and the full UI all sync to the selected language.',
-                status: 'Shipped',
-              },
-              {
-                phase: 'Clinical',
-                label: 'Pre-Screening Intake Form',
-                detail: 'A dedicated optional form before the chat collects age, medications, and allergies. Frees the AI to focus purely on symptom screening.',
-                status: 'Shipped',
-              },
-              {
-                phase: 'Clinical',
-                label: 'QR Clinical Handoff',
-                detail: 'The summary travels inside a QR code / shareable link as a compressed URL fragment — the doctor scans it and a clinical document opens on their device. Replaced the original email plan: patients don\'t know their doctor\'s email.',
-                status: 'Shipped',
-              },
-              {
-                phase: 'Resilience',
-                label: 'Rate-Limit Error Handling',
-                detail: 'HTTP 429 responses trigger an animated banner with a live countdown timer and auto-retry logic — the user never hits a dead end due to API throttling.',
-                status: 'Shipped',
-              },
-              {
-                phase: 'Evaluation',
-                label: 'A/B Usability Study',
-                detail: 'Comparative test between Talos and a standard digital intake form, measuring "Ease of Disclosure" scores with real volunteers.',
-                status: 'Planned',
-              },
-            ].map((item) => (
-              <div key={item.label} className="border p-5 flex gap-4 transition-colors duration-300" style={{ borderColor: c.border, background: c.cardBg }}>
-                <div className="flex-shrink-0 mt-0.5">
-                  <div
-                    className="w-2 h-2 rounded-full mt-1"
-                    style={{ background: item.status === 'Shipped' ? brand.secondary : item.status === 'In progress' ? brand.tertiary : c.border }}
-                  />
-                </div>
-                <div>
-                  <div className="flex items-center gap-2 mb-1">
-                    <p className="text-[8px] uppercase font-mono tracking-widest" style={{ color: brand.secondary }}>{item.phase}</p>
-                    {item.status !== 'Planned' && (
-                      <span className="text-[7px] uppercase font-mono tracking-widest px-1.5 py-0.5 rounded-sm"
-                        style={{
-                          background: (item.status === 'Shipped' ? brand.secondary : brand.tertiary) + '22',
-                          color: item.status === 'Shipped' ? brand.secondary : brand.tertiary,
-                        }}>
-                        {item.status}
-                      </span>
-                    )}
-                  </div>
-                  <p className="font-mono text-xs font-bold mb-1" style={{ color: c.text }}>{item.label}</p>
-                  <p className="font-mono text-xs leading-relaxed" style={{ color: c.textMuted }}>{item.detail}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* ── REFLECTION ── */}
+        {/* ── LEARNED ── */}
         <div className="section-block border-t pt-14" style={{ borderColor: c.border }}>
-          <SectionHeading num="09" title="Reflection" c={c} />
-          <div className="max-w-2xl space-y-4">
-            <p className="font-mono text-sm leading-relaxed" style={{ color: c.textMuted }}>
-              Talos Care sits at the intersection of conversational UX, clinical ethics, and real AI implementation. Most portfolio projects exist as Figma prototypes. This one runs in a browser, speaks ten languages in a chosen voice, and hands the doctor a scannable clinical document without a database in between. The honest limit is that the AI runs on a third-party service, which a real clinic would have to solve before using it.
+          <SectionHeading num="06" title="What I Learned" c={c} />
+          <div className="max-w-2xl space-y-4 font-mono text-sm leading-relaxed" style={{ color: c.textMuted }}>
+            <p>
+              Writing a prompt is interaction design. Getting safe, predictable, one-question-at-a-time dialogue took weeks of small changes, not one good paragraph.
             </p>
-            <p className="font-mono text-sm leading-relaxed" style={{ color: c.textMuted }}>
-              Designing for patients who are afraid required a level of care I hadn't applied to consumer apps. Every label, every fallback message, every moment of silence had to be intentional. The research wasn't decoration — it was load-bearing. The "Neutral bot is more trustworthy than Empathetic bot" finding directly rewrote our scripting.
-            </p>
-            <p className="font-mono text-sm leading-relaxed" style={{ color: c.textMuted }}>
-              What I carry forward: the habit of designing the unhappy path with the same rigor as the happy path. And the understanding that in high-stakes interaction design, the system's limits are as important as its capabilities.
+            <p>
+              I now design the unhappy path as carefully as the happy one. When the user may be anxious or in pain, an error message or a loading state is part of the care.
             </p>
           </div>
         </div>

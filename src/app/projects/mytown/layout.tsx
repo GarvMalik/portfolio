@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 export const metadata: Metadata = {
   title: 'MyTown — Student Relocation Service',
   description:
-    'Product design case study by Garv Malik. MyTown helps international students navigate relocation to Finland — housing, services, and student community in one place.',
+    'Case study by Garv Malik. MyTown turns an international student’s first weeks in Finland into one ordered checklist, with local events and a support hub. Co-creation workshop, UI design and design system.',
   alternates: { canonical: 'https://garvmalik.lol/projects/mytown' },
   openGraph: {
     title: 'MyTown — Garv Malik',

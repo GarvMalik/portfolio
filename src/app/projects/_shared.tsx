@@ -611,3 +611,62 @@ export const Figure = ({ src, alt, caption, width, height, c }: {
     )}
   </figure>
 )
+
+// ─── At a glance ──────────────────────────────────────────────────────────────
+// Problem / my part / result, right under the hero, for readers who only have
+// a minute.
+export const Glance = ({ items, c, accent }: {
+  items: { label: string; text: string }[]
+  c: Tokens
+  accent: string
+}) => (
+  <section
+    aria-label="Project at a glance"
+    className="grid md:grid-cols-3 gap-8 md:gap-10 px-6 md:px-16 py-12 border-b transition-colors duration-300"
+    style={{ borderColor: c.border }}
+  >
+    {items.map(i => (
+      <div key={i.label} className="border-t-2 pt-4" style={{ borderColor: accent }}>
+        <h2 className="text-[11px] font-bold uppercase tracking-[0.2em] mb-3" style={{ color: accent, fontFamily: 'inherit', fontWeight: 800 }}>{i.label}</h2>
+        <p className="font-mono text-sm leading-relaxed" style={{ color: c.text }}>{i.text}</p>
+      </div>
+    ))}
+  </section>
+)
+
+// ─── Design decision ──────────────────────────────────────────────────────────
+// One decision, the reason for it, and the screen that shows it.
+export const Decision = ({ title, children, media, c, flip = false }: {
+  title: string
+  children: React.ReactNode
+  media: React.ReactNode
+  c: Tokens
+  flip?: boolean
+}) => (
+  <div className="grid md:grid-cols-2 gap-8 md:gap-16 items-center">
+    <div className={flip ? 'md:order-2' : ''}>
+      <h3 className="text-xl md:text-2xl font-black uppercase leading-tight tracking-tight mb-5" style={{ color: c.text, fontFamily: 'inherit', fontWeight: 800 }}>{title}</h3>
+      <div className="space-y-4 font-mono text-sm leading-relaxed max-w-xl" style={{ color: c.textMuted }}>{children}</div>
+    </div>
+    <div className={flip ? 'md:order-1' : ''}>{media}</div>
+  </div>
+)
+
+// ─── Phone screenshot ─────────────────────────────────────────────────────────
+export const PhoneShot = ({ src, alt, caption, width, height, c }: {
+  src: string
+  alt: string
+  caption: string
+  width: number
+  height: number
+  c: Tokens
+}) => (
+  <figure className="w-full max-w-[260px] mx-auto">
+    <LightboxImage src={src} alt={alt} caption={caption}>
+      <div className="overflow-hidden border rounded-2xl" style={{ borderColor: c.border }}>
+        <Image src={src} alt={alt} width={width} height={height} sizes="260px" loading="lazy" style={{ width: '100%', height: 'auto', display: 'block' }} />
+      </div>
+    </LightboxImage>
+    <figcaption className="font-mono text-[11px] leading-relaxed mt-3" style={{ color: c.textMuted }}>{caption}</figcaption>
+  </figure>
+)
