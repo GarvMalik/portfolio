@@ -7,7 +7,6 @@ import Link from 'next/link'
 // Fix: removed duplicate useTheme and T — now imported from _shared
 import { useTheme, T, ThemeToggle, useFocusTrap } from './projects/_shared'
 import FluidBackground from './cinematic/FluidBackground'
-import { playHomepageReveal, REVEAL_EVENT } from './cinematic/HomepageReveal'
 import { usePageTransition } from './cinematic/PageTransition'
 
 if (typeof window !== 'undefined') gsap.registerPlugin(ScrollTrigger)
@@ -486,12 +485,10 @@ export default function Home() {
     measure()
     window.addEventListener('resize', measure, { passive: true })
 
-    // The entrance animation clips letters with overflow:hidden. Blur bleeds
-    // past the glyph box, so release the clip once letters are revealed.
-    const releaseClip = setTimeout(() => {
-      letters.forEach(el => { el.style.overflow = 'visible' })
-      measure()
-    }, (sessionStorage.getItem('portfolioLoaderSeen') ? 0.6 : 2.7) * 1000 + 900)
+    // Letters are clipped by overflow:hidden; blur bleeds past the glyph
+    // box, so release the clip. Re-measure once the web font has swapped in.
+    letters.forEach(el => { el.style.overflow = 'visible' })
+    document.fonts?.ready.then(measure)
 
     const tick = () => {
       let settling = false
@@ -521,7 +518,6 @@ export default function Home() {
     hero.addEventListener('mousemove', onMove, { passive: true })
     hero.addEventListener('mouseleave', onLeave)
     return () => {
-      clearTimeout(releaseClip)
       hero.removeEventListener('mousemove', onMove)
       hero.removeEventListener('mouseleave', onLeave)
       window.removeEventListener('resize', measure)
@@ -529,39 +525,6 @@ export default function Home() {
       letters.forEach(el => { el.style.filter = ''; el.style.opacity = '' })
     }
   }, [isMobile, reduced])
-
-  // ── Cinematic reveal — the interface is born when the loader hands off ──
-  // LoaderController broadcasts REVEAL_EVENT at 1.8s (full cinematic) or
-  // ~0s (return-visit quick fade / reduced motion). Until then the reveal
-  // targets are pre-hidden so nothing shows through the dissolving veil.
-  useEffect(() => {
-    const scope = container.current
-    if (!scope) return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return // stays visible, no motion
-
-    let tl: gsap.core.Timeline | undefined
-    const targets = ['.cine-nav', '.cine-title', '.cine-desc', '.cine-cta', '.cine-deco']
-    const play = (fast: boolean) => { tl = playHomepageReveal(scope, { fast }) }
-
-    if (window.__cineRevealed) {
-      // Loader already finished (client-side navigation back to Home)
-      play(true)
-      return () => { tl?.kill() }
-    }
-
-    targets.forEach(t => gsap.set(scope.querySelectorAll(t), { opacity: 0 }))
-    const onReveal = (e: Event) => play(!!(e as CustomEvent).detail?.fast)
-    window.addEventListener(REVEAL_EVENT, onReveal, { once: true })
-    // Safety net — never leave the page hidden if the loader dies
-    const fallback = setTimeout(() => {
-      if (!window.__cineRevealed) targets.forEach(t => gsap.set(scope.querySelectorAll(t), { opacity: 1 }))
-    }, 4500)
-    return () => {
-      window.removeEventListener(REVEAL_EVENT, onReveal)
-      clearTimeout(fallback)
-      tl?.kill()
-    }
-  }, [])
 
   // ── Footer motion surface — one connected interactive environment ──
   // The cursor carries light: a bloom lags behind it (quickTo inertia),
@@ -691,9 +654,6 @@ export default function Home() {
       gsap.set(['.manifesto-sub', '.split-header', '.split-item', '.now-item', '.footer-email'], { opacity: 1, y: 0 })
       return
     }
-
-    // Hero entrance is owned by the cinematic loader — see the
-    // REVEAL_EVENT effect below (cinematic/HomepageReveal.ts).
 
     if (!isMobile) {
       // ── DESKTOP: full scrub parallax + pinning ──
@@ -852,7 +812,7 @@ export default function Home() {
 
       {/* ── NAVIGATION ──────────────────────────────────────────────────── */}
       <nav
-        className="cine-nav fixed top-0 left-0 right-0 z-50 flex justify-between items-center px-6 md:px-8 transition-colors duration-300"
+        className="fixed top-0 left-0 right-0 z-50 flex justify-between items-center px-6 md:px-8 transition-colors duration-300"
         aria-label="Site navigation"
         style={{
           background: c.navBg,
@@ -1044,12 +1004,12 @@ export default function Home() {
         <FluidBackground theme={theme} />
 
         <div className="absolute top-0 left-0 right-0 h-[1px]" style={{ background: c.border }} aria-hidden="true" />
-        <div className="cine-deco absolute top-16 left-6 md:left-10 text-[9px] uppercase font-mono italic tracking-[0.25em]" style={{ color: c.accentText }} aria-hidden="true">/ Home / P. 001</div>
+        <div className="absolute top-16 left-6 md:left-10 text-[9px] uppercase font-mono italic tracking-[0.25em]" style={{ color: c.accentText }} aria-hidden="true">/ Home / P. 001</div>
         <h1 className="sr-only">Garv Malik — UX/UI Designer specialising in research-led, accessible digital products. Based in Tampere, Finland.</h1>
 
 
         {/* Stacked name */}
-        <div className="hero-name-wrap cine-title flex flex-col items-start gap-0 relative z-10 w-full" aria-hidden="true">
+        <div className="hero-name-wrap flex flex-col items-start gap-0 relative z-10 w-full" aria-hidden="true">
           <div className="hero-garv">
             <LayeredText text="GARV"  className="text-[28vw] md:text-[21vw] leading-[0.82] font-black uppercase tracking-tighter" color={c.text} />
           </div>
@@ -1059,7 +1019,7 @@ export default function Home() {
         </div>
 
         {/* Role + tagline line */}
-        <div className="cine-desc relative z-10 flex flex-wrap items-center gap-3 mt-5 mb-1">
+        <div className="relative z-10 flex flex-wrap items-center gap-3 mt-5 mb-1">
           <span className="text-[10px] md:text-[11px] font-mono uppercase tracking-[0.28em]" style={{ color: c.textMuted }}>UX/UI Designer</span>
           <span className="text-[#ff4d00] opacity-50" aria-hidden="true">·</span>
           <span className="text-[10px] md:text-[11px] font-mono uppercase tracking-[0.28em]" style={{ color: c.textMuted }}>Research-led products</span>
@@ -1068,7 +1028,7 @@ export default function Home() {
         </div>
 
         {/* Hero CTAs */}
-        <div className="cine-cta relative z-10 flex flex-wrap items-center gap-4 mt-5 mb-2">
+        <div className="relative z-10 flex flex-wrap items-center gap-4 mt-5 mb-2">
           <a
             href="mailto:thegarvmalik@gmail.com"
             className="btn-fill-accent inline-flex items-center gap-2 px-5 py-2.5 border text-[10px] font-mono uppercase tracking-[0.2em] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff4d00] rounded-sm"
@@ -1088,10 +1048,10 @@ export default function Home() {
           </a>
         </div>
 
-        <div className="cine-deco absolute bottom-0 left-0 right-0 border-t" style={{ borderColor: c.border }}>
+        <div className="absolute bottom-0 left-0 right-0 border-t" style={{ borderColor: c.border }}>
           <Marquee items={MARQUEE_ITEMS} speed={35} textColor={c.textMuted} />
         </div>
-        <div className="cine-deco absolute bottom-16 left-6 md:left-16 flex items-center gap-3" aria-hidden="true">
+        <div className="absolute bottom-16 left-6 md:left-16 flex items-center gap-3" aria-hidden="true">
           <div className="w-6 h-6 rounded-full border flex items-center justify-center" style={{ borderColor: c.border }}>
             <span className="text-[8px]" style={{ color: c.textFaint }}>↓</span>
           </div>
@@ -1455,7 +1415,7 @@ export default function Home() {
       </section>
 
       {/* ── FOOTER — interactive motion surface ──
-          The loader's motion language, settled into calm: slow fluid
+          Calm motion: slow fluid
           layers idle underneath, a cursor-carried light with inertia,
           zone emphasis, and layered link interactions. */}
       <footer id="contact" className="footer-section min-h-screen flex flex-col justify-center px-6 md:px-16 border-t relative overflow-hidden transition-colors duration-300 scroll-mt-[52px]" style={{ background: c.bg, borderColor: c.border }} aria-label="Contact and social links">

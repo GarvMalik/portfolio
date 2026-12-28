@@ -132,11 +132,8 @@ html {
 }
 
 /* === CINEMATIC DESIGN TOKENS ===============================================
-   Brand palette for the loading cinematic + living background.
-   Change these and the whole sequence re-themes automatically. */
+   Brand palette for the living background and footer. */
 :root {
-  --cine-bg:        #050505;                 /* site dark background   */
-  --cine-bg-light:  #f5f2ec;                 /* site light background  */
   --cine-primary:   #ff4d00;                 /* brand orange           */
   --cine-secondary: #6a3cff;                 /* violet-blue secondary  */
   --cine-blue:      #2978ff;                 /* electric blue accent   */
@@ -245,7 +242,7 @@ html {
 .fluid-light .fluid-noise { opacity: 0.35; }
 
 /* === FOOTER MOTION SURFACE =================================================
-   The loader's energy, settled into a calm interactive environment.
+   A calm interactive environment.
    All layers are transform/opacity only; the cursor light is driven by
    GSAP quickTo so it lags the pointer with soft inertia. */
 

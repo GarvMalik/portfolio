@@ -1,7 +1,6 @@
 import type { Metadata } from "next"
 import { Bebas_Neue, JetBrains_Mono } from "next/font/google"
 import "./globals.css"
-import LoaderController from "./cinematic/LoaderController"
 import { PageTransitionProvider } from "./cinematic/PageTransition"
 
 const bebasNeue = Bebas_Neue({
@@ -87,12 +86,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col antialiased" suppressHydrationWarning>
-        {/*
-          LoaderController is a dynamic client component — it never runs on the
-          server, so it cannot crash SSR or block hydration. The site renders
-          normally underneath it while the loader plays on top.
-        */}
-        <LoaderController />
         <PageTransitionProvider>
           {children}
         </PageTransitionProvider>
