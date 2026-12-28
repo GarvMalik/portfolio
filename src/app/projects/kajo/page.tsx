@@ -99,7 +99,7 @@ export default function Kajo() {
         </div>
 
         <p className="project-fade-in mb-4 relative z-10 text-[9px] uppercase font-mono tracking-[0.3em]" style={{ color: brand.aurora }}>
-          Personal project · Solo design &amp; build · Nov – Dec 2026
+          Personal project · Designed and directed by me · Built with AI tools
         </p>
 
         <div className="overflow-hidden mb-8 relative z-10">
@@ -115,21 +115,21 @@ export default function Kajo() {
           <span style={{ color: c.text }}>Is it worth going outside tonight?</span> Kajo is a Northern Lights and viewing-weather outlook for Finland. It gives one clear answer, keeps the evidence one tap away, and never pretends to know more than the data does.
         </p>
         <div className="project-fade-in flex flex-wrap gap-2 mb-8 relative z-10">
-          {['Product Design', 'Design System', 'Data Visualisation', 'Accessibility', 'React', 'TypeScript'].map(tag => (
+          {['Product Design', 'Design System', 'Data Visualisation', 'Accessibility', 'AI-assisted build'].map(tag => (
             <Tag key={tag} label={tag} c={c} />
           ))}
         </div>
 
         <div className="project-fade-in flex flex-wrap gap-3 relative z-10">
           <a
-            href="https://www.figma.com/design/WWlCwzVc9l3vmAXdhkktKU/Kajo-Design-System?node-id=2-7"
+            href="https://kajo.garv-malik.workers.dev"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-3 px-5 py-2.5 text-[10px] font-mono uppercase tracking-[0.2em] transition-opacity duration-200 hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 rounded-sm"
             style={{ background: brand.aurora, color: theme === 'dark' ? '#070b14' : '#fff' }}
-            aria-label="Open the Kajo design system in Figma (opens in a new tab)"
+            aria-label="Open the Kajo live app (opens in a new tab)"
           >
-            Design System in Figma ↗
+            View Live App ↗
           </a>
           <a
             href="https://github.com/GarvMalik/kajo-aurora"
@@ -141,16 +141,26 @@ export default function Kajo() {
           >
             GitHub →
           </a>
+          <a
+            href="https://www.figma.com/design/WWlCwzVc9l3vmAXdhkktKU/Kajo-Design-System?node-id=2-7"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-3 px-5 py-2.5 border text-[10px] font-mono uppercase tracking-[0.2em] hover-brand hover-brand-border transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 rounded-sm"
+            style={{ borderColor: c.border, color: c.textMuted }}
+            aria-label="Open the Kajo design system in Figma (opens in a new tab)"
+          >
+            Figma →
+          </a>
         </div>
       </section>
 
       {/* ── META ── */}
       <section className={`grid grid-cols-2 md:grid-cols-4 border-b ${tr}`} style={{ borderColor: c.border }}>
         {[
-          { label: 'Role',     value: 'Solo: product design, design system & front-end' },
+          { label: 'Role',     value: 'Solo: product design and direction' },
           { label: 'Timeline', value: '27 Nov – 1 Dec 2026' },
           { label: 'Platform', value: 'Phone-first web app · installable PWA' },
-          { label: 'Tools',    value: 'Figma · React 19 · TypeScript · Cloudflare' },
+          { label: 'Tools',    value: 'Figma · Claude Code · React · Cloudflare' },
         ].map((s, i) => (
           <div key={s.label} className={`px-6 md:px-12 ${tr} ${i % 2 === 0 ? 'border-r' : ''} ${i === 1 ? 'md:border-r' : ''}`}
             style={{ borderColor: c.border }}>
@@ -333,7 +343,7 @@ export default function Kajo() {
         <div className="section-block">
           <SectionHeading num="05" title="Evidence, Not Vibes" c={c} />
           <p className="font-mono text-sm leading-relaxed max-w-2xl mb-8" style={{ color: c.textMuted }}>
-            Since clouds decide most nights, I backtested the cloud forecast before trusting it: 5 Finnish sites, 1,420 dark hours, forecasts issued 24 hours ahead. Combining the models beat every single model.
+            Since clouds decide most nights, I had the cloud forecast backtested before trusting it: 5 Finnish sites, 1,420 dark hours, forecasts issued 24 hours ahead. Combining the models beat every single model.
           </p>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
             {[
@@ -389,7 +399,7 @@ export default function Kajo() {
             <div className="space-y-8">
               {[
                 { step: 'Built from the code, not beside it', body: 'Every non-primitive variable has CSS code syntax matching the app’s tokens.css, and each has an explicit scope. The Tonight template is assembled only from component instances at 1280 px and 390 px.' },
-                { step: 'A decision worth telling', body: 'The code makes soft tints with CSS color-mix(), but Figma drops partial opacity on variable-bound fills inside instances. So I added alpha primitives and semantic “soft” tokens, such as status/positive-soft, that resolve correctly in both modes.' },
+                { step: 'A decision worth telling', body: 'The code makes soft tints with CSS color-mix(), but Figma drops partial opacity on variable-bound fills inside instances. So the system uses alpha primitives and semantic “soft” tokens, such as status/positive-soft, that resolve correctly in both modes.' },
                 { step: 'Shadows change mode too', body: 'Both elevation styles bind their shadow colour to variables, so even shadows change with Night vision.' },
                 { step: 'Audited to zero', body: 'Zero unbound solid paints, unstyled text layers, duplicate names or missing descriptions. The 21 gradients (logo, hero glow, skeleton) are a documented exception.' },
               ].map(p => <ProcessStep key={p.step} step={p.step} body={p.body} c={c} accentBorder={brand.aurora} />)}
@@ -403,7 +413,7 @@ export default function Kajo() {
           <div className="grid md:grid-cols-2 gap-10">
             <div className="space-y-4">
               <p className="font-mono text-sm leading-relaxed" style={{ color: c.textMuted }}>
-                I ran five structured audit rounds: data integrity, accessibility, feedback, flow simplification, visual polish, and a combined design, usability and technical review. Each round was fixed and re-verified with linting, type checks, unit tests and end-to-end tests before the next began.
+                I ran five structured audit rounds with AI tools: data integrity, accessibility, feedback, flow simplification, visual polish, and a combined design, usability and technical review. Each round was fixed and re-verified with linting, type checks, unit tests and end-to-end tests before the next began.
               </p>
               <p className="font-mono text-sm leading-relaxed" style={{ color: c.textMuted }}>
                 axe-core runs WCAG 2.2 AA checks on 8 of the 9 routes in both themes, plus the dialogs in red mode; the map is the one route left out. Layouts are checked for overflow at 320 px and 375 px.
@@ -428,6 +438,9 @@ export default function Kajo() {
         {/* ── ARCHITECTURE ── */}
         <div className="section-block">
           <SectionHeading num="08" title="How It's Built" c={c} />
+          <p className="font-mono text-sm leading-relaxed max-w-2xl mb-8" style={{ color: c.textMuted }}>
+            I made the design decisions: what the app should answer, how it should look, and what it should refuse to claim. AI tools, including Claude Code, wrote the code and helped with the audits and the Figma design system.
+          </p>
           <div className="grid md:grid-cols-3 gap-4">
             {[
               { layer: 'Engine', value: 'Pure TypeScript', detail: 'Night window and darkness, aurora activity models (OVATION, Kp, FMI magnetometers), multi-model cloud estimate, confidence logic and the cloud-gap finder. No network or DOM code, so it is fully unit-tested.' },
@@ -454,9 +467,8 @@ export default function Kajo() {
               Designing for the actual moment of use (dark, cold, gloves on) shaped more decisions than any visual trend did. Night vision, large targets and the answer-first layout all came from picturing someone standing in a snowy field at 23:00.
             </p>
           </div>
-          <div className="grid md:grid-cols-3 gap-4">
+          <div className="grid md:grid-cols-2 gap-4">
             {[
-              { l: 'Public deployment', d: 'Ship to Cloudflare Workers so it can be used for real this winter.' },
               { l: 'Server push alerts', d: 'Notify people when tonight’s outlook improves, without the app being open.' },
               { l: 'More calibration data', d: 'A full season across more sites, before any percentage is allowed on screen.' },
             ].map(x => (

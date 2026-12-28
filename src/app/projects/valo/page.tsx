@@ -96,7 +96,7 @@ export default function Valo() {
         />
 
         {/* Decorative half sun on a horizon — Valo's mark */}
-        <div className="absolute right-6 md:right-16 top-24 md:top-28 pointer-events-none opacity-60 z-0" aria-hidden="true">
+        <div className="hidden md:block absolute right-16 top-28 pointer-events-none opacity-60 z-0" aria-hidden="true">
           <svg width="200" height="120" viewBox="0 0 200 120" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M40 90 A60 60 0 0 1 160 90 Z" fill={VALO_BRAND.sun} opacity="0.85" />
             <line x1="10" y1="92" x2="190" y2="92" stroke={brand.ink} strokeWidth="6" strokeLinecap="round" />
@@ -109,7 +109,7 @@ export default function Valo() {
         </div>
 
         <p className="project-fade-in mb-4 relative z-10 text-[9px] uppercase font-mono tracking-[0.3em]" style={{ color: brand.primary }}>
-          Personal project · Solo design &amp; build · Nov 2026
+          Personal project · Designed and directed by me · Built with AI tools
         </p>
 
         <div className="overflow-hidden mb-8 relative z-10">
@@ -125,7 +125,7 @@ export default function Valo() {
           <span style={{ color: c.text }}>When will the light be right?</span> Valo puts the sun and moon next to the forecast sky on one timeline, and explains what that means for your kind of photography, without hiding the data behind a score. <em>Valo</em> is Finnish for &ldquo;light&rdquo;.
         </p>
         <div className="project-fade-in flex flex-wrap gap-2 mb-8 relative z-10">
-          {['Product Design', 'UX Research', 'Design System', 'Accessibility', 'React', 'TypeScript'].map(tag => (
+          {['Product Design', 'UX Research', 'Design System', 'Accessibility', 'AI-assisted build'].map(tag => (
             <Tag key={tag} label={tag} c={c} />
           ))}
         </div>
@@ -167,10 +167,10 @@ export default function Valo() {
       {/* ── META ── */}
       <section className={`grid grid-cols-2 md:grid-cols-4 border-b ${tr}`} style={{ borderColor: c.border }}>
         {[
-          { label: 'Role',     value: 'Solo: research, UX/UI, design system & development' },
+          { label: 'Role',     value: 'Solo: product design and direction' },
           { label: 'Timeline', value: 'Nov 2026 · first release 28 Nov' },
           { label: 'Platform', value: 'Responsive web app · installable PWA' },
-          { label: 'Tools',    value: 'Figma · React 19 · TypeScript · MapLibre' },
+          { label: 'Tools',    value: 'Figma · Claude Code · React · MapLibre' },
         ].map((s, i) => (
           <div key={s.label} className={`px-6 md:px-12 ${tr} ${i % 2 === 0 ? 'border-r' : ''} ${i === 1 ? 'md:border-r' : ''}`}
             style={{ borderColor: c.border }}>
@@ -254,7 +254,7 @@ export default function Valo() {
         <div className="section-block">
           <SectionHeading num="02" title="Design Principles" c={c} />
           <p className="font-mono text-sm leading-relaxed max-w-2xl mb-8" style={{ color: c.textMuted }}>
-            I wrote these into the product requirements before designing a single screen, and used them to settle every argument later.
+            These went into the product requirements before any screen was designed, and I used them to settle every argument later.
           </p>
           <div className="grid md:grid-cols-3 gap-4">
             {[
@@ -317,7 +317,7 @@ export default function Valo() {
                 Warm paper, graphite ink and hairlines instead of boxes. A cold fjord blue marks anything you can interact with, and amber is reserved for sunlight only. No gradients, no pill shapes, no decoration.
               </p>
               <p className="font-mono text-sm leading-relaxed" style={{ color: c.textMuted }}>
-                Instrument Sans with tabular figures carries the data; Newsreader, a serif, sets place names, times and headlines, which gives the app its almanac feel. After shipping, I reverse-engineered the production CSS tokens into a Figma library so design and code share one source of truth.
+                Instrument Sans with tabular figures carries the data; Newsreader, a serif, sets place names, times and headlines, which gives the app its almanac feel. After release, I used AI tools to turn the app’s CSS tokens into a Figma library, so design and code share one source of truth.
               </p>
             </div>
             <div>
@@ -398,6 +398,9 @@ export default function Valo() {
         {/* ── ARCHITECTURE ── */}
         <div className="section-block">
           <SectionHeading num="06" title="How It's Built" c={c} />
+          <p className="font-mono text-sm leading-relaxed max-w-2xl mb-8" style={{ color: c.textMuted }}>
+            I made the design decisions: one shared timeline, no single score, and a label showing how certain each value is. AI tools, including Claude Code, wrote the code and helped with testing and the Figma library.
+          </p>
           <div className="grid md:grid-cols-3 gap-4">
             {[
               { layer: 'Interface',     value: 'React 19 · TypeScript · Vite', detail: 'Radix UI primitives for accessible dialogs and menus, TanStack Query for data, zustand for state.' },
@@ -442,7 +445,7 @@ export default function Valo() {
               The hardest design decision was the one I kept saying no to: a single score. It would have made the app look simpler and the screenshots more exciting. Leaving it out meant the layout itself had to do the explaining, which is where the provenance tags and the shared time axis came from.
             </p>
             <p className="font-mono text-sm leading-relaxed" style={{ color: c.textMuted }}>
-              Being the designer and the developer also changed how I designed. When I could see exactly where a forecast value came from, labelling its certainty stopped feeling like a nice extra and became the core of the interface.
+              Directing the build as well as the design also changed how I designed. When I could see exactly where a forecast value came from, labelling its certainty stopped feeling like a nice extra and became the core of the interface.
             </p>
           </div>
           <p className="font-mono mt-10" style={{ fontSize: '10px', color: c.textFaint }}>
