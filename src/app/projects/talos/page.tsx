@@ -14,7 +14,8 @@ if (typeof window !== 'undefined') gsap.registerPlugin(ScrollTrigger)
 
 // Brand tokens — defined outside component to avoid recreation on every render
 const TALOS_BRAND = {
-  primary:   '#386641',   // deep forest green
+  primary:   '#386641',   // deep forest green — fills and large display type
+  primaryText: '#6fa87a', // same hue, lightened for small text on near-black
   secondary: '#5B9B43',   // lighter sage green
   tertiary:  '#A7C957',   // yellow-green accent
   bg:        '#080c08',   // near-black with green tint
@@ -25,8 +26,9 @@ const TALOS_BRAND = {
 // Light-theme variant — same hues, darkened for contrast on the cream background
 const TALOS_BRAND_LIGHT = {
   primary: '#26452c',
-  secondary: '#3e692e',
-  tertiary: '#72893b',
+  primaryText: '#26452c',
+  secondary: '#345a26',
+  tertiary: '#526329',
   bg: '#080c08',
   bgLight: '#F8F3E6',
   glow: 'rgba(56,102,65,0.22)',
@@ -365,7 +367,7 @@ export default function TalosCare() {
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <p className="text-[8px] uppercase font-mono tracking-widest mb-2" style={{ color: brand.primary }}>Pain Points</p>
+                    <p className="text-[8px] uppercase font-mono tracking-widest mb-2" style={{ color: brand.primaryText }}>Pain Points</p>
                     {persona.painPoints.map(p => (
                       <p key={p} className="font-mono text-xs leading-relaxed mb-1" style={{ color: c.textMuted }}>— {p}</p>
                     ))}
@@ -409,7 +411,7 @@ export default function TalosCare() {
               },
               {
                 step: '06 — The Handoff Redesign',
-                body: 'The original plan emailed the summary to the doctor — until we asked one question: does any patient actually know their doctor\'s email address? Nobody does. We replaced the entire flow with a QR code: the summary is compressed into a link the doctor scans at the appointment, opening a clinical document on their own device. More realistic, and more private — the data never touches a server.',
+                body: 'The original plan emailed the summary to the doctor — until we asked one question: does any patient actually know their doctor\'s email address? Nobody does. We replaced the entire flow with a QR code: the summary is compressed into a link the doctor scans at the appointment, opening a clinical document on their own device. More realistic, and more private: the handoff itself uploads nothing.',
               },
             ].map(p => (
               <ProcessStep key={p.step} step={p.step} body={p.body} c={c} accentBorder={brand.primary} />
@@ -512,7 +514,7 @@ export default function TalosCare() {
         <div className="section-block">
           <SectionHeading num="04" title="The Solution" c={c} />
           <p className="font-mono text-sm leading-relaxed max-w-2xl mb-10" style={{ color: c.textMuted }}>
-            A zero-backend, multimodal conversational web app. Every design decision was driven by one constraint: the patient must always feel in control, never interrogated.
+            A multimodal conversational web app with no backend of its own. Every design decision was driven by one constraint: the patient must always feel in control, never interrogated.
           </p>
 
           {/* Core principles */}
@@ -521,7 +523,7 @@ export default function TalosCare() {
               {
                 principle: 'Neutral-Supportive Persona',
                 desc: 'Clinical validation over fake empathy. The agent acknowledges inputs clearly without performing emotions it cannot actually have.',
-                accent: brand.primary,
+                accent: brand.primaryText,
               },
               {
                 principle: 'Explicit Autonomy',
@@ -559,7 +561,7 @@ export default function TalosCare() {
               },
               {
                 feature: 'QR Clinical Handoff',
-                desc: 'The summary is compressed into the URL fragment of a shareable link — the doctor scans a QR code and a clinical document opens on their own device. Fragments never reach a server, so patient data never leaves the patient\'s control.',
+                desc: 'The summary is compressed into the URL fragment of a shareable link — the doctor scans a QR code and a clinical document opens on their own device. Browsers never send fragments to a server, so the handoff itself uploads nothing.',
               },
             ].map((f, i) => (
               <Card key={i} c={c} accentBorder={brand.primary}>
@@ -591,9 +593,9 @@ export default function TalosCare() {
                 detail: 'Deployed live via GitHub Pages. No framework dependencies — fast load, zero build overhead.',
               },
               {
-                layer: 'Privacy Layer',
+                layer: 'Data & Privacy',
                 value: 'localStorage + jsPDF',
-                detail: 'All session data stays on-device with enforced 30-day auto-deletion. Clinical PDF generated in-browser. No backend database.',
+                detail: 'Summaries are stored in the browser and auto-deleted after 30 days. The PDF is generated in-browser and there is no database. Chat text and voice recordings are sent to Groq for AI processing, and spoken replies to ElevenLabs if that voice is enabled.',
               },
               {
                 layer: 'Clinical Handoff',
@@ -620,10 +622,10 @@ export default function TalosCare() {
           <SectionHeading num="06" title="My Contribution" c={c} />
           <div className="grid md:grid-cols-2 gap-5">
             <Card c={c} accentBorder={brand.primary}>
-              <p className="text-[9px] uppercase font-mono tracking-[0.3em] mb-4" style={{ color: brand.primary }}>UX Engineer & System Architect</p>
+              <p className="text-[9px] uppercase font-mono tracking-[0.3em] mb-4" style={{ color: brand.primaryText }}>UX Engineer & System Architect</p>
               <div className="space-y-2">
                 {[
-                  'System architecture — zero-backend privacy model',
+                  'System architecture — browser-side storage, no backend of our own',
                   'QR clinical handoff design (lz-string URL encoding)',
                   'Groq API integration and JSON-mode prompt engineering',
                   'Constraining LLM to clinical-safe behaviour (no diagnosis)',
@@ -664,10 +666,10 @@ export default function TalosCare() {
             {[
               { stat: '15–20',  label: 'Questions per session',  desc: 'Strict LLM prompting kept the screening focused and clinically efficient.' },
               { stat: '10 min', label: 'Live demo validated',    desc: 'Fully functional prototype demonstrated in real time to course faculty.' },
-              { stat: '0',      label: 'Backend servers needed', desc: 'Complete zero-backend privacy architecture — patient data never leaves the device.' },
+              { stat: '0',      label: 'Servers of our own', desc: 'Summaries live in the browser, not in a database. The AI itself runs on Groq, so real clinical use would need a data-processing agreement or an on-device model.' },
             ].map((o, i) => (
               <Card key={i} c={c} accentBorder={brand.primary}>
-                <p className="text-3xl font-black mb-1" style={{ color: brand.primary }}>{o.stat}</p>
+                <p className="text-3xl font-black mb-1" style={{ color: brand.primaryText }}>{o.stat}</p>
                 <p className="text-[9px] uppercase font-mono tracking-widest mb-3" style={{ color: c.text }}>{o.label}</p>
                 <p className="font-mono text-xs leading-relaxed" style={{ color: c.textMuted }}>{o.desc}</p>
               </Card>
@@ -759,7 +761,7 @@ export default function TalosCare() {
           <SectionHeading num="09" title="Reflection" c={c} />
           <div className="max-w-2xl space-y-4">
             <p className="font-mono text-sm leading-relaxed" style={{ color: c.textMuted }}>
-              Talos Care sits at the intersection of conversational UX, clinical ethics, and real AI implementation. Most portfolio projects exist as Figma prototypes. This one runs in a browser, speaks ten languages in a chosen voice, and hands the doctor a scannable clinical document — no server ever sees the patient's data.
+              Talos Care sits at the intersection of conversational UX, clinical ethics, and real AI implementation. Most portfolio projects exist as Figma prototypes. This one runs in a browser, speaks ten languages in a chosen voice, and hands the doctor a scannable clinical document without a database in between. The honest limit is that the AI runs on a third-party service, which a real clinic would have to solve before using it.
             </p>
             <p className="font-mono text-sm leading-relaxed" style={{ color: c.textMuted }}>
               Designing for patients who are afraid required a level of care I hadn't applied to consumer apps. Every label, every fallback message, every moment of silence had to be intentional. The research wasn't decoration — it was load-bearing. The "Neutral bot is more trustworthy than Empathetic bot" finding directly rewrote our scripting.

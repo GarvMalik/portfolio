@@ -22,7 +22,7 @@ const NOISE_BRAND = {
 
 // Light-theme variant — same hues, darkened for contrast on the cream background
 const NOISE_BRAND_LIGHT = {
-  primary: '#9e7d33',
+  primary: '#765b1f',
   secondary: '#33549e',
   dark: '#120e00',
   bg: '#0c0b08',
@@ -180,14 +180,14 @@ export default function NoiseExperimentPage() {
                 desc: 'Environmental noise did not produce a statistically significant effect on raw reaction time across silent, moderate, and loud conditions.',
               },
               {
-                stat: '6 ms',
-                label: 'Largest RT difference across conditions',
-                desc: 'Silent (563ms) vs. loud (569ms) — a difference too small to perceive, equivalent to the blink of an eye.',
+                stat: '28 ms',
+                label: 'Largest gap between condition means',
+                desc: 'Silent (563 ms) vs. moderate (591 ms). Silent and loud were only 6 ms apart. None of these differences was statistically significant.',
               },
               {
                 stat: 'p = .020',
                 label: 'Noise DID affect self-reported focus',
-                desc: 'Participants reported significantly better focus in silence than in loud conditions — even though their actual performance was the same.',
+                desc: 'Participants reported significantly better focus in silence than in loud conditions, although we found no significant difference in their reaction times.',
               },
             ].map((f, i) => (
               <Card key={i} c={c} accentBorder={brand.primary}>
@@ -201,8 +201,8 @@ export default function NoiseExperimentPage() {
           {/* The interesting tension — the key UX insight */}
           <div className="border-l-2 pl-6 py-2" style={{ borderColor: brand.primary }}>
             <p className="font-mono text-sm leading-relaxed" style={{ color: c.text }}>
-              The most interesting finding: noise didn't slow people down, but it made them
-              <em> feel</em> like they were performing worse. This gap between objective performance
+              The most interesting finding: we found no significant slowdown, but people
+              <em> felt</em> less focused when it was loud. That gap between measured performance
               and subjective experience is a core challenge in interaction design.
             </p>
           </div>
@@ -355,20 +355,23 @@ export default function NoiseExperimentPage() {
             <p className="text-[9px] uppercase font-mono tracking-[0.3em] mb-6" style={{ color: brand.primary }}>
               Mean Reaction Time by Noise Condition
             </p>
-            <div className="flex items-end gap-6 md:gap-12 h-48 mb-3">
+            {/* Bars share a zero baseline (600 ms = full height), so their
+                heights are proportional to the real values. */}
+            <div className="flex items-end gap-6 md:gap-12 mb-3">
               {[
-                { label: 'Silent',   ms: 563, pct: 85 },
-                { label: 'Moderate', ms: 591, pct: 95 },
-                { label: 'Loud',     ms: 569, pct: 87 },
-              ].map(({ label, ms, pct }) => (
+                { label: 'Silent',   ms: 563 },
+                { label: 'Moderate', ms: 591 },
+                { label: 'Loud',     ms: 569 },
+              ].map(({ label, ms }) => (
                 <div key={label} className="flex flex-col items-center gap-2 flex-1">
                   <p className="font-mono text-xs font-bold" style={{ color: brand.primary }}>{ms} ms</p>
                   <div
-                    className="w-full rounded-t-sm transition-all duration-500"
+                    className="w-full rounded-t-sm"
                     style={{
-                      height: `${pct}%`,
+                      height: `${(ms / 600) * 150}px`,
                       background: `linear-gradient(to top, ${brand.primary}, rgba(232,184,75,0.5))`,
                     }}
+                    aria-hidden="true"
                   />
                   <p className="font-mono text-[9px] uppercase tracking-widest text-center" style={{ color: c.textMuted }}>{label}</p>
                 </div>
@@ -438,20 +441,20 @@ export default function NoiseExperimentPage() {
               </p>
               <p className="font-mono text-sm leading-relaxed" style={{ color: c.textMuted }}>
                 The more interesting finding is the subjective one. Participants felt significantly
-                less focused in loud conditions — even though their actual performance was
-                statistically identical. This is a classic example of the gap between perceived
-                and actual usability.
+                less focused in loud conditions, while their reaction times showed no significant
+                difference. Their ratings of their own performance did not change significantly
+                either, so the effect was specific to focus.
               </p>
             </div>
             <div className="space-y-4">
               <div className="border-l-2 pl-5" style={{ borderColor: brand.primary }}>
                 <p className="font-mono text-sm font-bold mb-2" style={{ color: c.text }}>
-                  UX Insight: perceived usability ≠ measured usability
+                  UX Insight: measure how it feels, not only how it performs
                 </p>
                 <p className="font-mono text-xs leading-relaxed" style={{ color: c.textMuted }}>
-                  If we only measured task performance, we'd conclude noise doesn't matter.
-                  But users feeling worse — even if they perform the same — is a real UX
-                  problem. It affects trust, satisfaction, and willingness to use a product again.
+                  If we only measured task performance, we'd have missed the effect on focus.
+                  People feeling less focused, even without a measurable drop in speed, is a
+                  real UX problem. It can affect trust, satisfaction, and willingness to use a product again.
                   This is exactly why subjective measures like SUS belong alongside performance metrics.
                 </p>
               </div>
@@ -519,8 +522,7 @@ export default function NoiseExperimentPage() {
               handle counterbalancing, apply non-parametric statistics, and interpret a null result correctly.
             </p>
             <p className="font-mono text-sm leading-relaxed" style={{ color: c.textMuted }}>
-              The finding that noise didn't affect objective performance but did affect subjective
-              experience is something I now carry into every project. Users' feelings about their
+              Finding no significant effect on reaction time but a clear one on self-reported focus is something I now carry into every project. Users' feelings about their
               experience are as real as their measured performance — and sometimes more important
               for product decisions.
             </p>

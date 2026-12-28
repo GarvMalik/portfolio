@@ -21,20 +21,20 @@ const BRAND_DARK = {
 // Light-theme variant — same hues, darkened for contrast on the cream background
 const BRAND_LIGHT = {
   primary:   '#5f3fa7',
-  secondary: '#0b7e58',
+  secondary: '#08664a',
   bg:        '#08060f',
   glow:      'rgba(139,92,246,0.12)',
 }
 
 // Accuracy results for all models
 const ML_RESULTS = [
-  { name: 'Extra Trees',        acc: 75,   color: 'rgba(139,92,246,0.3)'  },
-  { name: 'Random Forest',      acc: 81,   color: 'rgba(139,92,246,0.4)'  },
-  { name: 'AdaBoost',           acc: 90,   color: 'rgba(139,92,246,0.55)' },
-  { name: 'Logistic Regression',acc: 91,   color: 'rgba(139,92,246,0.62)' },
-  { name: 'Gradient Boosting',  acc: 95,   color: 'rgba(139,92,246,0.72)' },
-  { name: 'XGBoost',            acc: 97.8, color: 'rgba(139,92,246,0.88)' },
-  { name: 'LightGBM',           acc: 98.5, color: '#8B5CF6'               },
+  { name: 'Extra Trees',        acc: 75,   color: 'rgba(124,58,237,0.3)'  },
+  { name: 'Random Forest',      acc: 81,   color: 'rgba(124,58,237,0.4)'  },
+  { name: 'AdaBoost',           acc: 90,   color: 'rgba(124,58,237,0.55)' },
+  { name: 'Logistic Regression',acc: 91,   color: 'rgba(124,58,237,0.62)' },
+  { name: 'Gradient Boosting',  acc: 95,   color: 'rgba(124,58,237,0.72)' },
+  { name: 'XGBoost',            acc: 97.8, color: 'rgba(124,58,237,0.88)' },
+  { name: 'LightGBM',           acc: 98.5, color: '#7C3AED'               },
 ]
 
 export default function EEGADHDPage() {
@@ -353,7 +353,7 @@ export default function EEGADHDPage() {
                     style={{ width: `${acc}%`, background: color }}
                   >
                     <span className="font-mono text-[10px] font-bold whitespace-nowrap"
-                      style={{ color: acc > 95 ? '#fff' : 'rgba(255,255,255,0.7)' }}>
+                      style={{ color: theme === 'dark' || acc > 95 ? '#fff' : '#1b1033' }}>
                       {acc}%
                     </span>
                   </div>

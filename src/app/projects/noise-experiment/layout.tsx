@@ -10,12 +10,12 @@ export const metadata: Metadata = {
     description:
       'HTI.350 experimental research — effect of noise on reaction time. ANOVA study at Tampere University by Garv Malik.',
     url: 'https://garvmalik.lol/projects/noise-experiment',
-    images: [{ url: '/og/noise.png', width: 1200, height: 630, alt: 'Noise experiment research by Garv Malik' }],
+    images: [{ url: '/og/noise.jpg', width: 1200, height: 630, alt: 'Noise experiment research by Garv Malik' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Noise & Reaction Time — Garv Malik',
-    images: ['/og/noise.png'],
+    images: ['/og/noise.jpg'],
   },
 }
 

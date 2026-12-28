@@ -127,7 +127,7 @@ export default function PlayPalPage() {
       <section className={`grid grid-cols-2 md:grid-cols-4 border-b ${tr}`} style={{ borderColor: c.border }}>
         {[
           { label: 'Role',     value: 'UI/UX Designer'   },
-          { label: 'Timeline', value: 'Oct – Dec 2025'   },
+          { label: 'Platform', value: 'Mobile app concept' },
           { label: 'Tools',    value: 'Figma'            },
           { label: 'Type',     value: 'Academic Project' },
         ].map((s, i) => (
@@ -284,7 +284,7 @@ export default function PlayPalPage() {
           <SectionHeading num="06" title="Design System" c={c} />
           <div className="grid md:grid-cols-3 gap-5">
             <Card c={c}>
-              <p className="text-[9px] uppercase font-mono tracking-[0.3em] text-[#2978FF] mb-4">Color Palette</p>
+              <p className="text-[9px] uppercase font-mono tracking-[0.3em] mb-4" style={{ color: brand.primary }}>Color Palette</p>
               <div className="grid grid-cols-3 gap-2 mb-4" role="img" aria-label="PlayPal palette: blue primary, yellow secondary, dark text">
                 {[
                   { bg: '#2978FF', label: 'Primary' },
@@ -302,14 +302,14 @@ export default function PlayPalPage() {
               </p>
             </Card>
             <Card c={c}>
-              <p className="text-[9px] uppercase font-mono tracking-[0.3em] text-[#2978FF] mb-4">Typography</p>
+              <p className="text-[9px] uppercase font-mono tracking-[0.3em] mb-4" style={{ color: brand.primary }}>Typography</p>
               <p className="text-lg font-bold mb-1" style={{ color: c.text }}>Zalando Sans</p>
               <p className="font-mono text-xs leading-relaxed" style={{ color: c.textMuted }}>
                 Bold, SemiBold, Medium, Regular — prioritizing readability and hierarchy. Supports quick scanning and reduces cognitive load.
               </p>
             </Card>
             <Card c={c}>
-              <p className="text-[9px] uppercase font-mono tracking-[0.3em] text-[#2978FF] mb-4">Navigation Design</p>
+              <p className="text-[9px] uppercase font-mono tracking-[0.3em] mb-4" style={{ color: brand.primary }}>Navigation Design</p>
               <p className="font-mono text-xs leading-relaxed" style={{ color: c.textMuted }}>
                 Core actions — Home, Play, Create, Book, Profile — accessible through predictable patterns and clear labels. Repeated layouts across flows help users feel oriented when switching between tasks.
               </p>

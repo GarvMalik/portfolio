@@ -10,12 +10,12 @@ export const metadata: Metadata = {
     description:
       'Sports community platform — find partners, book venues. Design system case study by Garv Malik.',
     url: 'https://garvmalik.lol/projects/playpal',
-    images: [{ url: '/og/playpal.png', width: 1200, height: 630, alt: 'PlayPal project by Garv Malik' }],
+    images: [{ url: '/og/playpal.jpg', width: 1200, height: 630, alt: 'PlayPal project by Garv Malik' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'PlayPal — Garv Malik',
-    images: ['/og/playpal.png'],
+    images: ['/og/playpal.jpg'],
   },
 }
 

@@ -88,7 +88,7 @@ export const T = {
     surface:     '#0d0d0d',
     text:        '#e6e2d3',
     textMuted:   '#a09c8f',
-    textFaint:   '#6b6760',
+    textFaint:   '#8a857a',
     accent:      '#ff4d00',
     // accentText: accessible orange for visible text — same as accent in dark (6.13:1)
     accentText:  '#ff4d00',
@@ -103,7 +103,7 @@ export const T = {
     surface:     '#eae7df',
     text:        '#0d0c0a',
     textMuted:   '#4a4742',
-    textFaint:   '#8a8680',
+    textFaint:   '#625e57',
     accent:      '#ff4d00',
     // accentText: darker orange for visible text on light bg — 5.19:1 (WCAG AA ✓)
     // #ff4d00 on #f5f2ec is only 2.98:1 so we use #c03000 for text labels
@@ -118,6 +118,8 @@ export const T = {
 export type Tokens = typeof T.dark
 
 // ─── Theme toggle ─────────────────────────────────────────────────────────────
+// Sits inside the 52px top bar (left of the hamburger on mobile) so it never
+// covers page content. z-51 = just above the nav, below lightboxes/overlays.
 export const ThemeToggle = ({
   theme, toggle, c,
 }: {
@@ -126,7 +128,7 @@ export const ThemeToggle = ({
   <button
     onClick={toggle}
     aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-    className="fixed bottom-6 right-6 z-[10001] w-12 h-12 rounded-full border flex items-center justify-center transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff4d00]"
+    className="fixed top-[6px] right-[68px] md:right-7 z-[51] w-10 h-10 rounded-full border flex items-center justify-center transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff4d00]"
     style={{ background: c.toggleBg, borderColor: 'rgba(255,77,0,0.35)' }}
   >
     {theme === 'dark' ? (
@@ -199,7 +201,7 @@ export const SiteNav = ({ c, projectLinks, projectName }: {
         </Link>
 
         <div className="flex items-center gap-4">
-          <span className="text-[9px] uppercase font-mono italic tracking-[0.25em] hidden md:inline" style={{ color: c.accentText }} aria-hidden="true">2026</span>
+          <span className="text-[9px] uppercase font-mono italic tracking-[0.25em] hidden md:inline mr-14" style={{ color: c.accentText }} aria-hidden="true">2026</span>
 
           {/* Mobile hamburger — gap-1.5 = 6px between 1.5px lines.
                X requires translateY of 7.5px (line height + gap). */}
@@ -304,7 +306,7 @@ export const HireCTA = ({ c }: { c: Tokens }) => (
   >
     <div>
       <p className="text-[9px] uppercase font-mono tracking-[0.3em] mb-2" style={{ color: c.accentText }}>
-        Open to UX/UI internships — Finland & Europe
+        Open to UX/UI internships & junior roles — Finland & Europe
       </p>
       <p className="font-mono text-sm" style={{ color: c.textMuted }}>
         Interested in working together?

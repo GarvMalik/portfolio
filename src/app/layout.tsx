@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     template: "%s — Garv Malik",
   },
   description:
-    "Portfolio of Garv Malik, a UX/UI Designer based in Tampere, Finland. Pursuing an MSc in Human-Technology Interaction at Tampere University. Open to UX/UI internships in Finland and Europe.",
+    "Portfolio of Garv Malik, a UX/UI Designer based in Tampere, Finland. Pursuing an MSc in Human-Technology Interaction at Tampere University. Open to UX/UI internships and junior roles in Finland and Europe.",
   authors: [{ name: "Garv Malik", url: "https://garvmalik.lol" }],
   keywords: [
     "Garv Malik",

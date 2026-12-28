@@ -23,7 +23,7 @@ const MYTOWN_BRAND = {
 
 // Light-theme variant — same hues, darkened for contrast on the cream background
 const MYTOWN_BRAND_LIGHT = {
-  primary: '#ad5a33',
+  primary: '#934720',
   secondary: '#3a71a0',
   tertiary: '#1b1b41',
   bg: '#0d1318',
@@ -126,8 +126,8 @@ export default function MyTownPage() {
       {/* ── META ── */}
       <section className={`grid grid-cols-2 md:grid-cols-4 border-b ${tr}`} style={{ borderColor: c.border }}>
         {[
-          { label: 'Role',     value: 'UI/UX Designer, Product Designer' },
-          { label: 'Timeline', value: 'Oct – Dec 2025' },
+          { label: 'Role',     value: 'UI/UX Designer' },
+          { label: 'My part',  value: 'Co-creation workshop, data analysis, UI design with the team, and the design system' },
           { label: 'Tools',    value: 'Figma, Whiteboard' },
           { label: 'Type',     value: 'Group Project' },
         ].map((s, i) => (
@@ -242,7 +242,7 @@ export default function MyTownPage() {
         <div className="section-block">
           <SectionHeading num="05" title="Design System" c={c} />
           <p className="font-mono text-sm leading-relaxed max-w-2xl mb-10" style={{ color: c.textMuted }}>
-            A complete design system was built in Figma — color tokens, button variants, form controls, and icon libraries — ensuring consistency across all screens and states.
+            I developed the design system in Figma — color tokens, button variants, form controls, and icon libraries — ensuring consistency across all screens and states.
           </p>
 
           {/* Color system */}

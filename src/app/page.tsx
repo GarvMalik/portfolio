@@ -56,8 +56,8 @@ const ListRow = ({ label, value, borderColor, textColor, labelColor }: {
 }) => (
   // Issue 3 fix: increased label from 9px→11px, value from 11px→13px for readability
   <div className="split-item flex justify-between items-baseline py-3.5 border-b transition-colors duration-300" style={{ borderColor }}>
-    <span className="text-[11px] uppercase font-mono tracking-[0.2em] flex-shrink-0 mr-6" style={{ color: labelColor }}>{label}</span>
-    <span className="text-[13px] uppercase tracking-wide font-mono text-right leading-snug" style={{ color: textColor }}>{value}</span>
+    <dt className="text-[11px] uppercase font-mono tracking-[0.2em] flex-shrink-0 mr-6" style={{ color: labelColor }}>{label}</dt>
+    <dd className="text-[13px] uppercase tracking-wide font-mono text-right leading-snug" style={{ color: textColor }}>{value}</dd>
   </div>
 )
 
@@ -302,15 +302,14 @@ const DESKTOP_ILLUSTRATIONS: Record<number, React.ReactNode> = {
   ),
 }
 
-const ProjectCard = ({ index, title, desc, tags, accentColor, pageNum, showLabel, href, bgGradient, borderColor, theme, onView }: {
+const ProjectCard = ({ index, title, desc, tags, accentColor, pageNum, showLabel, href, bgGradient, borderColor, onView }: {
   index: number, title: string, desc: string, tags: string[], accentColor: string,
   pageNum: string, showLabel: boolean, href: string, bgGradient: string,
   borderColor: string,
-  theme: 'dark' | 'light',
   onView: (e: React.MouseEvent<HTMLAnchorElement>, href: string, accent: string) => void
 }) => (
-  <article className="project-card w-screen flex-shrink-0 h-full relative overflow-hidden flex flex-col justify-end p-6 md:p-16 group" aria-label={`Project: ${title}`}>
-    {showLabel && <div className="absolute top-10 left-10 text-[10px] uppercase font-mono italic tracking-widest z-10" style={{ color: theme === 'dark' ? '#ff4d00' : '#c03000' }} aria-hidden="true">/ STUFF I BUILT / {pageNum}</div>}
+  <article className="project-card w-screen flex-shrink-0 h-full relative overflow-hidden flex flex-col justify-end p-6 md:p-16 group" style={{ background: '#050505' }} aria-label={`Project: ${title}`}>
+    {showLabel && <div className="absolute top-10 left-10 text-[10px] uppercase font-mono italic tracking-widest z-10" style={{ color: '#ff4d00' }} aria-hidden="true">/ STUFF I BUILT / {pageNum}</div>}
     <div className="absolute top-1/2 right-8 md:right-16 -translate-y-1/2 text-[22vw] font-black leading-none select-none pointer-events-none z-0 opacity-[0.04]" style={{ color: 'gray', fontVariantNumeric: 'tabular-nums' }} aria-hidden="true">0{index + 1}</div>
 
     <div className="absolute inset-0" style={{ background: bgGradient, opacity: 0.70 }} aria-hidden="true" />
@@ -825,7 +824,8 @@ export default function Home() {
         <a
           href="#main-content"
           onClick={e => { e.preventDefault(); document.getElementById('main-content')?.scrollIntoView({ behavior: 'smooth' }) }}
-          className="text-[9px] uppercase font-mono italic tracking-[0.25em] text-[#ff4d00] hover:opacity-70 transition-opacity focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ff4d00] rounded py-2"
+          className="text-[9px] uppercase font-mono italic tracking-[0.25em] hover:opacity-70 transition-opacity focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ff4d00] rounded py-2"
+          style={{ color: c.accentText }}
           aria-label="Garv Malik — scroll to top"
         >
           / Garv Malik
@@ -868,7 +868,7 @@ export default function Home() {
 
         {/* Right side: year + mobile menu toggle */}
         <div className="flex items-center gap-4">
-          <span className="text-[9px] uppercase font-mono italic tracking-[0.25em] text-[#ff4d00] hidden md:inline" aria-hidden="true">
+          <span className="text-[9px] uppercase font-mono italic tracking-[0.25em] hidden md:inline mr-14" style={{ color: c.accentText }} aria-hidden="true">
             2026
           </span>
 
@@ -940,7 +940,7 @@ export default function Home() {
             }}
             className="text-[11vw] font-black uppercase tracking-tight leading-tight transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ff4d00] rounded"
             style={{
-              color: activeSection === id ? '#ff4d00' : c.text,
+              color: activeSection === id ? c.accentText : c.text,
               transitionDelay: menuOpen ? `${idx * 40}ms` : '0ms',
             }}
           >
@@ -993,7 +993,7 @@ export default function Home() {
             transition: 'font-size 0.45s ease, color 0.3s ease',
           }}
         >
-          GARV <span style={{ color: '#ff4d00' }}>MALIK</span>
+          GARV <span style={{ color: c.accentText }}>MALIK</span>
         </span>
       </div>
 
@@ -1014,7 +1014,7 @@ export default function Home() {
             <LayeredText text="GARV"  className="text-[28vw] md:text-[21vw] leading-[0.82] font-black uppercase tracking-tighter" color={c.text} />
           </div>
           <div className="hero-malik">
-            <LayeredText text="MALIK" className="text-[28vw] md:text-[21vw] leading-[0.82] font-black uppercase tracking-tighter" color="#ff4d00" />
+            <LayeredText text="MALIK" className="text-[28vw] md:text-[21vw] leading-[0.82] font-black uppercase tracking-tighter" color={c.accentText} />
           </div>
         </div>
 
@@ -1076,7 +1076,7 @@ export default function Home() {
             { text: 'Good design is not',        indent: false, col: c.text    },
             { text: 'what you see first.',        indent: false,  col: c.text    },
             { text: "It's what you don't notice", indent: false, col: c.text    },
-            { text: 'while everything just works.', indent: false, col: '#ff4d00' },
+            { text: 'while everything just works.', indent: false, col: c.accentText },
           ].map((line, i) => (
             <div
               key={i}
@@ -1130,17 +1130,20 @@ export default function Home() {
       </section>
 
       <div className="w-full bg-[#ff4d00] py-3 overflow-hidden" aria-hidden="true">
-        <Marquee items={['8 Projects', 'Research-Led Design', 'Figma', 'Tampere, Finland', '2024–2026', 'UX/UI Design']} speed={60} reverse textColor="rgba(255,255,255,0.88)" />
+        <Marquee items={['8 Projects', 'Research-Led Design', 'Figma', 'Tampere, Finland', 'UX/UI Design']} speed={60} reverse textColor="#0d0c0a" />
       </div>
 
       {/* ── PROJECTS ── */}
       {isMobile ? (
         <div id="projects" className="flex flex-col scroll-mt-[52px]" style={{ background: c.bg }} role="region" aria-label="Selected projects">
-          {projects.map((p, i) => (
-            <div key={i} className="relative w-full overflow-hidden flex flex-col justify-end p-6 border-b" style={{ minHeight: '85vh', borderColor: c.border, background: theme === 'light' ? '#f5f2ec' : '#050505' }}>
+          {projects.map((p, i) => {
+            // Project cards are designed on black, so they stay dark in light mode too
+            const c = T.dark
+            return (
+            <div key={i} className="relative w-full overflow-hidden flex flex-col justify-end p-6 border-b" style={{ minHeight: '85vh', borderColor: c.border, background: '#050505' }}>
 
               {/* Progress indicator — top right */}
-              <div className="absolute top-6 right-6 z-20 flex items-center gap-1.5" aria-label={`Project ${i + 1} of ${projects.length}`}>
+              <div className="absolute top-6 right-6 z-20 flex items-center gap-1.5" role="img" aria-label={`Project ${i + 1} of ${projects.length}`}>
                 {projects.map((_, di) => (
                   <div
                     key={di}
@@ -1148,23 +1151,23 @@ export default function Home() {
                     style={{
                       width:   di === i ? '16px' : '5px',
                       height:  '5px',
-                      background: di === i ? p.accentColor : (theme === 'dark' ? 'rgba(255,255,255,0.25)' : 'rgba(0,0,0,0.20)'),
+                      background: di === i ? p.accentColor : ('rgba(255,255,255,0.25)'),
                     }}
                     aria-hidden="true"
                   />
                 ))}
               </div>
 
-              {/* Base brand gradient — dark theme: rich dark; light theme: soft tinted wash */}
+              {/* Base brand gradient */}
               <div className="absolute inset-0" style={{
                 background: p.bgGradient,
-                opacity: theme === 'dark' ? 0.95 : 0.12
+                opacity: 0.95
               }} aria-hidden="true" />
 
               {/* Per-project decorative SVG pattern — unique to each brand */}
               {i === 0 && (
                 // CityLoop — concentric circles / radar motif — no SVG filters (Safari perf)
-                <svg className="absolute inset-0 w-full h-full pointer-events-none project-svg-illustration" viewBox="0 0 390 700" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style={{ opacity: theme === 'dark' ? 0.65 : 0.55 }}>
+                <svg className="absolute inset-0 w-full h-full pointer-events-none project-svg-illustration" viewBox="0 0 390 700" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style={{ opacity: 0.65 }}>
                   {[40, 90, 140, 195, 255, 320, 390].map((r, ri) => (
                     <circle key={ri} cx="310" cy="160" r={r} fill="none"
                       stroke={ri % 2 === 0 ? '#D95F30' : '#D7DFD8'}
@@ -1179,7 +1182,7 @@ export default function Home() {
 
               {i === 1 && (
                 // MyTown — city grid + building silhouettes — no SVG filters
-                <svg className="absolute inset-0 w-full h-full pointer-events-none project-svg-illustration" viewBox="0 0 390 700" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style={{ opacity: theme === 'dark' ? 0.65 : 0.55 }}>
+                <svg className="absolute inset-0 w-full h-full pointer-events-none project-svg-illustration" viewBox="0 0 390 700" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style={{ opacity: 0.65 }}>
                   {[0,1,2,3,4,5,6].map(col => (
                     <line key={`v${col}`} x1={col * 65} y1="0" x2={col * 65} y2="700" stroke="#FF844B" strokeWidth="0.8" opacity="0.5" />
                   ))}
@@ -1196,7 +1199,7 @@ export default function Home() {
 
               {i === 2 && (
                 // PlayPal — basketball court — no SVG filters
-                <svg className="absolute inset-0 w-full h-full pointer-events-none project-svg-illustration" viewBox="0 0 390 700" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style={{ opacity: theme === 'dark' ? 0.65 : 0.55 }}>
+                <svg className="absolute inset-0 w-full h-full pointer-events-none project-svg-illustration" viewBox="0 0 390 700" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style={{ opacity: 0.65 }}>
                   <rect x="30" y="80" width="330" height="540" fill="none" stroke="#2978FF" strokeWidth="2" opacity="0.7" rx="4" />
                   <line x1="30" y1="350" x2="360" y2="350" stroke="#2978FF" strokeWidth="1.5" opacity="0.6" />
                   <circle cx="195" cy="350" r="55" fill="none" stroke="#2978FF" strokeWidth="2.5" opacity="0.8" />
@@ -1216,7 +1219,7 @@ export default function Home() {
 
               {i === 3 && (
                 // Noise & Reaction — waveform / soundwave pattern — no SVG filters
-                <svg className="absolute inset-0 w-full h-full pointer-events-none project-svg-illustration" viewBox="0 0 390 700" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style={{ opacity: theme === 'dark' ? 0.65 : 0.55 }}>
+                <svg className="absolute inset-0 w-full h-full pointer-events-none project-svg-illustration" viewBox="0 0 390 700" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style={{ opacity: 0.65 }}>
                   {/* Horizontal axis */}
                   <line x1="20" y1="350" x2="370" y2="350" stroke="#E8B84B" strokeWidth="1" opacity="0.4" />
                   {/* Waveform bars — simulated audio waveform */}
@@ -1264,7 +1267,7 @@ export default function Home() {
 
               {i === 4 && (
                 // Talos Care — ECG heartbeat + medical grid — no SVG filters
-                <svg className="absolute inset-0 w-full h-full pointer-events-none project-svg-illustration" viewBox="0 0 390 700" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style={{ opacity: theme === 'dark' ? 0.65 : 0.55 }}>
+                <svg className="absolute inset-0 w-full h-full pointer-events-none project-svg-illustration" viewBox="0 0 390 700" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style={{ opacity: 0.65 }}>
                   {[0,1,2,3,4,5,6].map(col => (
                     <line key={`tv${col}`} x1={col * 65} y1="0" x2={col * 65} y2="700" stroke="#386641" strokeWidth="0.6" opacity="0.4" />
                   ))}
@@ -1289,7 +1292,7 @@ export default function Home() {
 
               {i === 5 && (
                 // EEG ADHD — brainwave pattern — no SVG filters
-                <svg className="absolute inset-0 w-full h-full pointer-events-none project-svg-illustration" viewBox="0 0 390 700" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style={{ opacity: theme === 'dark' ? 0.65 : 0.55 }}>
+                <svg className="absolute inset-0 w-full h-full pointer-events-none project-svg-illustration" viewBox="0 0 390 700" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style={{ opacity: 0.65 }}>
                   {[0,1,2,3,4,5,6].map(col => <line key={`ev${col}`} x1={col * 65} y1="0" x2={col * 65} y2="700" stroke="#4c1d95" strokeWidth="0.6" opacity="0.4" />)}
                   {[0,1,2,3,4,5,6,7,8,9,10].map(row => <line key={`eh${row}`} x1="0" y1={row * 70} x2="390" y2={row * 70} stroke="#7c3aed" strokeWidth="0.6" opacity="0.25" />)}
                   <polyline points="20,350 60,350 90,350 118,250 148,460 174,300 198,365 230,350 270,350 300,350 320,350 344,252 364,462 384,350" stroke="#8B5CF6" strokeWidth="3.5" fill="none" strokeLinejoin="round" strokeLinecap="round" opacity="0.9" />
@@ -1301,13 +1304,13 @@ export default function Home() {
 
               {i === 6 && (
                 // Valo — half sun on a horizon + light-phase band — no SVG filters
-                <svg className="absolute inset-0 w-full h-full pointer-events-none project-svg-illustration" viewBox="0 0 390 700" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style={{ opacity: theme === 'dark' ? 0.65 : 0.55 }}>
+                <svg className="absolute inset-0 w-full h-full pointer-events-none project-svg-illustration" viewBox="0 0 390 700" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style={{ opacity: 0.65 }}>
                   {[90, 135, 180].map((r, ri) => (
                     <path key={ri} d={`M ${195 - r} 300 A ${r} ${r} 0 0 1 ${195 + r} 300`} fill="none" stroke="#E2A33D" strokeWidth={ri === 0 ? 2 : 1} opacity={0.7 - ri * 0.2} />
                   ))}
                   <path d="M 140 300 A 55 55 0 0 1 250 300 Z" fill="#E2A33D" opacity="0.85" />
-                  <line x1="0" y1="302" x2="390" y2="302" stroke={theme === 'dark' ? '#EBE8E1' : '#1B1E1D'} strokeWidth="2.5" opacity="0.8" />
-                  <line x1="120" y1="322" x2="270" y2="322" stroke={theme === 'dark' ? '#EBE8E1' : '#1B1E1D'} strokeWidth="1.5" opacity="0.4" />
+                  <line x1="0" y1="302" x2="390" y2="302" stroke={'#EBE8E1'} strokeWidth="2.5" opacity="0.8" />
+                  <line x1="120" y1="322" x2="270" y2="322" stroke={'#EBE8E1'} strokeWidth="1.5" opacity="0.4" />
                   {['#1d2131', '#414a7a', '#7c8bbf', '#e5b052', '#efe6d0', '#e5b052', '#7c8bbf', '#414a7a', '#1d2131'].map((col, ci) => (
                     <rect key={ci} x={20 + ci * 38.9} y="380" width="38.9" height="12" fill={col} opacity="0.85" />
                   ))}
@@ -1316,22 +1319,20 @@ export default function Home() {
 
               {i === 7 && (
                 // Kajo — aurora ribbon over a night sky — no SVG filters
-                <svg className="absolute inset-0 w-full h-full pointer-events-none project-svg-illustration" viewBox="0 0 390 700" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style={{ opacity: theme === 'dark' ? 0.7 : 0.6 }}>
+                <svg className="absolute inset-0 w-full h-full pointer-events-none project-svg-illustration" viewBox="0 0 390 700" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style={{ opacity: 0.7 }}>
                   <path d="M 0 430 C 90 260, 200 230, 270 260 S 370 200, 390 120 L 390 190 C 360 270, 320 320, 270 320 S 110 330, 0 500 Z" fill="#72E3B4" opacity="0.3" />
                   <path d="M 0 500 C 110 330, 210 330, 270 320 S 360 270, 390 190" fill="none" stroke="#72E3B4" strokeWidth="2.5" opacity="0.9" />
                   {[[40, 120], [120, 70], [200, 150], [300, 60], [350, 140], [90, 220]].map(([x, y], si) => (
-                    <circle key={si} cx={x} cy={y} r={si % 2 === 0 ? 2 : 1.5} fill={theme === 'dark' ? '#EAF0F8' : '#24597F'} opacity="0.7" />
+                    <circle key={si} cx={x} cy={y} r={si % 2 === 0 ? 2 : 1.5} fill={'#EAF0F8'} opacity="0.7" />
                   ))}
-                  <path d="M 300 100 l 5 13 13 5 -13 5 -5 13 -5 -13 -13 -5 13 -5 z" fill={theme === 'dark' ? '#EAF0F8' : '#24597F'} opacity="0.85" />
+                  <path d="M 300 100 l 5 13 13 5 -13 5 -5 13 -5 -13 -13 -5 13 -5 z" fill={'#EAF0F8'} opacity="0.85" />
                 </svg>
               )}
 
-              {/* Overlay — dark mode: gradient to black; light mode: none needed (bg is already light) */}
-              {theme === 'dark' && (
-                <div className="absolute inset-0" style={{
+              {/* Overlay — gradient to black so text stays readable */}
+              <div className="absolute inset-0" style={{
                   background: 'linear-gradient(to top, rgba(5,5,5,0.96) 30%, rgba(5,5,5,0.70) 58%, rgba(5,5,5,0.30) 100%)'
                 }} aria-hidden="true" />
-              )}
 
               {/* Content */}
               <div className="relative z-10">
@@ -1340,10 +1341,10 @@ export default function Home() {
                   <span className="text-[9px] font-mono uppercase tracking-[0.3em]" style={{ color: c.accentText }}>Project 0{i + 1}</span>
                 </div>
                 <h2 className="text-[10vw] font-black uppercase tracking-tight mb-2 leading-[0.92]" style={{ color: p.accentColor }}>{p.title}</h2>
-                <p className="font-mono text-xs mb-4 leading-relaxed" style={{ color: theme === 'dark' ? 'rgba(230,226,211,0.85)' : c.textMuted }}>{p.desc}</p>
+                <p className="font-mono text-xs mb-4 leading-relaxed" style={{ color: 'rgba(230,226,211,0.85)' }}>{p.desc}</p>
                 <ul className="flex flex-wrap gap-2 mb-5">
                   {p.tags.map(tag => (
-                    <li key={tag} className="px-2 py-1 border text-[8px] font-bold uppercase font-mono tracking-widest" style={{ borderColor: c.border, color: theme === 'dark' ? 'rgba(230,226,211,0.6)' : c.textFaint }}>{tag}</li>
+                    <li key={tag} className="px-2 py-1 border text-[8px] font-bold uppercase font-mono tracking-widest" style={{ borderColor: c.border, color: 'rgba(230,226,211,0.6)' }}>{tag}</li>
                   ))}
                 </ul>
                 <Link href={p.href} onClick={e => onViewProject(e, p.href, p.accentColor)} className="inline-flex items-center gap-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ff4d00]" aria-label={`View project: ${p.title}`}>
@@ -1354,11 +1355,12 @@ export default function Home() {
                 </Link>
               </div>
             </div>
-          ))}
+            )
+          })}
         </div>
       ) : (
         <div id="projects" className="horizontal-section flex h-screen overflow-hidden scroll-mt-[52px]" style={{ background: c.bg, width: `${projects.length * 100}vw` }} role="region" aria-label="Selected projects — scroll to explore">
-          {projects.map((p, i) => <ProjectCard key={i} index={i} {...p} borderColor={c.border} theme={theme} onView={onViewProject} />)}
+          {projects.map((p, i) => <ProjectCard key={i} index={i} {...p} borderColor={T.dark.border} onView={onViewProject} />)}
         </div>
       )}
 
@@ -1369,12 +1371,12 @@ export default function Home() {
         {/* WHO AM I */}
         <h2 className="flex flex-col mb-8 md:mb-12 pt-16 md:pt-6" aria-label="Who am I">
           <span className="text-[22vw] md:text-[11vw] font-black uppercase leading-[0.82] tracking-[-0.02em]" style={{ color: c.text, fontFamily: "'Bebas Neue', sans-serif" }}>WHO</span>
-          <span className="text-[22vw] md:text-[11vw] font-black uppercase leading-[0.82] tracking-[-0.02em]" style={{ color: '#ff4d00', fontFamily: "'Bebas Neue', sans-serif" }}>AM I</span>
+          <span className="text-[22vw] md:text-[11vw] font-black uppercase leading-[0.82] tracking-[-0.02em]" style={{ color: c.accentText, fontFamily: "'Bebas Neue', sans-serif" }}>AM I</span>
         </h2>
 
         <div className="max-w-7xl mx-auto w-full grid md:grid-cols-2 gap-14 md:gap-20 items-center">
           <ul className="flex flex-col gap-4" aria-label="Credentials">
-            {['M.Sc. Human-Technology Interaction · 2024–2026', 'Tampere University, Finland', 'UX/UI Design · Research · Accessibility'].map(item => (
+            {['M.Sc. Human-Technology Interaction', 'Tampere University, Finland', 'UX/UI Design · Research · Accessibility'].map(item => (
               <li key={item} className="flex items-center gap-3">
                 <div className="w-1.5 h-1.5 rounded-full bg-[#ff4d00] flex-shrink-0" aria-hidden="true" />
                 <span className="text-[11px] font-mono uppercase tracking-[0.22em]" style={{ color: c.textMuted }}>{item}</span>
@@ -1397,7 +1399,7 @@ export default function Home() {
         <div className="absolute top-16 left-6 md:left-10 text-[9px] uppercase font-mono italic tracking-[0.25em]" style={{ color: c.accentText }} aria-hidden="true">/ Right Now / P. 008</div>
         <h2 className="now-item opacity-0 flex flex-col mb-10 md:mb-14 pt-16 md:pt-6" aria-label="Right Now">
           <span className="text-[22vw] md:text-[11vw] font-black uppercase leading-[0.82] tracking-[-0.02em]" style={{ color: c.text, fontFamily: "'Bebas Neue', sans-serif" }}>RIGHT</span>
-          <span className="text-[22vw] md:text-[11vw] font-black uppercase leading-[0.82] tracking-[-0.02em]" style={{ color: '#ff4d00', fontFamily: "'Bebas Neue', sans-serif" }}>NOW</span>
+          <span className="text-[22vw] md:text-[11vw] font-black uppercase leading-[0.82] tracking-[-0.02em]" style={{ color: c.accentText, fontFamily: "'Bebas Neue', sans-serif" }}>NOW</span>
         </h2>
         <dl className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 font-mono">
           {[
@@ -1428,7 +1430,7 @@ export default function Home() {
         <div className="footer-plus absolute right-6 md:right-10 top-1/2 text-[22vw] font-black leading-none select-none pointer-events-none" style={{ color: theme === 'dark' ? 'rgba(255,255,255,0.02)' : 'rgba(0,0,0,0.03)' }} aria-hidden="true">+</div>
 
         <div className="footer-email opacity-0 mt-20 mb-10 relative z-10" data-zone="email">
-          <p className="text-[11px] font-mono uppercase tracking-[0.25em] mb-6 font-bold" style={{ color: c.accentText }}>Open to UX/UI internships in Finland and Europe.</p>
+          <p className="text-[11px] font-mono uppercase tracking-[0.25em] mb-6 font-bold" style={{ color: c.accentText }}>Open to UX/UI internships and junior roles in Finland and Europe.</p>
           <LuminousEmail text="THEGARVMALIK@GMAIL.COM" theme={theme} c={c} />
           <a
             href="mailto:thegarvmalik@gmail.com"
@@ -1472,7 +1474,7 @@ export default function Home() {
           <p className="text-[11px] font-mono uppercase tracking-[0.2em]" style={{ color: c.textMuted }}>© 2026 Garv Malik</p>
         </div>
         <div className="absolute bottom-0 left-0 right-0 border-t py-1" style={{ borderColor: c.border }} data-zone="meta" aria-hidden="true">
-          <Marquee items={['Open to Work', 'UX/UI Internships', 'Finland & Europe', 'Interaction Design', 'Research-Led', 'Tampere, Finland']} speed={30} textColor={c.textFaint} />
+          <Marquee items={['Open to Work', 'Internships & Junior Roles', 'Finland & Europe', 'Interaction Design', 'Research-Led', 'Tampere, Finland']} speed={30} textColor={c.textFaint} />
         </div>
       </footer>
     </main>
