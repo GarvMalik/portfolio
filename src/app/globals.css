@@ -110,16 +110,9 @@ html {
 /* content-visibility: auto skips paint for off-screen sections.
    Do NOT apply to sections with GSAP ScrollTrigger pinning — causes blank flash. */
 .about-section,
-.now-section,
 .footer-section {
   content-visibility: auto;
   contain-intrinsic-size: 0 800px;
-}
-
-/* GPU rasterisation for SVG illustrations */
-.project-svg-illustration {
-  transform: translateZ(0);
-  backface-visibility: hidden;
 }
 
 /* === LIGHTBOX ============================================================= */
