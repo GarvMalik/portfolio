@@ -28,11 +28,11 @@ export default function PlayPal() {
           ['The first message', 'Asking a stranger to play feels awkward without a place made for it.'],
         ]} />}
       >
-        <p>The three of us ran one interview each with casual players about how they organise games now. Three interviews is a small base. These are the four problems we designed for.</p>
+        <p>The team did three interviews with casual players about how they organise games now, and I ran one of them. Three interviews is a small base. These are the four problems we designed for.</p>
       </Sec>
 
       <Sec
-        title="An open spot is easier to take than a stranger is to ask"
+        title="Join a game instead of messaging a stranger"
         side={<Fig {...phone('play', 2068)} alt="PlayPal’s Play screen with open games: who is going, the time, the place and the level" cap="Each card answers the four questions: who, when, where and how good. The yellow tag shows a game that needs one more." />}
       >
         <p>On the Play screen you don’t message anyone first. You see games that already exist, with how many people are going, and join one.</p>
@@ -44,7 +44,7 @@ export default function PlayPal() {
         under={<div className="set three">
           <Fig {...phone('create', 1699)} alt="PlayPal’s Create Game screen: sport, area, date, time, access and skill level on one page" cap={<><b>1. Set it up</b> Sport, area, date, time, who can join and what level.</>} />
           <Fig {...phone('players', 1699)} alt="PlayPal’s game screen with Find your venue, instructions and a player list" cap={<><b>2. Add the rest</b> Find the venue from inside the game, then invite people.</>} />
-          <Fig {...phone('update', 1699)} alt="PlayPal’s Update your Game screen" cap={<><b>3. Change your mind</b> Everything can be edited later, including who pays.</>} />
+          <Fig {...phone('update', 1699)} alt="PlayPal’s Update your Game screen" cap={<><b>3. Change your mind</b> Edit the type, place, time or access later, and say if the cost is split.</>} />
         </div>}
       >
         <p>Early versions had too many steps. In the final one, everything needed to start a game sits on a single screen that you scroll. Our goal was that you could create or join a game in under a minute.</p>

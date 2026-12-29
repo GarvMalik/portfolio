@@ -27,7 +27,7 @@ const Panel = ({ p, first }: { p: Project; first: boolean }) => (
 /* Real numbers from the two studies, drawn on a zero baseline. */
 const BARS: Record<string, { label: string; max: number; rows: [string, number, string][] }> = {
   'noise-experiment': { label: 'Mean reaction times', max: 640, rows: [['Silent', 563, '563 ms'], ['Moderate', 591, '591 ms'], ['Loud', 569, '569 ms']] },
-  'eeg-adhd': { label: 'Accuracy on six-second segments of EEG', max: 100, rows: [['Extra Trees', 75, '75%'], ['AdaBoost', 90, '90%'], ['CNN', 98.53, '98.53%']] },
+  'eeg-adhd': { label: 'Accuracy on six-second segments of EEG', max: 100, rows: [['Extra Trees', 75, '75%'], ['LightGBM', 98.5, '98.5%'], ['CNN', 98.53, '98.53%']] },
 }
 
 const Small = ({ p }: { p: Project }) => {

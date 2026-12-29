@@ -72,7 +72,7 @@ b, strong { font-weight: 650; }
   position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: clamp(14px, 2.4vw, 32px);
   min-height: 56px; padding: 0 var(--pad); background: var(--ground); font-size: 17px;
 }
-.top a, .icon { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+.top a, .icon { display: inline-flex; align-items: center; min-height: 44px; min-width: 24px; text-decoration: none; }
 .top a:hover { text-decoration: underline; }
 .top .home { font-weight: 650; margin-right: auto; white-space: pre; }
 .top nav { display: flex; gap: inherit; }

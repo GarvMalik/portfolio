@@ -101,10 +101,12 @@ export function Case({ slug, lead, facts, hero, children }: Kids & {
         </section>
         {children}
       </main>
-      <Link className="next" href={`/projects/${next.slug}`} style={{ background: next.colour, color: next.on }}>
-        <span className="tag">Next: <b>{next.name}</b> {next.kind}</span>
-        <span className="caps q">{next.question}</span>
-      </Link>
+      <nav aria-label="Next project">
+        <Link className="next" href={`/projects/${next.slug}`} style={{ background: next.colour, color: next.on }}>
+          <span className="tag">Next: <b>{next.name}</b> {next.kind}</span>
+          <span className="caps q">{next.question}</span>
+        </Link>
+      </nav>
       <Contact />
     </div>
   )

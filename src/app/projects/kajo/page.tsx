@@ -53,7 +53,7 @@ export default function Kajo() {
           <Fig {...phone('tonight-nightvision-mobile')} alt="The same Tonight screen in red Night-vision mode" cap="Night vision: same layout, no blue, green or white" />
         </div>}
       >
-        <p>Red light preserves dark adaptation, so Night-vision mode removes every blue, green and white pixel. Fills, strokes, text and shadows all use named colours, so the same components switch without anyone recolouring them, in code and in Figma.</p>
+        <p>Red light preserves dark adaptation, so Night-vision mode removes every blue, green and white pixel. Fills, strokes, text and shadows all use named colours, so the same components switch without anyone recolouring them. The Figma library works the same way.</p>
         <p>The hard part was keeping it readable. I had contrast checked for every text level on every surface in both modes.</p>
         <Nums items={[['8.3:1', 'Main text on red mode'], ['6.4:1', 'Second level'], ['4.9:1', 'Third level']]} />
         <p>Targets are 44 px for gloved hands, and buttons react to a press, not a hover.</p>
@@ -61,7 +61,7 @@ export default function Kajo() {
 
       <Sec
         title="Could I trust the cloud forecast?"
-        under={<Fig src="/kajo/weather-night-desktop.jpg" w={1280} h={860} sizes="(max-width: 899px) 92vw, 1200px" alt="Kajo’s Weather page: the cloud forecast from several weather models with a chart of how closely they agree" cap="The Weather page shows several models side by side. The chart is there so you can see when they disagree." />}
+        under={<Fig src="/kajo/weather-night-desktop.jpg" w={1280} h={860} sizes="(max-width: 899px) 92vw, 1200px" alt="Kajo’s Weather page for Rovaniemi: 0 °C, overcast with 99 % cloud cover, models agree, and a chart of cloud layers through the night" cap="The Weather page: the sky now, what the nearest station measured, and cloud by layer. On this night the models agreed." />}
       >
         <p>Clouds decide most nights, so I had the cloud forecast tested against past weather before relying on it: 5 Finnish sites, 1,420 dark hours, forecasts issued 24 hours ahead. Combining the models beat every single model.</p>
         <Nums items={[['0.093', 'Brier score. Lower is better'], ['+0.50', 'Skill: half the error of guessing from averages'], ['0.043', 'Calibration error: stated chances match outcomes'], ['0.92', 'ROC AUC: separates clear hours from cloudy ones']]} />
@@ -94,11 +94,11 @@ export default function Kajo() {
       </Sec>
 
       <Sec
-        title="Where to look next"
+        title="The other screens"
         under={<div className="set">
           <Fig {...phone('forecast-night-mobile')} alt="Kajo’s Forecast screen with an hour-by-hour timeline" cap={<><b>Forecast</b> Outlook, activity, cloud, darkness and Moon, hour by hour, with a jump to the peak.</>} />
           <Fig {...phone('weather-night-mobile')} alt="Kajo’s Weather screen with cloud models" cap={<><b>Weather</b> Four cloud models and the nearest weather station.</>} />
-          <Fig src="/kajo/map-night-mobile.jpg" w={585} h={996} phone alt="Kajo’s Map screen with the aurora oval over Finland" cap={<><b>Map</b> Where the aurora oval sits tonight.</>} />
+          <Fig src="/kajo/map-night-mobile.jpg" w={585} h={996} phone alt="Kajo’s Map screen with the aurora oval over Finland" cap={<><b>Map</b> Where the aurora oval sits now.</>} />
           <Fig {...phone('compare-night-mobile')} alt="Kajo’s Compare screen with several places" cap={<><b>Compare</b> Your places, side by side.</>} />
         </div>}
       >
@@ -109,8 +109,8 @@ export default function Kajo() {
       <Sec
         title="A design system that switches with the light"
         side={<>
-          <Fig src="/kajo/compositions.jpg" w={1552} h={1920} alt="Kajo parts in Figma: Tonight variants, cards for aurora activity, sky and darkness, and place comparison tiles" cap="Every screen part is built from the same components." />
-          <Fig src="/kajo/night-vision-preview.jpg" w={1000} h={1271} alt="The same Kajo components in Figma in two frames, Night on the left and red Night vision on the right" cap="Same components twice. Only the colour mode differs on the right." />
+          <Fig src="/kajo/compositions.jpg" w={1552} h={1920} alt="Kajo parts in Figma: Tonight variants, cards for aurora activity, sky and darkness, and place comparison tiles" cap="The verdict, cards and place tiles, built from the same components." />
+          <Fig src="/kajo/night-vision-preview.jpg" w={1000} h={1271} alt="The same Kajo components in Figma in two frames, Night on the left and red Night vision on the right" cap="Same components twice. Only the colour mode differs on the right. Figma can’t switch gradients this way, so the logo stays blue-green." />
         </>}
       >
         <Nums items={[['217', 'variables in 6 collections'], ['29', 'component sets, 132 variants'], ['42', 'icons, from the app’s own SVGs'], ['0', 'unbound paints or unstyled text']]} />

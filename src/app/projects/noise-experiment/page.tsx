@@ -24,7 +24,7 @@ export default function Noise() {
       ]}
     >
       <Sec
-        title="The numbers barely moved"
+        title="We found no significant slowdown"
         under={<Bars label="Mean reaction time" max={591} items={[['Silent', 563, '563 ms'], ['Moderate noise', 591, '591 ms'], ['Loud noise', 569, '569 ms']]} />}
       >
         <p>More than 20% of Europeans live with unhealthy noise levels, and noise is linked to poor sleep, cognitive impairment and heart disease. We expected that loud noise would also make people slower at a simple task.</p>
@@ -33,7 +33,7 @@ export default function Noise() {
 
       <Sec title="But people noticed a difference">
         <p>After each round we asked people how it felt. They rated their focus significantly better in silence than in loud noise (p = .020 across the three conditions, p = .044 between silent and loud).</p>
-        <p>They didn’t think they had performed worse, so the effect was specific to focus.</p>
+        <p>Their ratings of their own performance didn’t change significantly, and neither did distraction. Focus was the only rating that did.</p>
         <p>If we had only measured the task, we would have missed it. People feeling less focused, even without a measurable drop in speed, can affect trust, satisfaction and whether they want to use a product again. That is why I want both kinds of measure: what people do, and how they feel about it.</p>
       </Sec>
 

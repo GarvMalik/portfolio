@@ -8,7 +8,7 @@ export default function Eeg() {
       facts={[
         ['My part', 'Sole researcher and author, supervised by Dr. Devanjali Relan'],
         ['When', 'March to July 2024'],
-        ['What', 'Final thesis for my bachelor’s degree in computer science at BML Munjal University'],
+        ['What', 'Final thesis (Practice School III report) for my bachelor’s degree in computer science at BML Munjal University'],
         ['Read it', <a key="pdf" href="/garv-malik-thesis-eeg-adhd.pdf" download>Download the thesis (PDF, 25 pages)</a>],
       ]}
     >
@@ -23,14 +23,15 @@ export default function Eeg() {
           ['Extra Trees', 75, '75%'], ['Random Forest', 81, '81%'], ['AdaBoost', 90, '90%'], ['Logistic Regression', 91, '91%'], ['Gradient Boosting', 95, '95%'], ['XGBoost', 97.8, '97.8%'], ['LightGBM', 98.5, '98.5%'], ['CNN', 98.53, '98.53%'],
         ]} />}
       >
-        <p>I tested seven classic models on features I calculated by hand, and one neural network (a CNN) on the raw signal.</p>
-        <p>LightGBM and the CNN ended almost level, but got there in opposite ways: one from my features, the other by finding its own. Watching a model learn better features than I could engineer manually was a turning point for me.</p>
+        <p>I tested seven classic models on features I chose and computed, and one neural network (a CNN) on the raw signal.</p>
+        <p>LightGBM and the CNN ended almost level, but got there in opposite ways: one from my features, the other by finding its own. Watching a model learn its own features, instead of relying on the ones I had engineered, was a turning point for me.</p>
         <p>The CNN needed time. After 50 rounds of training it was at 78.76%. After 3,000 it reached 98.53%.</p>
       </Sec>
 
       <Sec title="What 98.53% does and doesn’t mean">
-        <p>The accuracy is for six-second segments, not for children. Each recording was cut into many short pieces that overlap by one second, and the tenfold cross-validation split those pieces, not the people.</p>
-        <p>So pieces from the same child could be in both the training and the test data. The result shows that the models can tell these segments apart. It doesn’t show how they would do with a child they have never seen, and that is the test that would matter in a clinic.</p>
+        <p>The accuracy is for six-second segments, not for children. Each recording was cut into many short pieces that overlap by one second, and tenfold cross-validation was run on those pieces. I kept an index of which child each piece came from, but the thesis doesn’t report keeping a child’s pieces together in one fold.</p>
+        <p>So pieces from the same child may be in both the training and the test data. The result shows that the models can tell these segments apart. It doesn’t show how they would do with a child they have never seen, and that is the test that would matter in a clinic.</p>
+        <p className="small-print">The numbers here come from the results chapter. The abstract gives 95% for the neural network, and LightGBM appears as both 98.5% and 98.40%.</p>
       </Sec>
 
       <Sec

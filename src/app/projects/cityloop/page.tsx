@@ -24,9 +24,9 @@ export default function CityLoop() {
         title="Start from the sky, not a search box"
         side={<Fig {...phone('moodcast', 4468)} alt="CityLoop’s Moodcast screen: 12 degrees, a rain alert, and weather-based picks" cap="Moodcast, the home screen. Temperature and rain come first, and the orange line says why a place fits today." />}
       >
-        <p>We made Moodcast the centre of the app. It opens with the temperature and a rain alert, and the first list is “Weather based picks”. Each pick gives its reason in one line: “A warm spot to unwind while it rains outside.”</p>
+        <p>We made Moodcast the centre of the app. It opens with the temperature and a rain alert, and the first list is “Weather based picks”. Each card has a line for the reason, such as “A warm spot to unwind while it rains outside.”</p>
         <p>Small tags such as “Low Crowd” and “Quiet Spot” tell you what a place feels like before you open it.</p>
-        <p>We kept the weather and mood cues in a supporting role. They should help you choose without taking over.</p>
+        <p>Beyond that first list, we kept the weather and mood cues small. They should help you choose without taking over.</p>
       </Sec>
 
       <Sec
@@ -44,7 +44,7 @@ export default function CityLoop() {
       <Sec
         title="Four ways in"
         under={<div className="set">
-          <Fig src="/cityloop/locals.jpg" w={780} h={1657} phone full={{ src: '/cityloop/moodcast-long.jpg', h: 4468 }} alt="Further down CityLoop’s Moodcast screen: today’s top five, then Emerging Locals" cap={<><b>Emerging Locals</b> The end of Moodcast, saved for small markets and exhibitions.</>} />
+          <Fig src="/cityloop/locals.jpg" w={780} h={1657} phone full={{ src: '/cityloop/moodcast-long.jpg', h: 4468 }} alt="The end of CityLoop’s Moodcast screen: Emerging Locals, with small markets and a craft exhibition" cap={<><b>Emerging Locals</b> The end of Moodcast, saved for small markets and exhibitions.</>} />
           <Fig {...phone('dining', 4756)} alt="CityLoop’s Dining screen" cap={<><b>Dining</b> Starts from what you’re in the mood for.</>} />
           <Fig {...phone('events', 4989)} alt="CityLoop’s Events screen" cap={<><b>Events</b> Concerts, sauna parties and comedy in one place.</>} />
           <Fig {...phone('movies', 3260)} alt="CityLoop’s Movies screen" cap={<><b>Movies</b> What’s on, and which theatre is near.</>} />

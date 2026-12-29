@@ -48,7 +48,7 @@ export default function MyTown() {
 
       <Sec title="No new map app. No new chat app.">
         <p>Students kept mentioning Google Maps and Telegram. When we asked why, the reason wasn’t the tools. It was trust: a friend had recommended them.</p>
-        <p>So MyTown adds guidance around the services people already use, and doesn’t try to replace them.</p>
+        <p>So MyTown adds guidance around the services people already use, and doesn’t try to replace them. The support hub in our sitemap still has a chatbot and a mentor, but only for getting help.</p>
       </Sec>
 
       <Sec
@@ -65,15 +65,15 @@ export default function MyTown() {
         title="Several designers, one set of rules"
         under={<div className="set three stack">
           <Fig src="/mytown/ds-colors.jpg" w={1800} h={2171} alt="MyTown’s colour tokens" cap={<><b>Colour</b> Named by job, such as color_text_primary, not by hex value.</>} />
-          <Fig src="/mytown/ds-buttons.jpg" w={1800} h={1800} alt="MyTown’s buttons in every type, size and state" cap={<><b>Buttons</b> Default, focused, pressed, disabled and error are all there.</>} />
-          <Fig src="/mytown/ds-forms.jpg" w={1800} h={1024} alt="MyTown’s switches, checkboxes and inputs" cap={<><b>Form controls</b> Inputs, switches and checkboxes with the same states.</>} />
+          <Fig src="/mytown/ds-buttons.jpg" w={1800} h={1800} alt="MyTown’s buttons in every type, size and state" cap={<><b>Buttons</b> Six types in three sizes, each with default, pressed and disabled states.</>} />
+          <Fig src="/mytown/ds-forms.jpg" w={1800} h={1024} alt="MyTown’s switches, checkboxes and inputs" cap={<><b>Form controls</b> Inputs also have focused and error states. Switches and checkboxes come enabled and disabled.</>} />
         </div>}
       >
         <p>I developed the design system so the group could design screens in parallel and still end up with one product. The typeface is Nunito, chosen because it is friendly and easy to read.</p>
       </Sec>
 
       <Sec
-        title="Asking “why Telegram?” once more"
+        title="What we checked, and what I learned"
         under={<Rows items={[
           ['What we checked', 'We reviewed the prototype with a heuristic evaluation and a cognitive walkthrough. That led to a simpler onboarding flow and a clearer order in the first-week checklist.'],
           ['What’s still open', 'Four workshop participants is a small group, and no student has tried the prototype. The first thing to test is whether a newly arrived student can finish one task, such as getting a SIM card, without asking a friend.'],

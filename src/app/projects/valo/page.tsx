@@ -28,9 +28,9 @@ export default function Valo() {
             wide={{ src: '/valo/day-tampere-desktop.jpg', w: 2560, h: 1690, alt: 'Valo’s Day view for Tampere on 29 December: light phases, sun and moon, cloud, rain, wind and temperature share one timeline.' }}
             tall={{ src: '/valo/timeline-phone.jpg', w: 1048, h: 1420, alt: 'The same timeline on a phone.' }}
             notes={[
-              { wide: [0.022, 0.57], tall: [0.99, 0.272], text: <><b>The light, by name.</b> Night, blue, golden, day. In late December, Tampere’s whole short day is golden hour.</> },
-              { wide: [0.022, 0.645], tall: [0.99, 0.37], text: <><b>Sun and moon.</b> The curve shows how high they climb, so you can see how low the light will be.</> },
-              { wide: [0.022, 0.72], tall: [0.99, 0.56], text: <><b>Cloud at three heights.</b> High, middle and low are drawn separately, hour by hour.</> },
+              { wide: [0.022, 0.57], tall: [0.955, 0.272], text: <><b>The light, by name.</b> Night, blue, golden, day. In late December, Tampere’s whole short day is golden hour.</> },
+              { wide: [0.022, 0.645], tall: [0.955, 0.37], text: <><b>Sun and moon.</b> The curve shows how high they climb, so you can see how low the light will be.</> },
+              { wide: [0.022, 0.72], tall: [0.955, 0.56], text: <><b>Cloud at three heights.</b> High, middle and low are drawn separately, hour by hour.</> },
               { wide: [0.675, 0.525], tall: [0.69, 0.2], text: <><b>Pick a time once.</b> Move the line and read down. Everything under it belongs to the same moment.</> },
             ]}
           />
@@ -73,7 +73,7 @@ export default function Valo() {
       </Sec>
 
       <Sec
-        title="Rules I used to settle arguments"
+        title="Rules I wrote before designing"
         under={<Rows items={[
           ['Information first', 'Everything a suggestion uses is visible on its own. Valo works fully with suggestions turned off.'],
           ['No universal “good weather”', 'Nine photography profiles change how the same sky is read.'],
@@ -82,7 +82,7 @@ export default function Valo() {
           ['Colour never works alone', 'Light phases have names, ratings use pips and words, and cautions start with “Caution:”.'],
         ]} />}
       >
-        <p>I wrote these into the product requirements before any screen was designed.</p>
+        <p>These went into the product requirements before any screen was designed, and I used them to settle every argument later.</p>
       </Sec>
 
       <Sec
@@ -119,7 +119,7 @@ export default function Valo() {
       <Sec
         title="What I did, and what the AI tools did"
         under={<Rows items={[
-          ['The app', 'React 19, TypeScript and Vite, with Radix UI for accessible dialogs and menus. The first load is under 250 KB of JavaScript; the map (MapLibre and OpenFreeMap) loads only when you open it.'],
+          ['The app', 'React 19, TypeScript and Vite, with Radix UI for accessible dialogs and menus. The first load is under 250 KB of compressed JavaScript; the map (MapLibre and OpenFreeMap) loads only when you open it.'],
           ['The rules', 'Astronomy, time zones and interpretation in plain TypeScript, without any interface or network code, so all of it can be unit-tested. Astronomy Engine runs on the device, so light and stars work offline.'],
           ['The data', 'A Cloudflare Worker gets weather from Open-Meteo, with MET Norway as a fallback. It caches, checks and limits requests, and keeps people’s IP addresses from the providers.'],
         ]} />}
@@ -128,7 +128,14 @@ export default function Valo() {
       </Sec>
 
       <Sec
-        title="The hardest decision was one I kept saying no to"
+        title="Why I left out the score"
+      >
+        <p>A single score would have made the app look simpler and the screenshots more exciting. Leaving it out meant the layout had to do the explaining, which is where the labels and the shared time axis came from.</p>
+        <p>Directing the build as well as the design also changed how I designed. When I could see exactly where a forecast value came from, labelling its certainty stopped feeling like a nice extra and became the core of the interface.</p>
+      </Sec>
+
+      <Sec
+        title="Planned next"
         under={<Rows items={[
           ['Compare places', 'Two or three locations side by side for the same evening.'],
           ['Opportunity calendar', 'The best upcoming windows for your profile, across the whole outlook.'],
@@ -136,10 +143,7 @@ export default function Valo() {
           ['Photo calculators', 'Depth of field and exposure helpers that use the same conditions.'],
         ]} />}
       >
-        <p>A single score would have made the app look simpler and the screenshots more exciting. Leaving it out meant the layout had to do the explaining, which is where the labels and the shared time axis came from.</p>
-        <p>Directing the build as well as the design also changed how I designed. When I could see exactly where a forecast value came from, labelling its certainty stopped feeling like a nice extra and became the core of the interface.</p>
         <p className="small-print">Weather data by Open-Meteo.com (CC BY 4.0) and MET Norway. Map © OpenFreeMap, OpenMapTiles and OpenStreetMap contributors. Astronomy by Astronomy Engine (MIT).</p>
-        <h3>Planned next</h3>
       </Sec>
     </Case>
   )

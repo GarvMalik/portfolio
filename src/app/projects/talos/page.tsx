@@ -57,7 +57,7 @@ export default function Talos() {
         title="Nobody knows their doctor’s email"
         under={<div className="handoff">
           <Fig src="/talos/qr-handoff.jpg" w={786} h={1713} phone alt="Talos’s handoff screen: a QR code with the title Show this to your doctor, using sample data" cap="What the patient holds up. Sample data." />
-          <Fig src="/talos/doctor-view.jpg" w={1400} h={922} sizes="(max-width: 899px) 92vw, 900px" alt="The doctor’s view after scanning: a one-page summary with pre-screening notes, using sample data" cap={<>What the doctor sees after scanning: one page, ready to print. The last line reads “Patient preferred not to answer the question about alcohol use”, so a skipped question shows up as skipped.</>} />
+          <Fig src="/talos/doctor-view.jpg" w={1400} h={922} sizes="(max-width: 899px) 92vw, 900px" alt="The doctor’s view after scanning: a one-page summary with pre-screening notes, using sample data" cap={<>What the doctor sees after scanning: one page, ready to print. The last line reads “Patient preferred not to answer the question about alcohol use”, so the doctor can see what the patient chose not to answer.</>} />
         </div>}
       >
         <p>Our plan was to email the summary to the doctor. Then we asked a simple question: which patient knows that address? So I replaced email with a QR code that the doctor scans at the appointment.</p>
