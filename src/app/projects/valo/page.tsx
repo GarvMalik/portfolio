@@ -7,6 +7,7 @@ import {
   useTheme, T,
   ThemeToggle, SiteNav, BackButton, ProjectNav,
   Stat, SectionHeading, ProcessStep, Card, Tag, SkipLink, ScreenStrip, Figure,
+  Glance, Decision, PhoneShot,
 } from '../_shared'
 
 if (typeof window !== 'undefined') gsap.registerPlugin(ScrollTrigger)
@@ -37,6 +38,18 @@ const PHASES = [
   { w: 68, c: '#7c8bbf' }, { w: 68, c: '#414a7a' }, { w: 68, c: '#2d3352' },
   { w: 227, c: '#1d2131' },
 ]
+
+// The app's labels for how certain a value is
+const PROVENANCE = [
+  { l: 'Calculated',     bg: '#e6e2f3', fg: '#3b3466', d: 'Exact astronomy for a flat, open horizon.' },
+  { l: 'Forecast',       bg: '#dcebef', fg: '#22505d', d: 'A weather model’s prediction. It can change.' },
+  { l: 'Estimate',       bg: '#dcebef', fg: '#22505d', i: true, d: 'From elevation data: hills, but not trees or buildings.' },
+  { l: 'Interpretation', bg: '#f3e5cc', fg: '#6b4510', d: 'Valo’s reading of the data. A suggestion.' },
+  { l: 'Your setting',   bg: '#e4e8e1', fg: '#2f3a2c', d: 'Something you chose, like your camera direction.' },
+]
+const ProvenanceTag = ({ t }: { t: (typeof PROVENANCE)[number] }) => (
+  <span className="inline-block px-2 py-1 text-[11px] font-semibold" style={{ background: t.bg, color: t.fg, borderRadius: 2, fontStyle: t.i ? 'italic' : 'normal' }}>{t.l}</span>
+)
 
 export default function Valo() {
   const container = useRef<HTMLDivElement>(null)
@@ -122,7 +135,7 @@ export default function Valo() {
         </div>
 
         <p className="project-fade-in font-mono text-sm max-w-xl leading-relaxed mb-6 relative z-10" style={{ color: c.textMuted }}>
-          <span style={{ color: c.text }}>When will the light be right?</span> Valo puts the sun and moon next to the forecast sky on one timeline, and explains what that means for your kind of photography, without hiding the data behind a score. <em>Valo</em> is Finnish for &ldquo;light&rdquo;.
+          <span style={{ color: c.text }}>When will the light be right?</span> Valo puts the sun, moon and stars next to the forecast sky, and explains what that means for your kind of photography, without hiding the data behind a score. <em>Valo</em> is Finnish for &ldquo;light&rdquo;.
         </p>
         <div className="project-fade-in flex flex-wrap gap-2 mb-8 relative z-10">
           {['Product Design', 'UX Research', 'Design System', 'Accessibility', 'AI-assisted build'].map(tag => (
@@ -168,7 +181,7 @@ export default function Valo() {
       <section className={`grid grid-cols-2 md:grid-cols-4 border-b ${tr}`} style={{ borderColor: c.border }}>
         {[
           { label: 'Role',     value: 'Solo: product design and direction' },
-          { label: 'Timeline', value: 'Nov 2026 · first release 28 Nov' },
+          { label: 'Developed', value: 'Dec 2026' },
           { label: 'Platform', value: 'Responsive web app · installable PWA' },
           { label: 'Tools',    value: 'Figma · Claude Code · React · MapLibre' },
         ].map((s, i) => (
@@ -178,6 +191,13 @@ export default function Valo() {
           </div>
         ))}
       </section>
+
+      {/* ── AT A GLANCE ── */}
+      <Glance c={c} accent={brand.primary} items={[
+        { label: 'Problem', text: 'Planning a photo shoot takes one app for the sun, one for the weather and one for the moon. The apps that combine them often reduce it all to a score that hides its reasons.' },
+        { label: 'My part', text: 'The concept, the product requirements, every design decision and the direction of the build. AI tools, including Claude Code, wrote the code.' },
+        { label: 'Result',  text: 'A live, installable web app that covers day and night, with no account. It is backed by 303 unit and integration tests and 102 browser tests.' },
+      ]} />
 
       {/* ── COVER ── */}
       <div className={`border-b px-6 md:px-16 py-12 ${tr}`} style={{ borderColor: c.border }}>
@@ -197,13 +217,15 @@ export default function Valo() {
           <div>
             <p className="text-[8px] uppercase font-mono tracking-[0.3em] mb-1" style={{ color: brand.primary }}>Desktop</p>
             <p className="font-mono text-[10px] mb-6" style={{ color: c.textFaint }}>
-              Real Tampere data from the running app, 1 Dec 2026. Scroll sideways, click to enlarge.
+              Screens from the running app. Scroll sideways, click to enlarge.
             </p>
             <ScreenStrip c={c} width={400} height={281} screens={[
               { src: '/valo/day-light-desktop.jpg',        label: 'Day view — light' },
               { src: '/valo/day-dark-desktop.jpg',         label: 'Day view — dark' },
-              { src: '/valo/map-light-desktop.jpg',        label: 'Light map' },
-              { src: '/valo/map-dark-desktop.jpg',         label: 'Light map — dark' },
+              { src: '/valo/map-light-desktop.jpg',        label: 'Map: sun and moon' },
+              { src: '/valo/stars-dark-desktop.jpg',       label: 'Map: stars — dark' },
+              { src: '/valo/stars-light-desktop.jpg',      label: 'Map: stars' },
+              { src: '/valo/map-dark-desktop.jpg',         label: 'Map: sun and moon — dark' },
               { src: '/valo/outlook-light-desktop.jpg',    label: '10-day outlook' },
               { src: '/valo/dialog-light-desktop.jpg',     label: 'Place search' },
               { src: '/valo/onboarding-light-desktop.jpg', label: 'Onboarding' },
@@ -216,6 +238,8 @@ export default function Valo() {
               { src: '/valo/day-light-mobile.jpg',      label: 'Day' },
               { src: '/valo/day-dark-mobile.jpg',       label: 'Day — dark' },
               { src: '/valo/map-light-mobile.jpg',      label: 'Map' },
+              { src: '/valo/stars-dark-mobile.jpg',     label: 'Star map' },
+              { src: '/valo/stars-panel-dark-mobile.jpg', label: 'Star trails' },
               { src: '/valo/outlook-light-mobile.jpg',  label: 'Outlook' },
               { src: '/valo/settings-light-mobile.jpg', label: 'Settings' },
             ]} />
@@ -274,24 +298,80 @@ export default function Valo() {
           </div>
         </div>
 
+        {/* ── DECISIONS ── */}
+        <div className="section-block">
+          <SectionHeading num="03" title="Four Decisions That Shaped It" c={c} />
+          <div className="space-y-20 md:space-y-24">
+
+            <Decision c={c} title="One time axis instead of three apps."
+              media={<Figure c={c} src="/valo/day-light-desktop.jpg" width={1280} height={900}
+                alt="Valo day view for Tampere: a timeline with light phases (night, nautical, golden, day), sun and moon elevation curves, cloud cover at three heights, precipitation, wind and temperature, with a marker at the current time"
+                caption="Day view. Everything lines up under the same hour." />}>
+              <p>
+                Good light needs several things at once: a low sun, the right cloud, no rain. Switching between apps means holding all of that in your head.
+              </p>
+              <p>
+                So light phases, sun and moon elevation, cloud at three heights, rain, wind and temperature share one timeline. You pick a time once and read down.
+              </p>
+            </Decision>
+
+            <Decision c={c} flip title="Say how certain each number is."
+              media={
+                <figure>
+                  <dl className="border p-6 space-y-4" style={{ borderColor: c.border, background: c.cardBg }}>
+                    {PROVENANCE.map(t => (
+                      <div key={t.l} className="grid sm:grid-cols-[8.5rem_1fr] gap-x-4 gap-y-2 items-start">
+                        <dt><ProvenanceTag t={t} /></dt>
+                        <dd className="font-mono text-sm leading-relaxed" style={{ color: c.text }}>{t.d}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                  <figcaption className="font-mono text-[11px] leading-relaxed mt-3" style={{ color: c.textMuted }}>The five labels used across the app.</figcaption>
+                </figure>
+              }>
+              <p>
+                Sunset can be calculated to the minute. Tomorrow&apos;s cloud can&apos;t. A single &ldquo;photo score&rdquo; mixes the two and makes the guess look as solid as the fact.
+              </p>
+              <p>
+                I left the score out. Each value carries a label for where it comes from, and suggestions list their reasons so you can disagree with them.
+              </p>
+            </Decision>
+
+            <Decision c={c} title="One map, two questions."
+              media={<Figure c={c} src="/valo/stars-dark-desktop.jpg" width={1280} height={900}
+                alt="Valo star map for La Palma: a line to the celestial pole in the north, a line to the Milky Way core in the south, a dashed line where it is first visible, and a shaded wedge for the camera's view"
+                caption="Stars view, La Palma in July. The names on the map match the key below it." />}>
+              <p>
+                By day you ask where the light comes from. At night you ask where to point for the stars. Showing both at once would put up to nine directions around one pin.
+              </p>
+              <p>
+                A switch separates them. Choosing Stars changes the lines, the key, the time shortcuts and the panel together, so everything on screen answers the same question.
+              </p>
+            </Decision>
+
+            <Decision c={c} flip title="Point the phone, not a slider."
+              media={<PhoneShot c={c} src="/valo/stars-panel-dark-mobile.jpg" width={585} height={1266}
+                alt="Stars panel on a phone: Dark sky, a diagram of star trails with the text Stars move up and to the right, 11 degrees from level, and a sharp-star limit of 14 seconds"
+                caption="The trails your camera would record, and the longest exposure before stars blur." />}>
+              <p>
+                Few people know their camera faces 170°. Everyone can point. With &ldquo;Use phone compass&rdquo;, turning the phone turns the camera view on the map and redraws the star trails for that direction.
+              </p>
+              <p>
+                A compass points to magnetic north, but a map uses true north. In Tampere they differ by about 10°, so Valo corrects for it.
+              </p>
+            </Decision>
+          </div>
+        </div>
+
         {/* ── KEY FEATURES ── */}
         <div className="section-block">
-          <SectionHeading num="03" title="Designing the Answer" c={c} />
-          <p className="font-mono text-sm leading-relaxed max-w-2xl mb-10" style={{ color: c.textMuted }}>
-            The heart of Valo is one keyboard-operable timeline. Light phases, sun and moon elevation, cloud at three heights, rain, wind and temperature all share the same time axis, so you can read across instead of switching apps.
-          </p>
-          <div className="mb-12">
-            <Figure
-              src="/valo/day-light-desktop.jpg"
-              alt="Valo day view for Tampere: a timeline with light phases (night, nautical, golden, day), sun and moon elevation curves, cloud cover at three heights, precipitation, wind and temperature, with a marker at the current time"
-              caption="Day view. Provenance tags (Calculated, Forecast) sit next to each heading, and the legend backs every colour with a word."
-              width={1280} height={900} c={c}
-            />
-          </div>
+          <SectionHeading num="04" title="What It Does" c={c} />
           <div className="grid md:grid-cols-2 gap-5">
             {[
               { f: 'Day timeline',            d: 'A real slider: arrows, Page Up/Down, Home/End and “N” for now. Below it: conditions at the selected time, a sun compass, daylight events, moon and night, and an hourly table.' },
               { f: 'Light map',               d: 'Shows where the light comes from, with sunrise, sunset and shadow directions. Drag the pin, compare with your camera heading, and check when the sun actually clears the hills using elevation data.' },
+              { f: 'Star planning',           d: 'Which way the stars move in your frame, where the celestial pole and the Milky Way are, when the sky is dark, and the longest exposure that keeps stars sharp with your lens.' },
+              { f: 'Phone compass',           d: 'Hold the phone where the camera will point and Valo follows. It asks for a calibration when the reading is poor, and a manual change always takes over.' },
               { f: 'Photography opportunities', d: 'Optional, rule-based windows such as golden hour, dark sky or soft light. Each one lists its reasons and a forecast-confidence label, so you can disagree with it.' },
               { f: 'Outlook, places & plans', d: 'Up to 10 days side by side to pick the best one. Saved places and plans use undo instead of confirmation dialogs.' },
               { f: 'Beginner → Pro modes',    d: 'Beginners get plain-English guide notes next to the data; Pro keeps the interface dense for people who already know what “nautical twilight” means.' },
@@ -307,7 +387,7 @@ export default function Valo() {
 
         {/* ── DESIGN SYSTEM ── */}
         <div className="section-block">
-          <SectionHeading num="04" title="Design System" c={c} />
+          <SectionHeading num="05" title="Design System" c={c} />
           <div className="grid md:grid-cols-2 gap-10 mb-10">
             <div>
               <p className="text-xl md:text-2xl font-black uppercase leading-tight tracking-tight mb-5" style={{ color: c.text }}>
@@ -333,15 +413,7 @@ export default function Valo() {
               {/* Provenance tags — the system's signature component */}
               <p className="text-[8px] uppercase font-mono tracking-[0.3em] mb-3" style={{ color: c.textFaint }}>Provenance tags</p>
               <div className="flex flex-wrap gap-2 mb-8">
-                {[
-                  { l: 'Calculated',     bg: '#e6e2f3', fg: '#3b3466' },
-                  { l: 'Forecast',       bg: '#dcebef', fg: '#22505d' },
-                  { l: 'Estimate',       bg: '#dcebef', fg: '#22505d', i: true },
-                  { l: 'Interpretation', bg: '#f3e5cc', fg: '#6b4510' },
-                  { l: 'Your setting',   bg: '#e4e8e1', fg: '#2f3a2c' },
-                ].map(t => (
-                  <span key={t.l} className="px-2 py-1 text-[11px] font-semibold" style={{ background: t.bg, color: t.fg, borderRadius: 2, fontStyle: t.i ? 'italic' : 'normal' }}>{t.l}</span>
-                ))}
+                {PROVENANCE.map(t => <ProvenanceTag key={t.l} t={t} />)}
               </div>
 
               <div className="grid grid-cols-2 gap-3">
@@ -349,7 +421,7 @@ export default function Valo() {
                   { k: '201',   v: 'variables in 6 collections' },
                   { k: '27',    v: 'component sets, 158 variants' },
                   { k: '35',    v: 'icons, instance-swappable' },
-                  { k: '72/72', v: 'contrast pairs pass AA' },
+                  { k: '80/80', v: 'contrast pairs pass AA' },
                 ].map(s => (
                   <div key={s.v} className="border p-3" style={{ borderColor: c.border, background: c.cardBg }}>
                     <p className="text-2xl font-black" style={{ color: brand.sun }}>{s.k}</p>
@@ -368,14 +440,14 @@ export default function Valo() {
 
         {/* ── ACCESSIBILITY & QUALITY ── */}
         <div className="section-block">
-          <SectionHeading num="05" title="Accessibility & Quality" c={c} />
+          <SectionHeading num="06" title="Accessibility & Quality" c={c} />
           <p className="font-mono text-sm leading-relaxed max-w-2xl mb-8" style={{ color: c.textMuted }}>
             Built to WCAG 2.2 AA from the start rather than audited at the end. A timeline chart is usually where accessibility breaks, so it got the most attention.
           </p>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
             {[
-              { s: '~180',   l: 'Unit & integration tests' },
-              { s: '77',     l: 'End-to-end tests' },
+              { s: '303',    l: 'Unit & integration tests' },
+              { s: '102',    l: 'Browser tests' },
               { s: '< 1 min', l: 'Sun times vs NASA JPL' },
               { s: '< 250 KB', l: 'First JS load (gzip)' },
             ].map(o => (
@@ -389,7 +461,7 @@ export default function Valo() {
             {[
               { step: 'The timeline is a real slider', body: 'It uses role="slider" with arrow, Page, Home/End and “N for now” keys, and an hourly table underneath as a text alternative to the chart.' },
               { step: 'Screen readers hear words, not symbols', body: 'Every value has spoken text, so “−3°” is read as “minus 3 degrees Celsius”. Focus returns to the trigger when a dialog closes, and targets are at least 24 px.' },
-              { step: 'Automated checks in both themes', body: 'axe-core scans every page in light and dark mode, and a contrast script checks all 72 colour-token pairs; every one passes.' },
+              { step: 'Automated checks in both themes', body: 'axe-core scans every page in light and dark mode, and a contrast script checks 80 colour-token pairs; every one passes.' },
               { step: 'Tested at the edges of the planet', body: 'Polar night, midnight sun and daylight-saving days are tested at 69.6° N, where most sun calculators quietly break.' },
             ].map(p => <ProcessStep key={p.step} step={p.step} body={p.body} c={c} accentBorder={brand.primary} />)}
           </div>
@@ -397,7 +469,7 @@ export default function Valo() {
 
         {/* ── ARCHITECTURE ── */}
         <div className="section-block">
-          <SectionHeading num="06" title="How It's Built" c={c} />
+          <SectionHeading num="07" title="How It's Built" c={c} />
           <p className="font-mono text-sm leading-relaxed max-w-2xl mb-8" style={{ color: c.textMuted }}>
             I made the design decisions: one shared timeline, no single score, and a label showing how certain each value is. AI tools, including Claude Code, wrote the code and helped with testing and the Figma library.
           </p>
@@ -405,7 +477,7 @@ export default function Valo() {
             {[
               { layer: 'Interface',     value: 'React 19 · TypeScript · Vite', detail: 'Radix UI primitives for accessible dialogs and menus, TanStack Query for data, zustand for state.' },
               { layer: 'Domain',        value: 'Pure TypeScript',              detail: 'Astronomy, time zones and interpretation rules with no UI or network code, so they are fully unit-tested.' },
-              { layer: 'Sun & moon',    value: 'Astronomy Engine',             detail: 'Runs on the device, so light calculations are instant and work offline.' },
+              { layer: 'Sun, moon & stars', value: 'Astronomy Engine',         detail: 'Runs on the device, so light and star calculations are instant and work offline.' },
               { layer: 'Map',           value: 'MapLibre GL + OpenFreeMap',    detail: 'Loaded only when you open the map, which keeps the first load small.' },
               { layer: 'API proxy',     value: 'Cloudflare Worker',            detail: 'Weather from Open-Meteo with MET Norway as fallback. Adds caching, validation and rate limiting, and keeps users’ IPs from the providers.' },
               { layer: 'Testing',       value: 'Vitest · Playwright · axe-core', detail: 'Separate suites for unit, integration, end-to-end and accessibility testing.' },
@@ -421,12 +493,13 @@ export default function Valo() {
 
         {/* ── WHAT'S NEXT ── */}
         <div className="section-block">
-          <SectionHeading num="07" title="What's Next" c={c} />
-          <div className="grid md:grid-cols-3 gap-4">
+          <SectionHeading num="08" title="What's Next" c={c} />
+          <div className="grid md:grid-cols-2 gap-4">
             {[
               { l: 'Compare places',       d: 'Put two or three locations side by side for the same evening.' },
               { l: 'Opportunity calendar', d: 'See the best upcoming windows for your profile across the whole outlook.' },
-              { l: 'Photo calculators',    d: 'Depth of field, exposure and star-trail helpers that use the same conditions.' },
+              { l: 'Stars above the hills', d: 'Check when hills hide the Milky Way, using the elevation data the sun already uses.' },
+              { l: 'Photo calculators',    d: 'Depth of field and exposure helpers that use the same conditions.' },
             ].map(x => (
               <div key={x.l} className="border p-5" style={{ borderColor: c.border, background: c.cardBg }}>
                 <p className="text-[8px] uppercase font-mono tracking-widest mb-1" style={{ color: brand.primary }}>Planned</p>
@@ -439,7 +512,7 @@ export default function Valo() {
 
         {/* ── REFLECTION ── */}
         <div className="section-block border-t pt-14" style={{ borderColor: c.border }}>
-          <SectionHeading num="08" title="Reflection" c={c} />
+          <SectionHeading num="09" title="Reflection" c={c} />
           <div className="max-w-2xl space-y-4">
             <p className="font-mono text-sm leading-relaxed" style={{ color: c.textMuted }}>
               The hardest design decision was the one I kept saying no to: a single score. It would have made the app look simpler and the screenshots more exciting. Leaving it out meant the layout itself had to do the explaining, which is where the provenance tags and the shared time axis came from.

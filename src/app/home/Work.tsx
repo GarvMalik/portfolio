@@ -32,7 +32,7 @@ const FEATURED: Featured[] = [
   {
     title: 'Valo',
     question: 'When will the light be right?',
-    desc: 'Planning a photo shoot usually means one app for the sun, one for the weather and one for the moon. Valo puts them on a single timeline and labels every value by how certain it is.',
+    desc: 'Planning a photo shoot usually means one app for the sun, one for the weather and one for the moon. Valo puts them on a single timeline, maps where the light and the stars will be, and labels every value by how certain it is.',
     role: 'Personal project. Designed and directed by me, built with AI tools.',
     tags: ['Product design', 'Design system', 'Accessibility'],
     accent: '#8CC3CF',
