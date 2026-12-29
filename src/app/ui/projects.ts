@@ -112,8 +112,8 @@ export const MORE: Project[] = [
     on: '#ffffff',
     accent: ['#f08a5f', '#9a3a14'],
     pale: '#f8e9e0',
-    shot: { src: '/home/cityloop.jpg', w: 600, h: 1061, alt: 'CityLoop’s Moodcast screen: 12 degrees, a rain alert, and places picked for the weather' },
-    crops: [{ x: 0.008, y: 0.427, w: 0.787, h: 0.43, alt: '' }],
+    shot: { src: '/cityloop/moodcast.jpg', w: 780, h: 1657, alt: 'CityLoop’s Moodcast screen: 12 degrees, a rain alert, and places picked for the weather' },
+    crops: [{ x: 0.046, y: 0.455, w: 0.754, h: 0.343, alt: 'CityLoop suggests a folk spa for a rainy day: A warm spot to unwind while it rains outside.' }],
     cta: 'Read the case study',
   },
   {
@@ -127,8 +127,8 @@ export const MORE: Project[] = [
     on: '#ffffff',
     accent: ['#8db4ff', '#1b4fc4'],
     pale: '#e8effd',
-    shot: { src: '/home/playpal.jpg', w: 600, h: 1100, alt: 'PlayPal’s home screen: upcoming games, Find players and Find venue' },
-    crops: [{ x: 0, y: 0.61, w: 1, h: 0.29, alt: '' }],
+    shot: { src: '/playpal/play.jpg', w: 780, h: 2068, alt: 'PlayPal’s Play screen: open games you can join, by sport and date' },
+    crops: [{ x: 0.056, y: 0.6, w: 0.888, h: 0.196, alt: 'An open game in PlayPal: doubles, 3 going, 1 spot left, Tuesday 14:30 in Hervanta, for proficient to master players.' }],
     cta: 'Read the case study',
   },
   {

@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 export const metadata: Metadata = {
   title: 'CityLoop — Mood-Based City Discovery',
   description:
-    'UX/UI design case study by Garv Malik. CityLoop surfaces local places and events in Tampere based on mood, weather, and time of day. Research-led design with Figma.',
+    'UX/UI design case study by Garv Malik. CityLoop suggests places and events in Tampere based on mood, weather and time of day. Course project, team of four.',
   alternates: { canonical: 'https://garvmalik.lol/projects/cityloop' },
   openGraph: {
     title: 'CityLoop — Garv Malik',

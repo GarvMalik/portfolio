@@ -127,7 +127,7 @@ export default function Kajo() {
           ['The rules', 'Plain TypeScript: night window, aurora models (OVATION, Kp, FMI magnetometers), the cloud estimate, confidence and the cloud-gap finder. No network code, so all of it can be unit-tested.'],
           ['The data', 'A Cloudflare Worker checks and caches data from NOAA SWPC, FMI, MET Norway and Open-Meteo, limits request rates and removes API keys.'],
           ['The app', 'React 19 and TanStack Query. It works offline and clearly labels old data “not a live forecast”. The map loads only when you open it.'],
-          ['The checks', '124 unit and integration tests, and 162 Playwright runs on desktop and Pixel 7. axe-core checks WCAG 2.2 AA on 8 of the 9 routes in both themes. The map is the one left out.'],
+          ['The checks', '124 unit and integration tests, and 162 Playwright runs on desktop and Pixel 7. axe-core checks WCAG 2.2 AA on 8 of the 9 routes in both themes. The map is the one left out. Layouts are checked for overflow at 320 px and 375 px.'],
         ]} />}
       >
         <p>I made the design decisions: what the app should answer, how it should look, and what it should refuse to claim. AI tools, including Claude Code, wrote the code and helped with the audits and the Figma design system.</p>

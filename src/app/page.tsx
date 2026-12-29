@@ -36,7 +36,7 @@ const Small = ({ p }: { p: Project }) => {
     <article id={p.slug} className="small" style={colours(p)}>
       <p className="tag"><b>{p.name}</b> {p.kind}</p>
       <h2 className="caps q">{p.question}</h2>
-      {p.shot && <div className="pic"><Cropped shot={p.shot} crop={{ ...p.crops![0], alt: p.shot.alt }} sizes="(max-width: 479px) 100vw, 480px" /></div>}
+      {p.shot && <Answer slug={p.slug}><div className="pic"><Cropped shot={p.shot} crop={p.crops![0]} sizes="(max-width: 479px) 100vw, 480px" /></div></Answer>}
       {bars && (
         <div className="bars" role="img" aria-label={`${bars.label}: ${bars.rows.map(r => `${r[0]} ${r[2]}`).join(', ')}`}>
           {bars.rows.map(([name, n, text]) => <div key={name}><span>{name}</span><span><span style={{ width: `${(n / bars.max) * 100}%` }}>{text}</span></span></div>)}

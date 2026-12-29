@@ -170,7 +170,7 @@ b, strong { font-weight: 650; }
 /* === Case study: shell ====================================================
    The page keeps the project's colour: full strength in the opening, a deep or
    pale version of it behind the reading. */
-.world { --ground: color-mix(in oklab, var(--c) 26%, var(--base)); --accent: var(--ad); background: var(--ground); color: var(--ink); }
+.world { --ground: color-mix(in oklab, var(--c) var(--mix), var(--base)); --accent: var(--ad); background: var(--ground); color: var(--ink); }
 [data-theme="light"] .world { --ground: var(--pale); --accent: var(--al); }
 .world > .top, .open { background: var(--c); color: var(--on); }
 .open { display: grid; gap: 32px 5vw; padding: 20px var(--pad) 0; overflow: hidden; }
@@ -213,9 +213,11 @@ main > .sec:last-child { padding-bottom: var(--gap); }
 @media (min-width: 900px) {
   .sec { grid-template-columns: repeat(12, 1fr); column-gap: 32px; row-gap: 36px; }
   .sec h2, .under { grid-column: 1 / -1; }
-  .txt { grid-column: 1 / span 7; }
+  .sec:not(.has-side) h2 { grid-column: 1 / span 6; }
+  .txt { grid-column: 7 / -1; font-size: 19px; }
   .has-side .txt { grid-column: 1 / span 6; }
   .side { grid-column: 8 / -1; }
+  .side > .phone { margin-inline: auto; }
   .flip .side { grid-column: 1 / span 5; grid-row: 2; }
   .flip .txt { grid-column: 7 / -1; }
   .wide-side .side { grid-column: 7 / -1; }
@@ -228,7 +230,7 @@ figcaption { margin-top: 10px; font-size: 16px; line-height: 1.45; color: var(--
 .fig.phone { max-width: 300px; }
 .zoom { position: relative; display: block; width: 100%; overflow: hidden; border-radius: 14px; cursor: zoom-in; box-shadow: 0 0 0 1px var(--rule); }
 .phone .zoom { border-radius: 22px; }
-.zoom-tag { position: absolute; right: 10px; bottom: 10px; padding: 5px 12px; border-radius: 99px; background: #0b0a09; color: #ece7d8; font-size: 15px; line-height: 1.4; }
+.zoom-tag { position: absolute; right: 8px; bottom: 8px; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #0b0a09; color: #ece7d8; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.35); }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .pair .fig + .fig, .set .fig + .fig { margin-top: 0; }
 .pair .phone { max-width: none; }
@@ -236,6 +238,7 @@ figcaption { margin-top: 10px; font-size: 16px; line-height: 1.45; color: var(--
 .set .phone { max-width: none; }
 .set figcaption b { display: block; color: var(--ink); font-size: 18px; }
 @media (min-width: 900px) { .set { grid-template-columns: repeat(4, 1fr); } .set.three { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 900px) { .set.two { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 899px) { .set.stack { grid-template-columns: 1fr; } }
 
 .viewer { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #0b0a09; color: #ece7d8; }
@@ -265,6 +268,8 @@ figcaption { margin-top: 10px; font-size: 16px; line-height: 1.45; color: var(--
 .nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 24px 28px; }
 .nums div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
 .nums dd { font-size: clamp(50px, 5vw, 76px); color: var(--accent); }
+.txt .nums:not(.long) { grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 24px 20px; }
+.txt .nums dd { font-size: clamp(48px, 4.2vw, 60px); }
 .nums.long { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
 .nums dt { font-size: 17px; line-height: 1.4; }
 .turns { display: grid; gap: 40px 32px; }
@@ -274,6 +279,12 @@ figcaption { margin-top: 10px; font-size: 16px; line-height: 1.45; color: var(--
 @media (min-width: 900px) { .turns { grid-template-columns: repeat(3, 1fr); } }
 .said { font-size: clamp(22px, 2.1vw, 30px); line-height: 1.35; text-wrap: balance; }
 .said::before { content: "“"; } .said::after { content: "”"; }
+
+.quotes { display: grid; gap: 28px 48px; margin-bottom: 48px; }
+@media (min-width: 900px) { .quotes { grid-template-columns: 1fr 1fr; } }
+.handoff { display: grid; gap: 32px 40px; align-items: start; }
+.handoff .fig + .fig { margin-top: 0; }
+@media (min-width: 900px) { .handoff { grid-template-columns: 300px 1fr; } }
 
 /* Interactive demo */
 .demo { background: #0a1020; color: #eaf0f8; border-radius: 20px; padding: clamp(20px, 2.4vw, 32px); }
@@ -293,10 +304,13 @@ figcaption { margin-top: 10px; font-size: 16px; line-height: 1.45; color: var(--
 .chart { display: grid; gap: 10px; }
 .chart > div { display: grid; grid-template-columns: 9em 1fr; gap: 12px; align-items: center; line-height: 1.25; }
 .chart .bar { display: flex; align-items: center; gap: 10px; }
-.chart .bar i { display: block; height: 28px; border-radius: 0 5px 5px 0; background: var(--accent); }
+.chart .bar b { white-space: nowrap; }
+.chart .bar i { flex: none; display: block; height: 28px; border-radius: 0 5px 5px 0; background: var(--accent); }
 .scroll { overflow-x: auto; }
 .scroll table { width: 100%; border-collapse: collapse; }
 .scroll th, .scroll td { padding: 12px 16px 12px 0; border-top: 1px solid var(--rule); text-align: left; vertical-align: top; }
+
+@media (max-width: 599px) { .chart > div { grid-template-columns: 1fr; gap: 2px; } }
 
 /* Next project */
 .next { display: block; padding: 32px var(--pad) 44px; text-decoration: none; }
@@ -317,6 +331,8 @@ figcaption { margin-top: 10px; font-size: 16px; line-height: 1.45; color: var(--
 ::view-transition-new(.at-talos), ::view-transition-old(.at-talos) { object-position: 0 17%; }
 ::view-transition-new(.at-valo), ::view-transition-old(.at-valo) { object-position: 0 36%; }
 ::view-transition-new(.at-mytown), ::view-transition-old(.at-mytown) { object-position: 0 93%; }
+::view-transition-new(.at-cityloop), ::view-transition-old(.at-cityloop) { object-position: 0 69%; }
+::view-transition-new(.at-playpal), ::view-transition-old(.at-playpal) { object-position: 0 75%; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; }

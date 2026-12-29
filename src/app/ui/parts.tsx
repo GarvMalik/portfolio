@@ -73,7 +73,7 @@ export const Answer = ({ slug, children }: Kids & { slug: string }) => (
   </ViewTransition>
 )
 
-const colours = (p: Project) => ({ '--c': p.colour, '--on': p.on, '--ad': p.accent[0], '--al': p.accent[1], '--pale': p.pale }) as React.CSSProperties
+const colours = (p: Project) => ({ '--c': p.colour, '--on': p.on, '--ad': p.accent[0], '--al': p.accent[1], '--pale': p.pale, '--mix': p.on === '#ffffff' ? '26%' : '11%' }) as React.CSSProperties
 
 /** Page shell for a case study: question, plain answer, facts, and the screen the homepage crop came from. */
 export function Case({ slug, lead, facts, hero, children }: Kids & {
@@ -122,18 +122,24 @@ export const HeroScreen = ({ slug }: { slug: string }) => {
 }
 
 /** One chapter: heading, text, and optionally a figure beside or under the text it explains. */
-export const Sec = ({ title, side, under, flip, children }: Kids & { title: string; side?: React.ReactNode; under?: React.ReactNode; flip?: boolean }) => (
-  <section className={`sec${side ? ' has-side' : ''}${flip ? ' flip' : ''}`}>
+export const Sec = ({ id, title, side, under, flip, children }: { children?: React.ReactNode; id?: string; title: string; side?: React.ReactNode; under?: React.ReactNode; flip?: boolean }) => (
+  <section id={id} className={`sec${side ? ' has-side' : ''}${flip ? ' flip' : ''}`}>
     <h2 className="caps">{title}</h2>
-    <div className="txt">{children}</div>
+    {children && <div className="txt">{children}</div>}
     {side && <div className="side">{side}</div>}
     {under && <div className="under">{under}</div>}
   </section>
 )
 
-export const Fig = ({ src, w, h, alt, cap, sizes = '(max-width: 899px) 92vw, 600px', phone }: Shot & { cap?: React.ReactNode; sizes?: string; phone?: boolean }) => (
+export const Fig = ({ src, w, h, alt, cap, sizes = '(max-width: 899px) 92vw, 600px', phone, full }: Shot & {
+  cap?: React.ReactNode
+  sizes?: string
+  phone?: boolean
+  /** A longer version to open when enlarged. */
+  full?: { src: string; h: number }
+}) => (
   <figure className={phone ? 'fig phone' : 'fig'}>
-    <Zoom src={src} w={w} h={h} alt={alt}><Image src={src} width={w} height={h} alt={alt} sizes={phone ? '(max-width: 899px) 60vw, 300px' : sizes} /></Zoom>
+    <Zoom src={full?.src ?? src} w={w} h={full?.h ?? h} alt={alt}><Image src={src} width={w} height={h} alt={alt} sizes={phone ? '(max-width: 899px) 60vw, 300px' : sizes} /></Zoom>
     {cap && <figcaption>{cap}</figcaption>}
   </figure>
 )
@@ -163,6 +169,13 @@ export const Rows = ({ items }: { items: [React.ReactNode, React.ReactNode][] })
 /** A few numbers, each with what it means. */
 export const Nums = ({ items, long }: { items: [string, string][]; long?: boolean }) => (
   <dl className={long ? 'nums long' : 'nums'}>{items.map(([n, t]) => <div key={t}><dt>{t}</dt><dd className="caps">{n}</dd></div>)}</dl>
+)
+
+/** Horizontal bars on a zero baseline, with the value written on each. */
+export const Bars = ({ label, max, items }: { label: string; max: number; items: [name: string, value: number, text: string][] }) => (
+  <div className="chart" role="img" aria-label={`${label}: ${items.map(([n, , t]) => `${n} ${t}`).join(', ')}`}>
+    {items.map(([n, v, t]) => <div key={n}><span>{n}</span><span className="bar"><i style={{ width: `calc((100% - 5.5em) * ${v / max})` }} /><b>{t}</b></span></div>)}
+  </div>
 )
 
 export { colours }

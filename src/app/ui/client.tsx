@@ -58,7 +58,9 @@ export function Zoom({ src, w, h, alt, children }: { src: string; w: number; h: 
     <>
       <button type="button" className="zoom" aria-label={`Enlarge image: ${alt}`} onClick={() => setOpen(true)}>
         {children}
-        <span className="zoom-tag" aria-hidden="true">Enlarge</span>
+        <span className="zoom-tag" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2"><path d="M9 2h5v5M7 14H2V9M14 2 9.5 6.5M2 14l4.5-4.5" /></svg>
+        </span>
       </button>
       {open && (
         <dialog ref={ref} className="viewer" aria-label={alt} onClose={() => setOpen(false)} onClick={e => { if (e.target === e.currentTarget) ref.current?.close() }}>
