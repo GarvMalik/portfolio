@@ -1,7 +1,6 @@
 import type { Metadata } from "next"
-import { Bebas_Neue, JetBrains_Mono } from "next/font/google"
+import { Atkinson_Hyperlegible_Next, Bebas_Neue } from "next/font/google"
 import "./globals.css"
-import { PageTransitionProvider } from "./cinematic/PageTransition"
 
 const bebasNeue = Bebas_Neue({
   weight: "400",
@@ -10,11 +9,15 @@ const bebasNeue = Bebas_Neue({
   display: "swap",
 })
 
-const jetbrainsMono = JetBrains_Mono({
+// Drawn by the Braille Institute for low-vision readers.
+const atkinson = Atkinson_Hyperlegible_Next({
   subsets: ["latin"],
-  variable: "--font-jetbrains",
+  variable: "--font-atkinson",
   display: "swap",
 })
+
+// Runs before first paint, so a saved light theme never flashes dark.
+const THEME = `try{if(localStorage.getItem("gm-theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}`
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://garvmalik.lol"),
@@ -80,16 +83,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      className={`h-full ${bebasNeue.variable} ${jetbrainsMono.variable}`}
-      suppressHydrationWarning
-    >
-      <body className="min-h-full flex flex-col antialiased" suppressHydrationWarning>
-        <PageTransitionProvider>
-          {children}
-        </PageTransitionProvider>
-      </body>
+    <html lang="en" data-theme="dark" data-scroll-behavior="smooth" className={`${bebasNeue.variable} ${atkinson.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME }} />
+      </head>
+      <body>{children}</body>
     </html>
   )
 }
