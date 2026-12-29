@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 export const metadata: Metadata = {
   title: 'Valo — Light & Weather Planning for Photographers',
   description:
-    'Case study by Garv Malik. Valo puts the sun, moon and forecast sky on one accessible timeline for photographers, with every value labelled by how certain it is. Designed and directed by Garv, built with AI tools.',
+    'Case study by Garv Malik. Valo puts the sun, moon, stars and forecast sky in one accessible planner for photographers, with every value labelled by how certain it is. Designed and directed by Garv, built with AI tools.',
   alternates: { canonical: 'https://garvmalik.lol/projects/valo' },
   openGraph: {
     title: 'Valo — Garv Malik',
