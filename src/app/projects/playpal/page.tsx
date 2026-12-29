@@ -40,7 +40,7 @@ export default function PlayPal() {
       </Sec>
 
       <Sec
-        title="Creating a game went from many steps to one screen"
+        title="Everything a new game needs, on one screen"
         under={<div className="set three">
           <Fig {...phone('create', 1699)} alt="PlayPal’s Create Game screen: sport, area, date, time, access and skill level on one page" cap={<><b>1. Set it up</b> Sport, area, date, time, who can join and what level.</>} />
           <Fig {...phone('players', 1699)} alt="PlayPal’s game screen with Find your venue, instructions and a player list" cap={<><b>2. Add the rest</b> Find the venue from inside the game, then invite people.</>} />

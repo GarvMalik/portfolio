@@ -1,7 +1,7 @@
 import { Case, Fig, HeroScreen, Nums, Out, Pins, Rows, Sec } from '../../ui/parts'
 import { VerdictDemo } from './VerdictDemo'
 
-const phone = (name: string) => ({ src: `/kajo/${name}.jpg`, w: 585, h: 1266, phone: true })
+const phone = (name: string) => ({ src: `/kajo/${name}-screen.jpg`, w: 585, h: 994, phone: true })
 
 export default function Kajo() {
   return (
@@ -27,12 +27,12 @@ export default function Kajo() {
         under={
           <Pins
             wide={{ src: '/kajo/tonight-night-desktop.jpg', w: 1280, h: 860, alt: 'Kajo’s Tonight page on desktop. The verdict reads Not favourable tonight, above an outlook meter, forecast confidence, and three cards for activity, sky and darkness.' }}
-            tall={{ src: '/kajo/tonight-night-mobile.jpg', w: 585, h: 1266, alt: 'Kajo’s Tonight page on a phone. The verdict reads Not favourable tonight, above an outlook meter and forecast confidence.' }}
+            tall={{ src: '/kajo/tonight-night-screen.jpg', w: 585, h: 994, alt: 'Kajo’s Tonight page on a phone. The verdict reads Not favourable tonight, above an outlook meter and forecast confidence.' }}
             notes={[
-              { wide: [0.064, 0.227], tall: [0.042, 0.2], text: <><b>The answer is a sentence.</b> It opens with the verdict and names the reason: clouds, about 98%.</> },
-              { wide: [0.064, 0.43], tall: [0.042, 0.4], text: <><b>Five steps, not a percentage.</b> Kajo won’t show a percentage until its accuracy on past nights is proven.</> },
-              { wide: [0.25, 0.37], tall: [0.6, 0.35], text: <><b>Confidence is separate.</b> A low chance and an uncertain forecast are different things, so they never share a number.</> },
-              { wide: [0.5, 0.669], tall: [0.042, 0.83], text: <><b>Three questions, answered on their own.</b> Is there activity? Can you see the sky? Is it dark enough? Here activity was moderate, and the answer was still no.</> },
+              { wide: [0.064, 0.227], tall: [0.02, 0.255], text: <><b>The answer is a sentence.</b> It opens with the verdict and names the reason: clouds, about 98%.</> },
+              { wide: [0.064, 0.43], tall: [0.02, 0.523], text: <><b>Five steps, not a percentage.</b> Kajo won’t show a percentage until its accuracy on past nights is proven.</> },
+              { wide: [0.25, 0.37], tall: [0.955, 0.51], text: <><b>Confidence is separate.</b> A low chance and an uncertain forecast are different things, so they never share a number.</> },
+              { wide: [0.5, 0.669], text: <><b>Three questions, answered on their own.</b> Is there activity? Can you see the sky? Is it dark enough? Here activity was moderate, and the answer was still no.</> },
             ]}
           />
         }
@@ -49,8 +49,8 @@ export default function Kajo() {
         title="One switch turns everything red"
         flip
         side={<div className="pair">
-          <Fig {...phone('tonight-night-mobile')} alt="Tonight in Kajo’s normal dark theme" cap="Night" />
-          <Fig {...phone('tonight-nightvision-mobile')} alt="The same Tonight screen in red Night-vision mode" cap="Night vision: same layout, no blue, green or white" />
+          <Fig {...phone('tonight-night')} alt="Tonight in Kajo’s normal dark theme" cap="Night" />
+          <Fig {...phone('tonight-nightvision')} alt="The same Tonight screen in red Night-vision mode" cap="Night vision: same layout, no blue, green or white" />
         </div>}
       >
         <p>Red light preserves dark adaptation, so Night-vision mode removes every blue, green and white pixel. Fills, strokes, text and shadows all use named colours, so the same components switch without anyone recolouring them. The Figma library works the same way.</p>
@@ -96,10 +96,10 @@ export default function Kajo() {
       <Sec
         title="The other screens"
         under={<div className="set">
-          <Fig {...phone('forecast-night-mobile')} alt="Kajo’s Forecast screen with an hour-by-hour timeline" cap={<><b>Forecast</b> Outlook, activity, cloud, darkness and Moon, hour by hour, with a jump to the peak.</>} />
-          <Fig {...phone('weather-night-mobile')} alt="Kajo’s Weather screen with cloud models" cap={<><b>Weather</b> Four cloud models and the nearest weather station.</>} />
+          <Fig {...phone('forecast-night')} alt="Kajo’s Forecast screen with an hour-by-hour timeline" cap={<><b>Forecast</b> The night hour by hour. Activity, cloud, darkness and Moon follow the same timeline.</>} />
+          <Fig {...phone('weather-night')} alt="Kajo’s Weather screen with cloud models" cap={<><b>Weather</b> The sky now, and whether the cloud models agree.</>} />
           <Fig src="/kajo/map-night-mobile.jpg" w={585} h={996} phone alt="Kajo’s Map screen with the aurora oval over Finland" cap={<><b>Map</b> Where the aurora oval sits now.</>} />
-          <Fig {...phone('compare-night-mobile')} alt="Kajo’s Compare screen with several places" cap={<><b>Compare</b> Your places, side by side.</>} />
+          <Fig {...phone('compare-night')} alt="Kajo’s Compare screen with several places" cap={<><b>Compare</b> Your places, side by side.</>} />
         </div>}
       >
         <p>If the answer is no where you are, Kajo can suggest a clearer place within 120 km. It only does that when every cloud model agrees, and it adds road-safety notes.</p>

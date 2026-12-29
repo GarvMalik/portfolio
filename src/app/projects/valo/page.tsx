@@ -28,9 +28,9 @@ export default function Valo() {
             wide={{ src: '/valo/day-tampere-desktop.jpg', w: 2560, h: 1690, alt: 'Valo’s Day view for Tampere on 29 December: light phases, sun and moon, cloud, rain, wind and temperature share one timeline.' }}
             tall={{ src: '/valo/timeline-phone.jpg', w: 1048, h: 1420, alt: 'The same timeline on a phone.' }}
             notes={[
-              { wide: [0.022, 0.57], tall: [0.955, 0.272], text: <><b>The light, by name.</b> Night, blue, golden, day. In late December, Tampere’s whole short day is golden hour.</> },
-              { wide: [0.022, 0.645], tall: [0.955, 0.37], text: <><b>Sun and moon.</b> The curve shows how high they climb, so you can see how low the light will be.</> },
-              { wide: [0.022, 0.72], tall: [0.955, 0.56], text: <><b>Cloud at three heights.</b> High, middle and low are drawn separately, hour by hour.</> },
+              { wide: [0, 0.57], tall: [0.955, 0.272], text: <><b>The light, by name.</b> Night, blue, golden, day. In late December, Tampere’s whole short day is golden hour.</> },
+              { wide: [0, 0.645], tall: [0.955, 0.37], text: <><b>Sun and moon.</b> The curve shows how high they climb, so you can see how low the light will be.</> },
+              { wide: [0, 0.72], tall: [0.955, 0.56], text: <><b>Cloud at three heights.</b> High, middle and low are drawn separately, hour by hour.</> },
               { wide: [0.675, 0.525], tall: [0.69, 0.2], text: <><b>Pick a time once.</b> Move the line and read down. Everything under it belongs to the same moment.</> },
             ]}
           />
@@ -88,9 +88,9 @@ export default function Valo() {
       <Sec
         title="Around the timeline"
         under={<div className="set">
-          <Fig {...phone('outlook-light-mobile')} alt="Valo’s Outlook: the coming days with sunrise, sunset, cloud and wind" cap={<><b>Outlook</b> Up to 10 days side by side, to pick the best one.</>} />
+          <Fig {...phone('outlook-light-screen')} h={994} alt="Valo’s Outlook: the coming days with sunrise, sunset, cloud and wind" cap={<><b>Outlook</b> Up to 10 days side by side, to pick the best one.</>} />
           <Fig {...phone('map-light-mobile')} alt="Valo’s light map on a phone" cap={<><b>Light map</b> Drag the pin to see when the sun clears the hills there.</>} />
-          <Fig {...phone('settings-light-mobile')} alt="Valo’s settings with photography profiles such as General, Landscape and Street" cap={<><b>Profiles</b> What you shoot decides what gets highlighted. All data stays visible.</>} />
+          <Fig {...phone('settings-light-screen')} h={994} alt="Valo’s settings with photography profiles such as General, Landscape and Street" cap={<><b>Profiles</b> What you shoot decides what gets highlighted. All data stays visible.</>} />
           <Fig {...phone('day-dark-mobile')} alt="Valo’s Day view in the dark theme with the guide to its labels open" cap={<><b>Guide notes</b> Beginners get plain English beside the data. Pro mode stays dense.</>} />
         </div>}
       >

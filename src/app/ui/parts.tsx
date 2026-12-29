@@ -20,9 +20,9 @@ export const Header = ({ back }: { back?: string }) => (
     <header className="top">
       {back ? <Link href={`/#${back}`} transitionTypes={['close']} className="home"><span aria-hidden="true">← </span>All work</Link> : <Link href="/" className="home">Garv Malik</Link>}
       <nav aria-label="Main">
-        {!back && <a href="#projects">Work</a>}
-        <Link href="/#about" className="wide">About</Link>
-        <a href="/garv-malik-cv.pdf" download>CV<span className="sr-only"> (download PDF)</span></a>
+        {!back && <a href="#projects" className="wide">Work</a>}
+        <Link href="/#about" className={back && 'wide'}>About</Link>
+        <a href="/garv-malik-cv.pdf" target="_blank" rel="noopener">CV<span className="sr-only"> (PDF, opens in a new tab)</span></a>
         <a href="#contact">Contact</a>
       </nav>
       <ThemeToggle />
@@ -76,11 +76,13 @@ export const Answer = ({ slug, children }: Kids & { slug: string }) => (
 const colours = (p: Project) => ({ '--c': p.colour, '--on': p.on, '--ad': p.accent[0], '--al': p.accent[1], '--pale': p.pale, '--mix': p.on === '#ffffff' ? '26%' : '11%' }) as React.CSSProperties
 
 /** Page shell for a case study: question, plain answer, facts, and the screen the homepage crop came from. */
-export function Case({ slug, lead, facts, hero, children }: Kids & {
+export function Case({ slug, lead, facts, hero, chart, children }: Kids & {
   slug: string
   lead: React.ReactNode
   facts: [string, React.ReactNode][]
   hero?: React.ReactNode
+  /** For studies without screens: the main result, shown beside the question. */
+  chart?: React.ReactNode
 }) {
   const p = project(slug)
   const next = ALL[(ALL.indexOf(p) + 1) % ALL.length]
@@ -88,7 +90,7 @@ export function Case({ slug, lead, facts, hero, children }: Kids & {
     <div className="world" style={colours(p)}>
       <Header back={slug} />
       <main id="main-content">
-        <section className={hero ? 'open' : 'open plain'}>
+        <section className={hero ? 'open' : 'open charted'}>
           <div className="open-text">
             <p className="tag"><b>{p.name}</b> {p.kind}</p>
             <h1 className="caps q">{p.question}</h1>
@@ -98,6 +100,7 @@ export function Case({ slug, lead, facts, hero, children }: Kids & {
             </dl>
           </div>
           {hero && <div className="open-shot">{hero}</div>}
+          {chart}
         </section>
         {children}
       </main>
@@ -126,8 +129,9 @@ export const HeroScreen = ({ slug }: { slug: string }) => {
 /** One chapter: heading, text, and optionally a figure beside or under the text it explains. */
 export const Sec = ({ id, title, side, under, flip, children }: { children?: React.ReactNode; id?: string; title: string; side?: React.ReactNode; under?: React.ReactNode; flip?: boolean }) => (
   <section id={id} className={`sec${side ? ' has-side' : ''}${flip ? ' flip' : ''}`}>
-    <h2 className="caps">{title}</h2>
-    {children && <div className="txt">{children}</div>}
+    {side
+      ? <div className="talk"><h2 className="caps">{title}</h2><div className="txt">{children}</div></div>
+      : <><h2 className="caps">{title}</h2>{children && <div className="txt">{children}</div>}</>}
     {side && <div className="side">{side}</div>}
     {under && <div className="under">{under}</div>}
   </section>
@@ -150,16 +154,20 @@ export const Fig = ({ src, w, h, alt, cap, sizes = '(max-width: 899px) 92vw, 600
 export const Pins = ({ wide, tall, notes }: {
   wide: Shot
   tall: Shot
-  notes: { wide: [number, number]; tall: [number, number]; text: React.ReactNode }[]
+  /** Leave out `tall` when the phone picture doesn't show the thing. */
+  notes: { wide: [number, number]; tall?: [number, number]; text: React.ReactNode }[]
 }) => (
   <div className="pins">
     {([['wide', wide, '(max-width: 899px) 1px, 860px'], ['tall', tall, '(max-width: 899px) 80vw, 1px']] as const).map(([k, s, sizes]) => (
       <div key={k} className={`pinned on-${k}`}>
-        <Image src={s.src} width={s.w} height={s.h} alt={s.alt} sizes={sizes} />
-        {notes.map((n, i) => <span key={i} className="pin" aria-hidden="true" style={{ left: `${n[k][0] * 100}%`, top: `${n[k][1] * 100}%` }}>{i + 1}</span>)}
+        <Zoom {...s}><Image src={s.src} width={s.w} height={s.h} alt="" sizes={sizes} /></Zoom>
+        {notes.map((n, i) => {
+          const at = n[k]
+          return at && <span key={i} className="pin" aria-hidden="true" style={{ left: `${at[0] * 100}%`, top: `${at[1] * 100}%` }}>{i + 1}</span>
+        })}
       </div>
     ))}
-    <ol>{notes.map((n, i) => <li key={i}>{n.text}</li>)}</ol>
+    <ol>{notes.map((n, i) => <li key={i} className={n.tall ? undefined : 'no-tall'}>{n.text}</li>)}</ol>
   </div>
 )
 
@@ -175,9 +183,12 @@ export const Nums = ({ items, long }: { items: [string, string][]; long?: boolea
 
 /** Horizontal bars on a zero baseline, with the value written on each. */
 export const Bars = ({ label, max, items }: { label: string; max: number; items: [name: string, value: number, text: string][] }) => (
-  <div className="chart" role="img" aria-label={`${label}: ${items.map(([n, , t]) => `${n} ${t}`).join(', ')}`}>
-    {items.map(([n, v, t]) => <div key={n}><span>{n}</span><span className="bar"><i style={{ width: `calc((100% - 5.5em) * ${v / max})` }} /><b>{t}</b></span></div>)}
-  </div>
+  <figure className="chart">
+    <figcaption>{label}</figcaption>
+    <div role="img" aria-label={`${label}: ${items.map(([n, , t]) => `${n} ${t}`).join(', ')}`}>
+      {items.map(([n, v, t]) => <div key={n}><span>{n}</span><span className="bar"><i style={{ width: `calc((100% - 5.5em) * ${v / max})` }} /><b>{t}</b></span></div>)}
+    </div>
+  </figure>
 )
 
 export { colours }

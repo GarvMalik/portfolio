@@ -17,6 +17,7 @@ export default function Noise() {
     <Case
       slug="noise-experiment"
       lead={<p>We ran a controlled experiment to find out. We found no significant slowdown, but people felt less focused when it was loud.</p>}
+      chart={<Bars label="Mean reaction time" max={591} items={[['Silent', 563, '563 ms'], ['Moderate noise', 591, '591 ms'], ['Loud noise', 569, '569 ms']]} />}
       facts={[
         ['My part', 'Researcher in a team of three with equal shares: Dilara Albayrak, Heejin Kang and me'],
         ['What', 'Study for the course Experimental Research (HTI.350) at Tampere University'],
@@ -25,7 +26,6 @@ export default function Noise() {
     >
       <Sec
         title="We found no significant slowdown"
-        under={<Bars label="Mean reaction time" max={591} items={[['Silent', 563, '563 ms'], ['Moderate noise', 591, '591 ms'], ['Loud noise', 569, '569 ms']]} />}
       >
         <p>More than 20% of Europeans live with unhealthy noise levels, and noise is linked to poor sleep, cognitive impairment and heart disease. We expected that loud noise would also make people slower at a simple task.</p>
         <p>It didn’t, at least not that we could show. The largest gap between conditions was 28 ms, and silent and loud were only 6 ms apart. None of the differences was statistically significant (p = .687).</p>
@@ -57,12 +57,12 @@ export default function Noise() {
         title="All the results"
         under={<div className="scroll" tabIndex={0} role="region" aria-label="Table of results">
           <table>
-            <thead><tr><th scope="col">What we compared</th><th scope="col">Test result</th><th scope="col">Significant?</th></tr></thead>
+            <thead><tr><th scope="col">What we compared</th><th scope="col">Test result</th><th scope="col">Significant</th></tr></thead>
             <tbody>{RESULTS.map(r => <tr key={r[0]}><th scope="row">{r[0]}</th><td>{r[1]}</td><td>{r[2] === 'Yes' ? <b>Yes</b> : 'No'}</td></tr>)}</tbody>
           </table>
         </div>}
       >
-        <p>Pairs were compared with Wilcoxon signed-rank tests, with a Bonferroni-corrected threshold of p &lt; .017. The questionnaire used ANOVA, with a Greenhouse-Geisser correction where it was needed.</p>
+        <p>Pairs of reaction times were compared with Wilcoxon signed-rank tests, with a Bonferroni-corrected threshold of p &lt; .017. That threshold applies to those three pairs only. The questionnaire used ANOVA, with a Greenhouse-Geisser correction where it was needed.</p>
       </Sec>
 
       <Sec

@@ -6,7 +6,7 @@ const Panel = ({ p, first }: { p: Project; first: boolean }) => (
   <article id={p.slug} className="panel" style={colours(p)}>
     <div className="ask">
       <p className="tag"><b>{p.name}</b> {p.kind}</p>
-      <h2 className="caps q">{p.question}</h2>
+      <h2 className="caps q"><span className="sr-only">{p.name}: </span>{p.question}</h2>
     </div>
     <Answer slug={p.slug}>
       <div className="shots">
@@ -35,7 +35,7 @@ const Small = ({ p }: { p: Project }) => {
   return (
     <article id={p.slug} className="small" style={colours(p)}>
       <p className="tag"><b>{p.name}</b> {p.kind}</p>
-      <h2 className="caps q">{p.question}</h2>
+      <h2 className="caps q"><span className="sr-only">{p.name}: </span>{p.question}</h2>
       {p.shot && <Answer slug={p.slug}><div className="pic"><Cropped shot={p.shot} crop={p.crops![0]} sizes="(max-width: 479px) 100vw, 480px" /></div></Answer>}
       {bars && (
         <div className="bars" role="img" aria-label={`${bars.label}: ${bars.rows.map(r => `${r[0]} ${r[2]}`).join(', ')}`}>
@@ -59,9 +59,9 @@ export default function Home() {
           <h1 className="caps name">Garv <span>Malik</span></h1>
           <div>
             <p className="role">UX/UI designer who takes ideas from first research to working product.</p>
-            <p className="now" style={{ marginTop: 10 }}>I study Human-Technology Interaction at Tampere University, and I’m looking for internships and junior roles in Finland and Europe.</p>
-            <div className="acts" style={{ marginTop: 16 }}>
-              <a className="btn main" href="#projects">See my work</a>
+            <p className="now">I study Human-Technology Interaction at Tampere University, and I’m looking for internships and junior roles in Finland and Europe.</p>
+            <div className="acts">
+              <a className="btn main" href="#projects">See 8 projects</a>
               <a className="btn" href="/garv-malik-cv.pdf" download>Download CV</a>
             </div>
           </div>

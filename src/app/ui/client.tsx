@@ -37,7 +37,7 @@ export function CopyEmail({ email }: { email: string }) {
         className="btn"
         onClick={() => navigator.clipboard.writeText(email).then(() => setState('copied'), () => setState('failed'))}
       >
-        {state === 'copied' ? 'Copied' : 'Copy address'}
+        {state === 'copied' ? 'Copied' : state === 'failed' ? 'Couldn’t copy' : 'Copy address'}
       </button>
       <span role="status" className="sr-only">
         {state === 'copied' && 'Email address copied'}
@@ -65,7 +65,7 @@ export function Zoom({ src, w, h, alt, children }: { src: string; w: number; h: 
       {open && (
         <dialog ref={ref} className="viewer" aria-label={alt} onClose={() => setOpen(false)} onClick={e => { if (e.target === e.currentTarget) ref.current?.close() }}>
           <button type="button" className="btn viewer-close" onClick={() => ref.current?.close()}>Close</button>
-          <div className="viewer-pan" tabIndex={0} role="group" aria-label="Image. Scroll to see all of it.">
+          <div className="viewer-pan" onClick={e => { if (e.target === e.currentTarget) ref.current?.close() }} tabIndex={0} role="group" aria-label="Image. Scroll to see all of it.">
             {/* The original file, so small interface text stays readable. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={src} alt={alt} width={w} height={h} className={w > h ? 'land' : 'port'} />

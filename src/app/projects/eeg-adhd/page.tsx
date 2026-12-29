@@ -5,6 +5,9 @@ export default function Eeg() {
     <Case
       slug="eeg-adhd"
       lead={<p>On six-second pieces of these recordings, yes: my best model labelled 98.53% of them correctly. That is not the same as diagnosing a child, and this page explains why.</p>}
+      chart={<Bars label="Accuracy on six-second segments" max={100} items={[
+          ['Extra Trees', 75, '75%'], ['Random Forest', 81, '81%'], ['AdaBoost', 90, '90%'], ['Logistic Regression', 91, '91%'], ['Gradient Boosting', 95, '95%'], ['XGBoost', 97.8, '97.8%'], ['LightGBM', 98.5, '98.5%'], ['CNN', 98.53, '98.53%'],
+        ]} />}
       facts={[
         ['My part', 'Sole researcher and author, supervised by Dr. Devanjali Relan'],
         ['When', 'March to July 2024'],
@@ -19,9 +22,6 @@ export default function Eeg() {
 
       <Sec
         title="Two very different routes, the same score"
-        under={<Bars label="Accuracy on six-second segments" max={100} items={[
-          ['Extra Trees', 75, '75%'], ['Random Forest', 81, '81%'], ['AdaBoost', 90, '90%'], ['Logistic Regression', 91, '91%'], ['Gradient Boosting', 95, '95%'], ['XGBoost', 97.8, '97.8%'], ['LightGBM', 98.5, '98.5%'], ['CNN', 98.53, '98.53%'],
-        ]} />}
       >
         <p>I tested seven classic models on features I chose and computed, and one neural network (a CNN) on the raw signal.</p>
         <p>LightGBM and the CNN ended almost level, but got there in opposite ways: one from my features, the other by finding its own. Watching a model learn its own features, instead of relying on the ones I had engineered, was a turning point for me.</p>
