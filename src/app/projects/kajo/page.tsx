@@ -8,6 +8,7 @@ import {
   ThemeToggle, SiteNav, BackButton, ProjectNav,
   Stat, SectionHeading, ProcessStep, Card, Tag, SkipLink, ScreenStrip, Figure,
 } from '../_shared'
+import { VerdictDemo } from './VerdictDemo'
 
 if (typeof window !== 'undefined') gsap.registerPlugin(ScrollTrigger)
 
@@ -127,7 +128,7 @@ export default function Kajo() {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-3 px-5 py-2.5 text-[10px] font-mono uppercase tracking-[0.2em] transition-opacity duration-200 hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 rounded-sm"
             style={{ background: brand.aurora, color: theme === 'dark' ? '#070b14' : '#fff' }}
-            aria-label="Open the Kajo live app (opens in a new tab)"
+            aria-label="View live app: Kajo (opens in a new tab)"
           >
             View Live App ↗
           </a>
@@ -158,7 +159,7 @@ export default function Kajo() {
       <section className={`grid grid-cols-2 md:grid-cols-4 border-b ${tr}`} style={{ borderColor: c.border }}>
         {[
           { label: 'Role',     value: 'Solo: product design and direction' },
-          { label: 'Timeline', value: '27 Nov – 1 Dec 2026' },
+          { label: 'Timeline', value: 'Nov – Dec 2026' },
           { label: 'Platform', value: 'Phone-first web app · installable PWA' },
           { label: 'Tools',    value: 'Figma · Claude Code · React · Cloudflare' },
         ].map((s, i) => (
@@ -187,7 +188,7 @@ export default function Kajo() {
           <div>
             <p className="text-[8px] uppercase font-mono tracking-[0.3em] mb-1" style={{ color: brand.aurora }}>Phone</p>
             <p className="font-mono text-[10px] mb-6" style={{ color: c.textFaint }}>
-              Live data from Rovaniemi, 1 Dec 2026 (a cloudy night, so the honest answer was “not favourable”). Scroll sideways, click to enlarge.
+              Live data from Rovaniemi, December 2026 (a cloudy night, so the honest answer was “not favourable”). Scroll sideways, click to enlarge.
             </p>
             <ScreenStrip c={c} width={175} height={379} screens={[
               { src: '/kajo/tonight-night-mobile.jpg',       label: 'Tonight' },
@@ -300,6 +301,22 @@ export default function Kajo() {
               caption="Tonight on desktop. On a cloudy night the app says so plainly, even though aurora activity was moderate."
               width={1280} height={860} c={c}
             />
+          </div>
+
+          {/* Why the three dimensions are multiplied */}
+          <div className="grid md:grid-cols-2 gap-10 items-start mt-14">
+            <div className="space-y-4">
+              <p className="text-xl md:text-2xl font-black uppercase leading-tight tracking-tight mb-5" style={{ color: c.text }}>
+                Why a strong aurora can still mean “stay in”
+              </p>
+              <p className="font-mono text-sm leading-relaxed" style={{ color: c.textMuted }}>
+                The three dimensions are multiplied, not averaged. An average would let a spectacular aurora make up for a solid layer of cloud, and nobody can see through cloud. Try it with the sliders.
+              </p>
+              <p className="font-mono text-sm leading-relaxed" style={{ color: c.textMuted }}>
+                The trade-off is caution: Kajo will say no on some nights when a short gap opens. That is why “Keep watching” exists as its own answer.
+              </p>
+            </div>
+            <VerdictDemo c={c} accent={brand.aurora} />
           </div>
         </div>
 
@@ -433,6 +450,69 @@ export default function Kajo() {
               ))}
             </div>
           </div>
+
+          {/* What the audits caught */}
+          <div className="mt-14">
+            <p className="text-xl md:text-2xl font-black uppercase leading-tight tracking-tight mb-5" style={{ color: c.text }}>
+              The worst bugs looked like good design
+            </p>
+            <p className="font-mono text-sm leading-relaxed max-w-2xl mb-8" style={{ color: c.textMuted }}>
+              The findings that mattered most weren’t visual. The screen looked calm and confident while telling people something false.
+            </p>
+            <div className="grid md:grid-cols-3 gap-4">
+              {[
+                { t: 'The wrong city’s weather', was: 'After switching from Helsinki to Inari, the app could show Helsinki’s clouds and verdict under Inari’s name while new data loaded. If loading failed, they stayed.', now: 'Old data is never carried over to a new place, and a test guards it.' },
+                { t: '“Too bright” in November', was: 'At 08:07 the app judged the last minutes of morning twilight as “tonight”, and told people the season starts in August.', now: 'After dawn, Kajo moves on to the coming night, which is when people make plans.' },
+                { t: '“Quiet”, beside an alert', was: 'The source feed resets to zero every three hours. Kajo showed Kp 0.0 and “Quiet” next to a recent alert for Kp 4.', now: 'Those resets are ignored, and a recent alert changes the wording.' },
+              ].map(b => (
+                <Card key={b.t} c={c} accentBorder={brand.aurora}>
+                  <p className="font-mono text-sm font-bold mb-3" style={{ color: c.text }}>{b.t}</p>
+                  <p className="font-mono text-xs leading-relaxed mb-3" style={{ color: c.textMuted }}><span className="font-bold" style={{ color: c.text }}>Before: </span>{b.was}</p>
+                  <p className="font-mono text-xs leading-relaxed" style={{ color: c.textMuted }}><span className="font-bold" style={{ color: brand.aurora }}>Now: </span>{b.now}</p>
+                </Card>
+              ))}
+            </div>
+          </div>
+
+          {/* Before and after */}
+          <div className="grid md:grid-cols-2 gap-10 items-start mt-14">
+            <div className="grid grid-cols-2 gap-4 max-w-xl">
+              <Figure
+                src="/kajo/forecast-first-version.jpg"
+                alt="First version of the Forecast screen on a phone: three summary cards fill the screen before the timeline"
+                caption="First version"
+                width={780} height={1688} c={c}
+              />
+              <Figure
+                src="/kajo/forecast-current-version.jpg"
+                alt="Current Forecast screen on a phone: the hour-by-hour timeline sits directly under the title, with a Jump to peak button"
+                caption="After the audits"
+                width={780} height={1688} c={c}
+              />
+            </div>
+            <div className="space-y-4">
+              <p className="text-xl md:text-2xl font-black uppercase leading-tight tracking-tight mb-5" style={{ color: c.text }}>
+                Then I cut it back
+              </p>
+              <p className="font-mono text-sm leading-relaxed" style={{ color: c.textMuted }}>
+                The first version explained everything at once. Tonight stacked solar-wind readings under the answer, and Forecast put three cards above the chart people came for. Now the science sits in one-line summaries and the chart comes first.
+              </p>
+              <div className="grid sm:grid-cols-2 gap-4">
+                {[
+                  { s: '610 → 347', l: 'Words visible on the Tonight page' },
+                  { s: '1083 → 429', l: 'Pixels before the forecast timeline starts, on an 844 px tall phone' },
+                ].map(o => (
+                  <Card key={o.s} c={c} accentBorder={brand.aurora}>
+                    <p className="text-2xl font-black mb-2 whitespace-nowrap" style={{ color: brand.aurora }}>{o.s}</p>
+                    <p className="font-mono text-xs leading-relaxed" style={{ color: c.textMuted }}>{o.l}</p>
+                  </Card>
+                ))}
+              </div>
+              <p className="font-mono text-xs leading-relaxed" style={{ color: c.textMuted }}>
+                Both versions rendered with the same recorded data. This describes the layout, not whether people decide faster. That still needs testing.
+              </p>
+            </div>
+          </div>
         </div>
 
         {/* ── ARCHITECTURE ── */}
@@ -466,9 +546,14 @@ export default function Kajo() {
             <p className="font-mono text-sm leading-relaxed" style={{ color: c.textMuted }}>
               Designing for the actual moment of use (dark, cold, gloves on) shaped more decisions than any visual trend did. Night vision, large targets and the answer-first layout all came from picturing someone standing in a snowy field at 23:00.
             </p>
+            <p className="font-mono text-sm leading-relaxed" style={{ color: c.textMuted }}>
+              <span className="font-bold" style={{ color: c.text }}>What I don’t know yet: </span>
+              that person is still an assumption. I haven’t tested Kajo with users, and nobody has tried the red mode under a real sky. The cloud forecast has one month of evidence, and the aurora part has not been verified.
+            </p>
           </div>
-          <div className="grid md:grid-cols-2 gap-4">
+          <div className="grid md:grid-cols-3 gap-4">
             {[
+              { l: 'Test it with people', d: 'Show five or six people a “moderate, low confidence” verdict and ask what they would do. The riskiest idea is that they accept it where they expect a percentage.' },
               { l: 'Server push alerts', d: 'Notify people when tonight’s outlook improves, without the app being open.' },
               { l: 'More calibration data', d: 'A full season across more sites, before any percentage is allowed on screen.' },
             ].map(x => (
